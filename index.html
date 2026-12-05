@@ -1012,6 +1012,58 @@ body.mpOpen{overflow:hidden}
 .mpPoster{background:linear-gradient(160deg,rgba(5,11,22,.42),rgba(3,7,15,.60))!important}
 .mpVideo{background:linear-gradient(160deg,rgba(5,11,22,.45),rgba(3,7,15,.66))!important}
 </style>
+<style id="v25css">
+/* ===== V25: jendela video persisten + mini player ===== */
+#mpDock{position:fixed;z-index:8650;border-radius:16px;overflow:hidden;background:#04070d;
+  border:1px solid rgba(120,190,255,.35);box-shadow:0 18px 60px rgba(0,0,0,.55);
+  transition:left .34s cubic-bezier(.22,1,.36,1),top .34s cubic-bezier(.22,1,.36,1),
+    width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1),opacity .25s}
+#mpDock.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#mpDock.inStage{border:0;border-radius:14px;box-shadow:none;background:#000}
+#mpDock.floating{left:auto!important;top:auto!important;right:14px;bottom:calc(clamp(16px,3.4vw,28px) + 152px);
+  width:min(340px,56vw)!important;height:auto!important;border-radius:14px}
+#mpDock.floating .mpDockHost{aspect-ratio:16/9;height:auto}
+#mpDock.inStage .mpDockBar{display:none}
+.mpDockBar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:rgba(8,16,30,.92);
+  font-size:10.5px;color:#cfe7fb;border-bottom:1px solid rgba(120,190,255,.16)}
+.mpDockTitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.mpDockBtn{border:1px solid rgba(120,190,255,.3);background:rgba(11,20,36,.7);color:#cfe7fb;
+  border-radius:8px;padding:3px 8px;font-size:10px;cursor:pointer;font-family:inherit}
+.mpDockBtn:hover{border-color:rgba(56,232,255,.7);color:#eafcff}
+.mpDockHost{width:100%;height:100%;background:#000}
+.mpDockHost iframe,.mpDockHost #mpYtHost{width:100%;height:100%;border:0;display:block}
+.mpVidFrame{background:transparent!important;border:0!important}
+
+#mpMini{position:fixed;left:clamp(10px,3vw,24px);bottom:calc(clamp(16px,3.4vw,28px) + 84px);
+  z-index:8400;display:none;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;
+  width:min(430px,calc(100vw - 24px));background:rgba(8,15,28,.74);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(120,190,255,.3);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+body.mpMiniOn #mpMini{display:flex;animation:mpMiniIn .34s cubic-bezier(.22,1,.36,1) both}
+@keyframes mpMiniIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mpMiniThumb{width:38px;height:38px;border-radius:10px;flex:0 0 auto;background-size:cover;background-position:center;
+  background-color:rgba(56,232,255,.12);display:grid;place-items:center;font-size:15px;color:#9fe9ff;
+  border:1px solid rgba(120,190,255,.28)}
+.mpMiniTxt{flex:1;min-width:0}
+.mpMiniTxt b{display:block;font-size:11.5px;color:#e6f5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpMiniTxt span{display:block;font-size:9.5px;color:#8fb0cc;letter-spacing:.03em}
+#mpMiniEq{width:74px;height:30px;flex:0 0 auto;opacity:.95}
+.mpMiniBtns{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.mpMiniBtns button{border:1px solid rgba(120,190,255,.26);background:rgba(11,20,36,.66);color:#d6ecff;
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;cursor:pointer;transition:.2s}
+.mpMiniBtns button:hover{border-color:rgba(56,232,255,.7);color:#eafcff;transform:translateY(-1px)}
+.mpMiniBtns button.p{background:linear-gradient(145deg,rgba(56,232,255,.9),rgba(139,92,246,.9));color:#04121b;font-weight:800}
+@media(max-width:940px){
+  #mpMini{bottom:calc(clamp(16px,3.4vw,28px) + 150px)}
+  #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 218px)}
+}
+@media(max-width:520px){
+  #mpMini{bottom:calc(clamp(16px,3.4vw,28px) + 150px);width:calc(100vw - 20px);gap:8px;padding:7px 8px}
+  #mpMiniEq{display:none}
+  .mpMiniBtns button{width:28px;height:28px}
+  #mpDock.floating{width:min(300px,62vw)!important;right:10px;bottom:calc(clamp(16px,3.4vw,28px) + 214px)}
+}
+</style>
 </head>
 <body class="locked">
 
@@ -1526,6 +1578,32 @@ body.mpOpen{overflow:hidden}
         </div>
       </aside>
     </div>
+  </div>
+</div>
+
+
+<div id="mpDock" class="hidden" aria-live="polite">
+  <div class="mpDockBar">
+    <span class="mpDockTitle" id="mpDockTitle">YouTube</span>
+    <button class="mpDockBtn" id="mpDockOpen" type="button" title="Buka Play Music">Buka</button>
+    <button class="mpDockBtn" id="mpDockStop" type="button" title="Hentikan video">&#10005;</button>
+  </div>
+  <div class="mpDockHost" id="mpDockHost"></div>
+</div>
+
+<div id="mpMini" aria-live="polite">
+  <div class="mpMiniThumb" id="mpMiniThumb"></div>
+  <div class="mpMiniTxt">
+    <b id="mpMiniTitle">Belum ada lagu</b>
+    <span id="mpMiniSub">Pilih lagu untuk mulai</span>
+  </div>
+  <canvas id="mpMiniEq" width="148" height="60"></canvas>
+  <div class="mpMiniBtns">
+    <button id="mpMiniPrev" type="button" title="Sebelumnya">&#9198;</button>
+    <button id="mpMiniPlay" class="p" type="button" title="Putar / jeda">&#9654;</button>
+    <button id="mpMiniNext" type="button" title="Berikutnya">&#9197;</button>
+    <button id="mpMiniOpen" type="button" title="Buka Play Music">&#8663;</button>
+    <button id="mpMiniStop" type="button" title="Hentikan">&#10005;</button>
   </div>
 </div>
 
@@ -5567,10 +5645,96 @@ function ytAspect(vid, url){
   if(/shorts/i.test(u)) return 'shorts';
   return 'wide';
 }
+
+/* ================= V25: dock video + mini player ================= */
+function dockHost(){ return el('mpDockHost') }
+function dockShow(mode){
+  var d = el('mpDock'); if(!d) return;
+  d.classList.remove('hidden','inStage','floating');
+  if(mode === 'hide'){ d.classList.add('hidden'); return }
+  if(mode === 'stage'){ d.classList.add('inStage'); dockFit() }
+  else {
+    d.classList.add('floating');
+    d.style.left=''; d.style.top=''; d.style.width=''; d.style.height='';
+  }
+}
+function dockFit(){
+  var d = el('mpDock'), f = el('mpVidInner') || el('mpVidFrame');
+  if(!d || !f) return;
+  var r = f.getBoundingClientRect();
+  if(r.width < 60 || r.height < 40) return;
+  d.style.left = Math.round(r.left)+'px';
+  d.style.top = Math.round(r.top)+'px';
+  d.style.width = Math.round(r.width)+'px';
+  d.style.height = Math.round(r.height)+'px';
+}
+function dockSync(){
+  var open = document.body.classList.contains('mpOpen');
+  if(!MP.ytActive || MP.ytMode === 'poster'){ dockShow('hide'); return }
+  if(open && MP.view === 'video'){ dockShow('stage'); dockFit() }
+  else if(open){ dockShow('hide') }
+  else { dockShow('float') }
+}
+function miniOn(){ return document.body.classList.contains('mpMiniOn') }
+function showMini(){
+  if(MP.idx < 0 && !MP.ytActive) return;
+  document.body.classList.add('mpMiniOn');
+  updateMini();
+  if(!MP.raf) startLoop();
+}
+function hideMini(){ document.body.classList.remove('mpMiniOn') }
+function updateMini(){
+  var t = MP.tracks[MP.idx] || null;
+  var ti = el('mpMiniTitle'), su = el('mpMiniSub'), th = el('mpMiniThumb'), pb = el('mpMiniPlay');
+  if(ti) ti.textContent = t ? t.title : 'Belum ada lagu';
+  if(su) su.textContent = t ? ((t.type === 'yt' ? 'YouTube' : 'Berkas lokal') + (MP.playing ? ' - diputar' : ' - jeda')) : '';
+  if(th){
+    if(t && t.type === 'yt'){ th.style.backgroundImage = 'url(https://i.ytimg.com/vi/'+t.vid+'/default.jpg)'; th.textContent = '' }
+    else { th.style.backgroundImage = ''; th.textContent = t ? '♪' : '' }
+  }
+  if(pb) pb.innerHTML = MP.playing ? '&#10074;&#10074;' : '&#9654;';
+  var dt = el('mpDockTitle'); if(dt) dt.textContent = (t && t.title) ? t.title : 'YouTube';
+  if('mediaSession' in navigator && t){
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: 'MH Play Music', album: 'Mohamad Hartadi' });
+      navigator.mediaSession.playbackState = MP.playing ? 'playing' : 'paused';
+    }catch(e){}
+  }
+}
+function drawMiniEq(){
+  var c = el('mpMiniEq'); if(!c || !miniOn()) return;
+  var ctx = c.getContext('2d'); if(!ctx) return;
+  var w = c.width, h = c.height;
+  ctx.clearRect(0,0,w,h);
+  var bars = 16, bw = w/bars, t = MP.tracks[MP.idx];
+  var live = (MP.analyser && t && t.type === 'file' && !MP.audio.paused && MP.freq);
+  for(var i=0;i<bars;i++){
+    var v;
+    if(live){ v = MP.freq[Math.floor(i * MP.freq.length / bars)] / 255 }
+    else { v = Math.max(.10, MP.energy * (0.55 + 0.45*Math.abs(Math.sin(MP.phase*3 + i*0.6)))) }
+    var bh = Math.max(2, v*h*0.94);
+    var g = ctx.createLinearGradient(0, h-bh, 0, h);
+    g.addColorStop(0, '#38e8ff'); g.addColorStop(.6, '#8b5cf6'); g.addColorStop(1, '#ff5d8f');
+    ctx.fillStyle = g;
+    ctx.fillRect(i*bw + 1, h-bh, bw-2.2, bh);
+  }
+}
+
 function ytInner(aspect){
   var inner=el('mpVidInner'); if(!inner) return null;
   inner.className = 'mpVidInner ' + (aspect==='shorts' ? 'shorts' : 'wide');
   return inner;
+}
+function ytApiReady(){ return !!(window.YT && window.YT.Player) }
+function ytLoadApi(){
+  if(window.YT && window.YT.Player) return true;
+  if(YT_STATE.apiTried) return false;
+  YT_STATE.apiTried = true;
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = function(){ YT_STATE.apiTried = false };
+  document.head.appendChild(tag);
+  return false;
 }
 function ytPoster(vid, title, url){
   var link = url || ('https://www.youtube.com/watch?v='+vid);
@@ -5602,57 +5766,61 @@ function ytPosterPopup(){
 function ytHidePoster(){ var p=el('mpPoster'); if(p) p.classList.remove('on') }
 function ytIframe(vid, url){
   ytHidePoster();
-  var bx=el('mpVideo'); if(bx) bx.classList.remove('posterMode');
-  var inner=ytInner(ytAspect(vid,url)); if(!inner) return;
-  if(YT_STATE.player){ try{ YT_STATE.player.destroy() }catch(e){} YT_STATE.player=null; YT_STATE.ready=false }
-  inner.innerHTML = '<iframe src="https://www.youtube.com/embed/'+vid+
-    '?autoplay=1&rel=0&playsinline=1&modestbranding=1&color=white" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'+
-    ' allowfullscreen title="Pemutar YouTube"></iframe>'+
-    '<div class="mpVidSpin" id="mpVidSpin"><i></i></div>';
-  var fr=inner.querySelector('iframe');
-  if(fr) fr.addEventListener('load', function(){ ytSpin(false) });
-  ytSpin(true);
-  setTimeout(function(){ ytSpin(false) }, 3200);
-  YT_STATE.mode='iframe';
-}
-function ytApiReady(){ return !!(window.YT && window.YT.Player) }
-function ytLoadApi(){
-  if(ytApiReady()) return;
-  if(YT_STATE.apiTried) return;
-  YT_STATE.apiTried = true;
-  var tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
+  var bx = el('mpVideo'); if(bx) bx.classList.remove('posterMode');
+  if(YT_STATE.player){ try{ YT_STATE.player.destroy() }catch(e){} YT_STATE.player = null; YT_STATE.ready = false }
+  var h = dockHost(); if(!h) return;
+  h.innerHTML = '<iframe src="https://www.youtube.com/embed/'+vid+
+    '?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'+
+    ' allowfullscreen title="Pemutar YouTube"></iframe>';
+  MP.ytMode = 'iframe'; MP.ytActive = true; YT_STATE.mode = 'iframe';
+  ytSpin(false); dockSync();
 }
 function ytCreate(vid, url){
   ytHidePoster();
-  var bx2=el('mpVideo'); if(bx2) bx2.classList.remove('posterMode');
-  var inner=ytInner(ytAspect(vid,url)); if(!inner) return;
-  inner.innerHTML = '<div id="mpYtHost"></div><div class="mpVidSpin" id="mpVidSpin"><i></i></div>';
-  ytSpin(true);
+  var bx = el('mpVideo'); if(bx) bx.classList.remove('posterMode');
+  var h = dockHost(); if(!h) return;
+  h.innerHTML = '<div id="mpYtHost"></div>';
+  MP.ytMode = 'api'; MP.ytActive = true; YT_STATE.mode = 'api';
   try{
     YT_STATE.player = new YT.Player('mpYtHost', {
       videoId: vid,
       width: '100%', height: '100%',
-      playerVars: { autoplay:1, rel:0, playsinline:1, modestbranding:1 },
+      playerVars: (function(){
+        var pv = { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1, enablejsapi: 1 };
+        try{ if(location.origin && location.origin !== 'null') pv.origin = location.origin }catch(e){}
+        return pv;
+      })(),
       events: {
         onReady: function(){
           YT_STATE.ready = true; ytSpin(false);
           try{ YT_STATE.player.setVolume(Math.round(MP.vol*100)) }catch(e){}
-          try{ YT_STATE.player.playVideo() }catch(e){}
+          if(!MP.playing){ try{ YT_STATE.player.pauseVideo() }catch(e){} }
+          dockSync();
         },
         onStateChange: function(ev){
-          if(ev.data===1){ MP.playing=true; syncPlayBtn(); ytSpin(false) }
-          if(ev.data===2){ MP.playing=false; syncPlayBtn() }
-          if(ev.data===0){ nextTrack() }
+          if(ev.data === 1){ MP.playing = true; syncPlayBtn(); ytSpin(false) }
+          if(ev.data === 2){ MP.playing = false; syncPlayBtn() }
+          if(ev.data === 0){ nextTrack() }
         },
-        onError: function(ev){ ytShowError(ev && ev.data) }
+        onError: function(ev){
+          ytSpin(false);
+          var code = ev && ev.data;
+          if((code === 101 || code === 150) && !MP.triedIframe){
+            MP.triedIframe = true;
+            try{ YT_STATE.player.destroy() }catch(e){}
+            YT_STATE.player = null; YT_STATE.ready = false;
+            ytIframe(vid, url);
+            return;
+          }
+          MP.ytActive = false; dockShow('hide'); ytShowError(code);
+        }
       }
     });
-    YT_STATE.mode='api';
-  }catch(e){ ytIframe(vid,url) }
+  }catch(e){ ytIframe(vid, url) }
+  dockSync();
 }
 function ytPlay(vid, title, url){
-  MP.pending = vid;
+  MP.pending = vid; MP.triedIframe = false;
   var box=el('mpVideo'); if(box) box.classList.add('on');
   var st=el('mpStage'); if(st) st.classList.add('vidMode');
   ytClearError(); ytSetMeta(title, vid, url); ytSpin(true);
@@ -5677,12 +5845,12 @@ function ytPlay(vid, title, url){
 }
 function stopYT(){
   if(YT_STATE.player && YT_STATE.ready){ try{ YT_STATE.player.stopVideo() }catch(e){} }
-  var box=el('mpVideo'); if(box) box.classList.remove('on','err','posterMode');
-  ytHidePoster();
-  var st=el('mpStage'); if(st) st.classList.remove('vidMode');
-  var f=el('mpVidFrame'); if(f) f.classList.remove('hide');
-  ytSpin(false);
-  MP.ytReady=false;
+  MP.ytActive = false;
+  var h = dockHost(); if(h) h.innerHTML = '';
+  dockShow('hide');
+  ytHidePoster(); ytSpin(false);
+  MP.ytReady = false;
+  var box = el('mpVideo'); if(box) box.classList.remove('on','err','posterMode');
 }
 function ytPause(){
   if(YT_STATE.player && YT_STATE.ready){ try{ YT_STATE.player.pauseVideo(); return true }catch(e){} }
@@ -5706,6 +5874,7 @@ function setView(mode){
     btn.style.display = has ? '' : 'none';
     btn.textContent = showVid ? 'Tampilkan Visual' : 'Tampilkan Video';
   }
+  try{ dockSync() }catch(e){}
 }
 
 /* ---------- playback ---------- */
@@ -5768,6 +5937,7 @@ function syncPlayBtn(){
   var d=el('mpDisc'); if(d) d.classList.toggle('paused',!MP.playing);
   var f=el('musicFab'); if(f) f.classList.toggle('playing',!!MP.playing);
   var st=el('mpStageIn'); if(st) st.classList.toggle('playing',!!MP.playing);
+  try{ updateMini() }catch(e){}
 }
 
 /* ---------- canvases ---------- */
@@ -5880,20 +6050,22 @@ function startLoop(){
   MP.raf=requestAnimationFrame(loop);
 }
 function loop(now){
-  if(!document.body.classList.contains('mpOpen')){ MP.raf=0; return }
-  var dt=Math.min(.1,(now-MP.t0)/1000); MP.t0=now; MP.phase+=dt;
-  var e=0;
-  if(MP.analyser && MP.idx>=0 && MP.tracks[MP.idx] && MP.tracks[MP.idx].type==='file' && !MP.audio.paused){
+  var open = document.body.classList.contains('mpOpen');
+  if(!open && !miniOn()){ MP.raf = 0; return }
+  var dt = Math.min(.1,(now-MP.t0)/1000); MP.t0 = now; MP.phase += dt;
+  var e = 0;
+  if(MP.analyser && MP.idx>=0 && MP.tracks[MP.idx] && MP.tracks[MP.idx].type === 'file' && !MP.audio.paused){
     MP.analyser.getByteFrequencyData(MP.freq);
-    var sum=0; for(var i=0;i<MP.freq.length;i++) sum+=MP.freq[i];
-    e=sum/(MP.freq.length*255);
+    var sum = 0; for(var i=0;i<MP.freq.length;i++) sum += MP.freq[i];
+    e = sum/(MP.freq.length*255);
   } else if(MP.playing){
-    var beat=(MP.phase*104/60)%1;
-    e=.22+.5*Math.pow(1-beat,2)+.10*Math.abs(Math.sin(MP.phase*6.3));
+    var beat = (MP.phase*104/60)%1;
+    e = .22 + .5*Math.pow(1-beat,2) + .10*Math.abs(Math.sin(MP.phase*6.3));
   }
   MP.energy += (e-MP.energy)*Math.min(1,dt*7);
-  drawStar(now); drawEq(); pulseScale();
-  MP.raf=requestAnimationFrame(loop);
+  if(open){ drawStar(now); drawEq(); pulseScale(); }
+  drawMiniEq();
+  MP.raf = requestAnimationFrame(loop);
 }
 
 /* ---------- progress ---------- */
@@ -5938,23 +6110,32 @@ function openMusic(){
   if(!MP.ready) initMusic();
   document.body.classList.add('mpOpen');
   el('musicOv').setAttribute('aria-hidden','false');
+  hideMini();
   wkAttach();
-  setTimeout(function(){ initStar(); startLoop() },60);
-  if(!MP.timer) MP.timer=setInterval(tickProgress,500);
-  if(MP.tracks.length && MP.idx<0) setNow();
+  setTimeout(function(){ initStar(); startLoop(); dockSync(); dockFit() }, 60);
+  setTimeout(function(){ dockFit() }, 420);
+  if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
+  if(MP.tracks.length && MP.idx < 0) setNow();
+  updateMini();
 }
 function closeMusic(){
   document.body.classList.remove('mpOpen');
   el('musicOv').setAttribute('aria-hidden','true');
   wkDetach();
-  if(MP.raf){ cancelAnimationFrame(MP.raf); MP.raf=0 }
-  if(MP.timer){ clearInterval(MP.timer); MP.timer=0 }
+  // pemutaran sengaja TIDAK dihentikan: video pindah ke jendela kecil, audio tetap jalan
+  dockSync();
+  showMini();
+  if(!MP.raf) startLoop();
+  if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
+  if(MP.playing && MP.ytActive && YT_STATE.player && YT_STATE.ready){
+    try{ YT_STATE.player.playVideo() }catch(e){}
+  }
 }
 
 /* ---------- init ---------- */
 function initMusic(){
   if(MP.ready) return; MP.ready=true;
-  window.MP = MP; window.mpDebug = { showError: ytShowError, clearError: ytClearError, setView: setView, state: function(){ return { mode: YT_STATE.mode, ready: YT_STATE.ready, api: ytApiReady() } } };
+  window.MP = MP; window.mpDebug = { showError: ytShowError, clearError: ytClearError, setView: setView, state: function(){ var st=null; try{ st=(YT_STATE.player&&YT_STATE.ready)?YT_STATE.player.getPlayerState():null }catch(e){} return { mode: YT_STATE.mode, ready: YT_STATE.ready, api: !!(window.YT&&window.YT.Player), active: MP.ytActive, state: st } } };
   MP.view='video';
   buildScale();
   loadList();
@@ -6003,7 +6184,8 @@ function initMusic(){
   var pp2=el('mpPosterPopup'); if(pp2) pp2.addEventListener('click', ytPosterPopup);
   var pe=el('mpPosterEmbed'); if(pe) pe.addEventListener('click', function(){ ytHidePoster(); ytIframe(MP.pending, (MP.tracks[MP.idx]||{}).url) });
   var vf=el('mpVidFull'); if(vf) vf.addEventListener('click',function(){
-    var t=el('mpVidInner')||el('mpVidFrame');
+    var dk=el('mpDock');
+    var t=(dk && !dk.classList.contains('hidden')) ? dk : (el('mpVidInner')||el('mpVidFrame'));
     if(!t) return;
     if(document.fullscreenElement){ document.exitFullscreen().catch(function(){}) }
     else if(t.requestFullscreen){ t.requestFullscreen().catch(function(){}) }
@@ -6130,6 +6312,29 @@ function addInfo(title,html){
     window.addMsg('ai','<b>'+title+'</b>'+html);
   } else toastM(title);
 }
+
+/* ---------- V25: kontrol mini player & dock ---------- */
+(function bindMini(){
+  function on(id, fn){ var e = el(id); if(e) e.addEventListener('click', function(ev){ ev.preventDefault(); fn() }) }
+  on('mpMiniPlay', function(){ togglePlay(); updateMini() });
+  on('mpMiniPrev', function(){ prevTrack() });
+  on('mpMiniNext', function(){ nextTrack() });
+  on('mpMiniOpen', function(){ openMusic() });
+  on('mpMiniStop', function(){ stopAll(); hideMini() });
+  on('mpDockOpen', function(){ openMusic() });
+  on('mpDockStop', function(){ stopAll(); hideMini() });
+  window.addEventListener('resize', function(){ if(document.body.classList.contains('mpOpen')) dockFit() });
+  window.addEventListener('orientationchange', function(){ setTimeout(dockFit, 260) });
+  if('mediaSession' in navigator){
+    try{
+      navigator.mediaSession.setActionHandler('play', function(){ if(!MP.playing) togglePlay() });
+      navigator.mediaSession.setActionHandler('pause', function(){ if(MP.playing) togglePlay() });
+      navigator.mediaSession.setActionHandler('nexttrack', function(){ nextTrack() });
+      navigator.mediaSession.setActionHandler('previoustrack', function(){ prevTrack() });
+    }catch(e){}
+  }
+})();
+
 window.MP=MP; window.openMusic=openMusic; window.closeMusic=closeMusic;
 document.addEventListener('DOMContentLoaded',function(){ initMusic() });
 if(document.readyState!=='loading') initMusic();
