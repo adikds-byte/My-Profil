@@ -700,6 +700,78 @@ body.ssOpen .scanline{opacity:.07}
 .prodMeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .prodMeta .tag{font-size:10.5px}
 </style>
+<style id="v21css">
+/* ================= v21 : DASBOR TANGGAL + JAWABAN VISUAL ================= */
+.dashDate{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 2px;align-items:center}
+.dd{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;
+  border:1px solid rgba(120,190,255,.22);background:linear-gradient(145deg,rgba(10,18,32,.74),rgba(6,11,22,.88));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12px;color:#cfe6ff;line-height:1}
+.dd svg{width:14px;height:14px;flex:0 0 auto;color:var(--cyan)}
+.dd b{font-family:var(--display);font-weight:600;letter-spacing:.01em;color:#eaf6ff}
+.dd span{color:#9db6d4}
+.dd.gold{border-color:rgba(255,206,107,.4);background:linear-gradient(145deg,rgba(34,26,10,.66),rgba(12,10,6,.86))}
+.dd.gold svg{color:var(--gold)}.dd.gold b{color:#ffe6b0}
+.dd.time b{font-variant-numeric:tabular-nums;color:#fff}
+@media(max-width:520px){.dashDate{gap:6px}.dd{padding:7px 10px;font-size:11px}.dd svg{width:12px;height:12px}}
+
+.vz{margin:13px 0 2px;border-radius:16px;border:1px solid rgba(120,190,255,.22);position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(11,22,40,.92),rgba(6,12,24,.95));box-shadow:0 12px 34px -18px rgba(0,0,0,.8)}
+.vz::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,#38e8ff,#8b5cf6,#ff5d8f,#38e8ff);background-size:300% 100%;animation:vzShine 7s linear infinite}
+@keyframes vzShine{to{background-position:300% 0}}
+.vzHead{display:flex;align-items:center;gap:7px;padding:9px 11px;border-bottom:1px solid rgba(120,190,255,.13);
+  font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#7fa8c8}
+.vzHead b{color:#dff2ff;font-weight:700;letter-spacing:.13em}
+.vzHead .vzTog{margin-left:auto;border:1px solid rgba(120,190,255,.26);background:rgba(8,16,30,.7);color:#a9c6e2;
+  font-size:9px;letter-spacing:.1em;padding:4px 8px;border-radius:99px;cursor:pointer;transition:.2s;font-family:inherit}
+.vzHead .vzTog:hover{color:#eafcff;border-color:rgba(56,232,255,.6)}
+.vzBody{padding:11px 12px 13px}
+.vz.vzCollapsed .vzBody{display:none}
+.vzGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:7px}
+.vzKpi{border:1px solid rgba(120,190,255,.15);border-radius:11px;padding:8px 9px;background:rgba(8,16,30,.72)}
+.vzKpi b{display:block;font-family:var(--display);font-size:16px;line-height:1.2;color:#eafcff}
+.vzKpi span{display:block;margin-top:2px;font-size:9px;letter-spacing:.05em;color:#8fa9c6}
+.vzBars{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.vzBar .t{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#cfe2f5;margin-bottom:4px}
+.vzBar .t i{font-style:normal;font-family:var(--display);color:#8fe9ff;font-variant-numeric:tabular-nums}
+.vzBar .track{height:7px;border-radius:99px;background:rgba(140,180,235,.13);overflow:hidden}
+.vzBar .fill{display:block;height:100%;width:0;border-radius:99px;animation:vzGrow .95s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}
+@keyframes vzGrow{to{width:var(--w)}}
+.vzFlow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:10px}
+.vzStep{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;font-size:9.5px;letter-spacing:.04em;
+  color:#d6ecff;border:1px solid rgba(120,190,255,.24);background:rgba(10,20,36,.8)}
+.vzStep i{font-style:normal;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;font-size:8px;
+  background:linear-gradient(145deg,#38e8ff,#8b5cf6);color:#04121b;font-weight:700}
+.vzArrow{color:#4d6c8c;font-size:10px}
+.vzNote{font-size:10px;color:#93a9c4;margin-top:9px;line-height:1.65}
+.vzSvg{display:block;width:100%;height:auto;margin-top:2px}
+.vzLegend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:9px;font-size:9.5px;color:#a8c2dc}
+.vzDot{width:8px;height:8px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:middle}
+.vzDonutWrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vzDonut{width:96px;height:96px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;position:relative;
+  animation:vzSpin 1.1s cubic-bezier(.22,1,.36,1)}
+@keyframes vzSpin{from{transform:rotate(-40deg) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.vzDonutIn{width:64px;height:64px;border-radius:50%;background:#07101f;display:grid;place-items:center;text-align:center;line-height:1.1}
+.vzDonutIn b{display:block;font-family:var(--display);font-size:17px;color:#eafcff}
+.vzDonutIn span{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#7f9db9}
+.vzCards{display:grid;gap:7px;margin-top:2px}
+.vzCard{border:1px solid rgba(120,190,255,.16);border-radius:11px;padding:9px 10px;background:rgba(8,16,30,.7)}
+.vzCard b{display:block;font-size:11px;color:#e8f6ff;margin-bottom:3px}
+.vzCard span{font-size:10px;color:#95aec9;line-height:1.55;display:block}
+.vzCard a{color:#8fe9ff;text-decoration:none;font-size:10px}
+.vzChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.vzChip{padding:4px 8px;border-radius:99px;font-size:9px;letter-spacing:.05em;color:#cfe6ff;
+  border:1px solid rgba(120,190,255,.24);background:rgba(10,20,36,.75)}
+.vzChip.g{border-color:rgba(255,206,107,.4);color:#ffe6b0}
+.vzChip.v{border-color:rgba(139,92,246,.45);color:#d9c8ff}
+.vzThumb{display:block;width:100%;max-height:168px;object-fit:cover;border-radius:12px;margin:0 0 10px;
+  border:1px solid rgba(120,190,255,.22)}
+.vzEq{font-family:var(--display);font-size:12.5px;color:#eafcff;text-align:center;padding:9px 6px;border-radius:11px;
+  border:1px dashed rgba(120,190,255,.28);background:rgba(8,16,30,.6);letter-spacing:.04em}
+.vzEq em{font-style:normal;color:#8fe9ff}
+@media(max-width:520px){.vzGrid{grid-template-columns:repeat(2,1fr)}.vzDonutWrap{gap:9px}.vzDonut{width:84px;height:84px}.vzDonutIn{width:56px;height:56px}}
+
+</style>
 </head>
 <body class="locked">
 
@@ -766,6 +838,11 @@ body.ssOpen .scanline{opacity:.07}
     <div class="pill"><span class="dot"></span>Halo, perkenalkan nama saya adalah&hellip;</div>
     <h1 class="heroName">Mohamad Hartadi</h1>
     <div class="heroRole">Konsultan <b>Teknik Sipil</b> &amp; <b>Programmer</b></div>
+    <div class="dashDate" id="dashDate">
+      <div class="dd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg><b id="ddDay">—</b><span id="ddDate">—</span></div>
+      <div class="dd gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><b id="ddHij">—</b></div>
+      <div class="dd time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><b id="ddTime">--:--:--</b><span>WIB</span></div>
+    </div>
     <p class="heroBio">Profesional di bidang <strong>Teknik Sipil</strong>, <strong>Geoteknik</strong>, dan
       <strong>Kecerdasan Buatan (AI)</strong> yang berfokus pada perpaduan ketelitian rekayasa dan inovasi teknologi
       untuk menghadirkan solusi modern, efektif, dan berkelanjutan. Terbiasa membangun aplikasi analisis teknik,
@@ -783,7 +860,7 @@ body.ssOpen .scanline{opacity:.07}
       </a>
     </div>
     <div class="stats">
-      <div class="stat"><b>81</b><span>Aplikasi Web</span></div>
+      <div class="stat"><b>95</b><span>Aplikasi Web</span></div>
       <div class="stat"><b>15+</b><span>Modul Teknik</span></div>
       <div class="stat"><b>AI</b><span>Asisten Cerdas</span></div>
       <div class="stat"><b>3D</b><span>Visualisasi</span></div>
@@ -1185,7 +1262,7 @@ function toast(msg){
 /* =========================================================
    BAGIAN 2 - CONTENT: KARYA, TAB, REVEAL
    ========================================================= */
-const APPS = [["https://adikds-byte.github.io/MATRIX-ORBIT-3D/", "MATRIX 3D ORBIT WORLD", "Animasi & AI", ["3d"]], ["https://adikds.github.io/jarvis-ai/", "JARVIS AI", "AI & Agent", ["web"]], ["https://adikds.github.io/-Doa-Digital-Pro/", "Doa Digital Pro", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/-Al-Qur-an-Digital/", "Al-Quran Karim", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/MASJID-AL-HUDA/", "Masjid Al-Huda", "Religi & Islami", ["web"]], ["https://adikds.github.io/ai-meeting-assistant/", "AI Meeting Pro", "AI & Produktivitas", ["web"]], ["https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/", "Nexus Page Agent", "AI & Agent", ["web"]], ["https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/", "Mining SafetyToolbox", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/", "Apex Foundations", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/", "Analisis Pondasi", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/", "AASHTO Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/", "Minning Geologist", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ATLAS-GEOTEKNIK/", "Atlas Geoteknik", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/", "GeoStructPro 15", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/", "GeoStruct Pro 20", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/", "USCS Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/WAY-APU-DAM/", "Way Apu Dam", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/", "Dam Analytics", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/", "Monitoring Seismik", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/", "El Nino La Nina", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/", "Monitoring Cuaca", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/AERORADAR-PRO/", "AeroRadar Pro", "Radar & Navigasi", ["teknik", "3d"]], ["https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/", "HydraCanal Pro", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/", "EDA AI Agents", "AI & Agent", ["web"]], ["https://adikds.github.io/edu-market-pro/", "EduMarket Pro", "Edukasi & Pasar", ["web"]], ["https://adikds.github.io/iptv-terminal/", "IPTV Terminal", "Media & Streaming", ["web"]], ["https://adikds.github.io/TV-streaming-live/", "TV Streaming Live", "Media & Streaming", ["web"]], ["https://adikds-byte.github.io/TB-SINAR-MURIA/", "Aplikasi Kasir TB. Sinar Muria", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/SEBLAK-ASMARA/", "Aplikasi Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/", "Aplikasi Sistem Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/pos-system/", "POS Terminal Pro", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/", "POS Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/business-suite/", "Business Suite", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/stock-manager/", "Stock Manager", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/financial-planner/", "Financial Planner", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/KEUANGANKU/", "Keuanganku", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/DOKTER-AI/", "DOKTER AI EXPERT", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/HabitFlow_Pro/", "HabitFlow", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/APOTEK-DARUSSYIFA/", "APOTIK DARUSSYIFA", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA-MEDIKA/", "DARUSSYIFA V.5.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA_MEDIKA/", "DARUSSYIFA V.2.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SMILE-SYIFA-AI/", "SMILE SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SKIN_SYIFA_AI/", "SKIN SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/NEURO-PSYCH_AI/", "NEURO-PSYCH AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/-MEGA-ATLAS-FKG/", "Mega Atlas FKG", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", "Neurology Atlas", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/", "NutriTrackID Kuliner Makro Kalkulator", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/STATISTICS_for_ENGINEERS-/", "Statistics Engineers", "Teknik & Sains", ["teknik"]], ["https://adikds.github.io/AI-VIDEO-EDITOR/", "AI Video Editor", "Multimedia & AI", ["web"]], ["https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/", "World Cup 2026", "Olahraga & Hiburan", ["web", "3d"]], ["https://adikds.github.io/FREE-CLAUDE-CODE/", "Free Claude Code", "AI & Developer", ["web"]], ["https://adikds.github.io/konstruksi-ai/", "KONAI Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/pabrik-ai/", "Pabrik AI Pro", "AI & Industri", ["web"]], ["https://adikds.github.io/gudang-bulog/", "Gudang Bulog FEM", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/Adi_Newbie/", "ADI NEWBIE", "Personal & Portofolio", ["web"]], ["https://famelack.com/radio/id", "Famelack Radio ID", "Media & Streaming", ["web"]], ["https://famelack.com/tv/id", "Famelack TV ID", "Media & Streaming", ["web"]], ["https://www.f15library.com/", "F15 Library", "Edukasi & Perpustakaan", ["web"]], ["https://adikds-byte.github.io/InaTEWS-Pro-v45/", "InaTEWS Pro Tsunami", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/", "ABRASI SHIELD", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/Seismic_Site_Report_Pro/", "Seismic Site Report Pro", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/", "DSS Sedimen Pro", "Pesisir & Sedimen", ["teknik"]], ["https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/", "Coastal SWI Engine", "Pesisir & Coastal SWI", ["teknik", "3d"]], ["https://adikds-byte.github.io/Indonesia_Dams_DSS/", "Indonesia Dams DSS", "Bendungan & Energy", ["teknik", "3d"]], ["https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/", "GeoStruct Pro Master", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/", "SoilLabKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/", "Kalkulator Budget Rumah", "Budget & Home", ["teknik"]], ["https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/", "GeoTestKit-PRO", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/", "AL FALAK RAMADAN", "Religi & Islami", ["web", "3d"]], ["https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/", "Tailing Dam Command Centre", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DCPKit-Pro/", "DCPKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/", "SaboDam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/", "Gravity Dam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/", "Analisis Struktur", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/", "HYDROPOWER DSS DESIGN STUDIO", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/", "HYDROPOWER DSS Poso Energy Simulasi", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/", "USLE SDR SEDIMENT YIELD CONVERTER", "Hidrologi & Sedimentasi", ["teknik"]], ["https://adikds-byte.github.io/MinePond-Studio-PRO/", "MinePond Studio PRO", "Hidrologi & Sedimentasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/X-civil-Structure-Pro/", "X-Civil Structure Pro", "Struktur & Sipil", ["teknik"]], ["https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./", "BuildRAB AI (RAB Kontrol)", "Kalkulator & Rumah", ["teknik"]], ["https://newbieonline7.blogspot.com/", "My Blog Engineering & AI", "Blog Artikel & AI", ["web"]]];
+const APPS = [["https://adikds-byte.github.io/MATRIX-ORBIT-3D/", "MATRIX 3D ORBIT WORLD", "Animasi & AI", ["3d"]], ["https://adikds.github.io/jarvis-ai/", "JARVIS AI", "AI & Agent", ["web"]], ["https://adikds.github.io/-Doa-Digital-Pro/", "Doa Digital Pro", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/-Al-Qur-an-Digital/", "Al-Quran Karim", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/MASJID-AL-HUDA/", "Masjid Al-Huda", "Religi & Islami", ["web"]], ["https://adikds.github.io/ai-meeting-assistant/", "AI Meeting Pro", "AI & Produktivitas", ["web"]], ["https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/", "Nexus Page Agent", "AI & Agent", ["web"]], ["https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/", "Mining SafetyToolbox", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/", "Apex Foundations", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/", "Analisis Pondasi", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/", "AASHTO Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/", "Minning Geologist", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ATLAS-GEOTEKNIK/", "Atlas Geoteknik", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/", "GeoStructPro 15", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/", "GeoStruct Pro 20", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/", "USCS Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/WAY-APU-DAM/", "Way Apu Dam", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/", "Dam Analytics", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/", "Monitoring Seismik", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/", "El Nino La Nina", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/", "Monitoring Cuaca", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/AERORADAR-PRO/", "AeroRadar Pro", "Radar & Navigasi", ["teknik", "3d"]], ["https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/", "HydraCanal Pro", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/", "EDA AI Agents", "AI & Agent", ["web"]], ["https://adikds.github.io/edu-market-pro/", "EduMarket Pro", "Edukasi & Pasar", ["web"]], ["https://adikds.github.io/iptv-terminal/", "IPTV Terminal", "Media & Streaming", ["web"]], ["https://adikds.github.io/TV-streaming-live/", "TV Streaming Live", "Media & Streaming", ["web"]], ["https://adikds-byte.github.io/TB-SINAR-MURIA/", "Aplikasi Kasir TB. Sinar Muria", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/SEBLAK-ASMARA/", "Aplikasi Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/", "Aplikasi Sistem Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/pos-system/", "POS Terminal Pro", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/", "POS Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/business-suite/", "Business Suite", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/stock-manager/", "Stock Manager", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/financial-planner/", "Financial Planner", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/KEUANGANKU/", "Keuanganku", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/DOKTER-AI/", "DOKTER AI EXPERT", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/HabitFlow_Pro/", "HabitFlow", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/APOTEK-DARUSSYIFA/", "APOTIK DARUSSYIFA", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA-MEDIKA/", "DARUSSYIFA V.5.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA_MEDIKA/", "DARUSSYIFA V.2.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SMILE-SYIFA-AI/", "SMILE SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SKIN_SYIFA_AI/", "SKIN SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/NEURO-PSYCH_AI/", "NEURO-PSYCH AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/-MEGA-ATLAS-FKG/", "Mega Atlas FKG", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", "Neurology Atlas", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/", "NutriTrackID Kuliner Makro Kalkulator", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/STATISTICS_for_ENGINEERS-/", "Statistics Engineers", "Teknik & Sains", ["teknik"]], ["https://adikds.github.io/AI-VIDEO-EDITOR/", "AI Video Editor", "Multimedia & AI", ["web"]], ["https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/", "World Cup 2026", "Olahraga & Hiburan", ["web", "3d"]], ["https://adikds.github.io/FREE-CLAUDE-CODE/", "Free Claude Code", "AI & Developer", ["web"]], ["https://adikds.github.io/konstruksi-ai/", "KONAI Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/pabrik-ai/", "Pabrik AI Pro", "AI & Industri", ["web"]], ["https://adikds.github.io/gudang-bulog/", "Gudang Bulog FEM", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/Adi_Newbie/", "ADI NEWBIE", "Personal & Portofolio", ["web"]], ["https://famelack.com/radio/id", "Famelack Radio ID", "Media & Streaming", ["web"]], ["https://famelack.com/tv/id", "Famelack TV ID", "Media & Streaming", ["web"]], ["https://www.f15library.com/", "F15 Library", "Edukasi & Perpustakaan", ["web"]], ["https://adikds-byte.github.io/InaTEWS-Pro-v45/", "InaTEWS Pro Tsunami", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/", "ABRASI SHIELD", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/Seismic_Site_Report_Pro/", "Seismic Site Report Pro", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/", "DSS Sedimen Pro", "Pesisir & Sedimen", ["teknik"]], ["https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/", "Coastal SWI Engine", "Pesisir & Coastal SWI", ["teknik", "3d"]], ["https://adikds-byte.github.io/Indonesia_Dams_DSS/", "Indonesia Dams DSS", "Bendungan & Energy", ["teknik", "3d"]], ["https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/", "GeoStruct Pro Master", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/", "SoilLabKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/", "Kalkulator Budget Rumah", "Budget & Home", ["teknik"]], ["https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/", "GeoTestKit-PRO", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/", "AL FALAK RAMADAN", "Religi & Islami", ["web", "3d"]], ["https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/", "Tailing Dam Command Centre", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DCPKit-Pro/", "DCPKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/", "SaboDam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/", "Gravity Dam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/", "Analisis Struktur", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/", "HYDROPOWER DSS DESIGN STUDIO", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/", "HYDROPOWER DSS Poso Energy Simulasi", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/", "USLE SDR SEDIMENT YIELD CONVERTER", "Hidrologi & Sedimentasi", ["teknik"]], ["https://adikds-byte.github.io/MinePond-Studio-PRO/", "MinePond Studio PRO", "Hidrologi & Sedimentasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/X-civil-Structure-Pro/", "X-Civil Structure Pro", "Struktur & Sipil", ["teknik"]], ["https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./", "BuildRAB AI (RAB Kontrol)", "Kalkulator & Rumah", ["teknik"]], ["https://newbieonline7.blogspot.com/", "My Blog Engineering & AI", "Blog Artikel & AI", ["web"]], ["https://adikds-byte.github.io/HACKER-SCREEN-HUD/", "Simulasi Hacker", "Animasi & AI", ["3d"]], ["https://adikds-byte.github.io/Play-Music-X-Ray/", "Play Music X Ray", "Media & Streaming", ["3d"]], ["https://adikds-byte.github.io/-AIR-STRINGS-PRO/", "Air String Pro", "Media & Streaming", ["3d"]], ["https://adikds-byte.github.io/X-Ray_Mirror/", "X Ray Mirror", "AI & Agent", ["3d"]], ["https://adikds-byte.github.io/SAFETY-OFFICER-45-DAY-ADAPTATION-KPI-HSE-COMMAND-CENTRE-PRO-/", "45 Days Safety Officer", "K3 & HSE", ["teknik"]], ["https://adikds-byte.github.io/LEAPFROG-GEO-Pemodelan-Litologi-3D-Implicit-Investigasi-Lapangan", "Leapfrog Geo Borlog & Pemodelan", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/INSTRUMENTASI-GEOTEKNIK-HIDROGEOLOGI-PAD-C-EXTENSION-Integritas-Geomembran-Kendali-TARP", "Instrumentasi Geoteknik & Kendali TARP", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/My-Profil/", "My Profil", "Animasi & AI", ["3d"]], ["https://adikds-byte.github.io/HS-GOLD-SPECTRAGEO-PRO-/", "HS-Gold SpectraGeo Pro", "Geosains & Eksplorasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/COSMOS-EXPLORER-PRO-ENSIKLOPEDIA-3D-TATA-SURYA-GALAKSI/", "Insklopedia Tata Surya", "AI & Agent", ["3d"]], ["https://adikds-byte.github.io/Earth-Watch-Indonesia/", "Earth Watch Indonesia", "AI & Agent", ["3d", "teknik"]], ["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-HIDRAULIKA-PELIMPAH-BENDUNGAN/", "Sistem Simulasi Analisis Hidraulika Pelimpah Bendungan", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DAYA-DUKUNG-TANAH-PRO-SOIL-BEARING-CAPACITY/", "Analisis Daya Dukung Tanah", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/MONITORING-PREDIKSI-CUACA/", "Monitoring Cuaca", "Klimatologi & Cuaca", ["3d"]]];
 const KIND_LABEL = {web:'Web', teknik:'Teknik', '3d':'3D'};
 function appCardHTML(a, i){
   const [u,n,c,k] = a;
@@ -1361,7 +1438,7 @@ function openChat(){
         '<b>tautan sumber</b> (Wikipedia, Google, Google Scholar, ChatGPT, Gemini, Claude, Perplexity).' +
         '<h5>Pintasan di atas kolom tulis</h5>' +
         '<ul><li><b>Programmer</b> &mdash; profil pengembang dan kanal kontak resmi.</li>' +
-        '<li><b>My Aplikasi</b> &mdash; direktori 81 aplikasi dengan pencarian.</li>' +
+        '<li><b>My Aplikasi</b> &mdash; direktori 95 aplikasi dengan pencarian.</li>' +
         '<li><b>Suara</b> &mdash; nyalakan SIRI agar jawaban dibacakan.</li></ul>');
     }, 380);
   }
@@ -1399,7 +1476,7 @@ const KB = [
       '<li><b>Pengembangan aplikasi</b> — dashboard teknik, WebGIS, visualisasi 3D, dan asisten AI.</li></ul>' +
       '<h5>Ciri cara kerja</h5>Angka harus bisa dipertanggungjawabkan: setiap hasil hitung disertai asumsi, ' +
       'batas aman, dan jejak perhitungan supaya bisa diperiksa ulang oleh pengawas atau klien.' +
-      '<h5>Jejak karya</h5>Sebanyak <span class="kv">81 aplikasi web</span> telah dibangun dan dipakai, ' +
+      '<h5>Jejak karya</h5>Sebanyak <span class="kv">95 aplikasi web</span> telah dibangun dan dipakai, ' +
       'mulai dari kalkulator geoteknik sampai asisten AI bersitasi.'
   },
   {
@@ -1443,7 +1520,7 @@ const KB = [
       '<li><b>Matrix Orbit 3D</b> — bumi 3D dengan cuaca, peta geologi, gempa, dan orbit satelit.</li>' +
       '<li><b>JARVIS AI</b> — asisten AI riset dengan jawaban bersitasi.</li>' +
       '<li><b>Stock Manager Pro</b> &amp; <b>Business Suite Pro</b> — sistem operasional bisnis.</li></ul>' +
-      'Totalnya <span class="kv">81 aplikasi web</span> (40 aplikasi web, 40 modul teknik, 26 visualisasi 3D, ada yang masuk lebih dari satu kelompok). ' +
+      'Totalnya <span class="kv">95 aplikasi web</span> (40 aplikasi web, 47 modul teknik, 38 visualisasi 3D, ada yang masuk lebih dari satu kelompok). ' +
       'Buka tab <b>Karya</b> untuk direktori lengkap dengan pencarian dan 31 kategori, atau tab <b>Produk</b> untuk etalase Aplikasi Web, Modul Teknik, dan 3D Visualisasi.'
   },
   {
@@ -1591,7 +1668,7 @@ function tryMath(text){
 }
 
 async function wikiAnswer(q){
-  const endpoint = 'https://id.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts&exintro=1&explaintext=1&redirects=1&generator=search&gsrsearch=' +
+  const endpoint = 'https://id.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts|pageimages&exintro=1&explaintext=1&piprop=thumbnail&pithumbsize=520&redirects=1&generator=search&gsrsearch=' +
     encodeURIComponent(q) + '&gsrlimit=1';
   const res = await fetch(endpoint, {mode: 'cors'});
   if (!res.ok) throw new Error('http');
@@ -1604,7 +1681,9 @@ async function wikiAnswer(q){
   const title = first.title;
   const link = 'https://id.wikipedia.org/wiki/' + encodeURIComponent(title.replace(/ /g, '_'));
   if (txt.length > 1100) txt = txt.slice(0, 1100).replace(/\s+\S*$/, '') + '…';
-  return '<b>' + title + '</b><br>' + txt +
+  const thumb = first.thumbnail && first.thumbnail.source ? first.thumbnail.source : '';
+  const img = thumb ? '<img class="vzThumb" src="' + thumb + '" alt="Ilustrasi ' + title + '" loading="lazy" referrerpolicy="no-referrer">' : '';
+  return img + '<b>' + title + '</b><br>' + txt +
     '<h5>Sumber</h5><a href="' + link + '" target="_blank" rel="noopener">Wikipedia bahasa Indonesia — ' + title + '</a>' +
     '<br><br>Ringkasan ini berasal dari ensiklopedia umum. Untuk konteks proyek Anda, tanyakan lebih spesifik ' +
     '(standar, parameter, atau kondisi lapangan) supaya jawabannya bisa lebih tajam.';
@@ -3533,10 +3612,10 @@ html:fullscreen, html:-webkit-full-screen{overscroll-behavior:none}
 
 <!-- ============ V16-V19 · GALERI FOTO ============ -->
 <div id="galOv" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galeri foto">
-  <button class="galX" id="galClose" type="button" aria-label="Tutup galeri" title="Tutup galeri (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <div class="galWrap">
     <div class="galHead">
       <div class="ghT"><b>Galeri Foto</b><span>Koleksi pribadi &middot; <b id="galN">31</b> foto</span></div>
+      <button class="galX" id="galClose" aria-label="Tutup galeri">&#10005;</button>
     </div>
     <div class="galGrid" id="galGrid"></div>
     <div class="galFoot">Ketuk foto untuk memperbesar &middot; panah kiri/kanan untuk berpindah &middot; Esc menutup</div>
@@ -3725,11 +3804,7 @@ html,body{overflow-x:clip}
   overscroll-behavior:contain;
   background:radial-gradient(120% 100% at 50% 0,rgba(6,12,24,.88),rgba(3,5,12,.95));
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-#galOv.on{display:block;animation:galFade .3s ease both}
-#galOv.closing{animation:galFadeOut .26s ease both;pointer-events:none}
-#galOv.closing .galWrap{animation:galOut .24s cubic-bezier(.4,0,1,1) both}
-@keyframes galFadeOut{from{opacity:1}to{opacity:0}}
-@keyframes galOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.975)}}
+body.galOpen #galOv{display:block;animation:galFade .28s ease both}
 @keyframes galFade{from{opacity:0}to{opacity:1}}
 .galWrap{max-width:1060px;margin:0 auto;border-radius:22px;border:1px solid rgba(120,190,255,.18);
   background:linear-gradient(160deg,rgba(12,22,40,.92),rgba(5,10,20,.97));
@@ -3741,20 +3816,7 @@ html,body{overflow-x:clip}
 .galHead b{display:block;font-family:var(--display);font-size:clamp(15px,2.4vw,19px);letter-spacing:-.2px;color:#eaf7ff}
 .galHead span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7c93b4;margin-top:3px}
 .galHead span b{display:inline;font-size:11px;color:#9fe9ff;letter-spacing:.1em}
-.galX{position:fixed;top:clamp(10px,2.4vw,22px);right:clamp(10px,2.4vw,22px);z-index:4;
-  width:46px;height:46px;border-radius:15px;cursor:pointer;display:grid;place-items:center;padding:0;
-  border:1px solid rgba(120,190,255,.32);color:#dff4ff;
-  background:linear-gradient(150deg,rgba(16,27,46,.95),rgba(6,12,24,.97));
-  box-shadow:0 20px 44px -24px #000,inset 0 1px 0 rgba(255,255,255,.08);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s,color .2s,background .2s}
-.galX svg{width:19px;height:19px}
-.galX:hover{transform:rotate(90deg) scale(1.06);border-color:rgba(255,93,143,.7);color:#fff;
-  background:linear-gradient(150deg,rgba(255,93,143,.28),rgba(139,92,246,.26))}
-.galX:active{transform:scale(.93)}
-@media (max-width:520px){.galX{width:42px;height:42px;border-radius:13px;top:12px;right:12px}}
-/* tombol X lama (di kepala panel) tidak dipakai lagi */
-.galX.old{position:static;width:36px;height:36px;border-radius:11px}
+.galX{flex:0 0 auto;width:36px;height:36px;border-radius:11px;cursor:pointer;display:grid;place-items:center;
   border:1px solid rgba(120,190,255,.26);background:rgba(9,16,30,.9);color:#b9d3ee;transition:.22s;font-size:15px}
 .galX:hover{border-color:rgba(255,93,143,.6);color:#ffd7e2;transform:rotate(90deg)}
 .galGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:10px}
@@ -3772,8 +3834,7 @@ html,body{overflow-x:clip}
 
 #galLight{position:fixed;inset:0;z-index:1300;display:none;place-items:center;padding:clamp(10px,3vw,30px);
   background:rgba(2,4,10,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#galLight.on{display:grid;animation:galFade .24s ease both}
-#galLight.closing{animation:galFadeOut .2s ease both;pointer-events:none}
+#galLight.on{display:grid;animation:galFade .22s ease both}
 #galLight img{max-width:min(92vw,900px);max-height:80vh;border-radius:16px;border:1px solid rgba(120,190,255,.24);
   box-shadow:0 40px 120px -50px #000;object-fit:contain;animation:galIn .3s cubic-bezier(.22,1,.36,1) both}
 .glNav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:14px;cursor:pointer;
@@ -3788,11 +3849,6 @@ html,body{overflow-x:clip}
   letter-spacing:.06em;color:#b9d3ee}
 @media (max-width:520px){.glNav{width:40px;height:40px;font-size:20px}#galLight img{max-height:70vh}}
 body.galOpen{overflow:hidden}
-
-/* muncul bertahap saat galeri dibuka */
-.galItem{animation:galItemIn .42s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d,0) * 12ms)}
-@keyframes galItemIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.galItem{animation:none}}
 
 </style>
 <style id="v19css">
@@ -3881,68 +3937,6 @@ footer{border-top-color:rgba(140,175,230,.14)}
   .stat{padding:13px 11px}
   .heroBio{max-width:100%}
   .btnP,.btnG{min-height:44px}
-}
-
-</style>
-<style id="v21css">
-/* ============================================================
-   V21 · WALKER DI INTERFACE GALERI + RAPI SMARTPHONE/TABLET
-   ============================================================ */
-
-/* ---- walker tetap tampil di atas latar galeri ---- */
-body.galOpen .walker{
-  z-index:1210;                 /* di atas latar galeri, di bawah panel foto */
-  opacity:.55;
-  height:min(46vh,430px);
-  right:clamp(0px,1vw,18px);
-  bottom:0;
-  pointer-events:none;
-  transition:opacity .45s ease,height .45s ease,transform .7s cubic-bezier(.22,1,.36,1);
-}
-body.galOpen .walker .tagCard,
-body.galOpen .walker .floorGlow{display:none}
-body.galOpen .walker video{mix-blend-mode:screen;opacity:.9}
-
-/* panel galeri digeser agar tidak tertutup walker (desktop lebar) */
-@media (min-width:1200px){
-  body.galOpen .galWrap{
-    max-width:min(1040px,calc(100vw - 340px));
-    margin-left:clamp(14px,3vw,50px);
-    margin-right:auto;
-  }
-}
-@media (min-width:901px) and (max-width:1199px){
-  body.galOpen .walker{height:min(34vh,300px);right:-2%;opacity:.42}
-  body.galOpen .galWrap{max-width:calc(100vw - 260px);margin-left:clamp(12px,2.4vw,26px);margin-right:auto}
-}
-
-/* tablet & ponsel: kecil di sudut, tidak menutupi teks */
-@media (max-width:900px){
-  body.galOpen .walker{height:min(18vh,140px);right:-6%;bottom:78px;opacity:.22}
-  body.galOpen .galWrap{max-width:none;margin:0 auto}
-  body.galOpen .galHead{padding-right:56px}     /* ruang untuk tombol X */
-}
-@media (max-width:520px){
-  body.galOpen .walker{height:104px;right:-12%;bottom:62px;opacity:.18}
-}
-
-/* saat foto diperbesar, walker meredup agar tidak mengganggu */
-body.galLightOpen .walker{opacity:.1}
-
-/* ---- teks & tombol galeri lebih rapi di layar kecil ---- */
-@media (max-width:900px){
-  .galHead{margin-bottom:11px}
-  .galHead b{font-size:clamp(16px,4.4vw,19px)}
-  .galHead span{font-size:10px}
-  .galFoot{font-size:10px;line-height:1.5;padding-right:2px}
-}
-@media (max-width:520px){
-  #galOv{padding:10px 10px 16px}
-  .galWrap{padding:13px 12px 14px;border-radius:18px}
-  .galGrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
-  .galItem{border-radius:11px}
-  .galItem .cap{font-size:9.5px;padding:12px 6px 5px}
-  .galHead{padding-right:52px}
 }
 
 </style>
@@ -4569,7 +4563,7 @@ body.galLightOpen .walker{opacity:.1}
     if (!grid) return;
     var h = '';
     for (var i = 0; i < GAL.length; i++){
-      h += '<button class="galItem" type="button" data-i="' + i + '" style="--d:' + i + '" aria-label="Buka foto: ' + GAL[i].n.replace(/"/g, '') + '">'
+      h += '<button class="galItem" type="button" data-i="' + i + '" aria-label="Buka foto: ' + GAL[i].n.replace(/"/g, '') + '">'
          + '<img loading="lazy" alt="' + GAL[i].n.replace(/"/g, '') + '" src="' + GAL[i].s + '">'
          + '<span class="cap">' + GAL[i].n + '</span></button>';
     }
@@ -4584,55 +4578,26 @@ body.galLightOpen .walker{opacity:.1}
     img.alt = GAL[idx].n;
     if (cap) cap.textContent = (idx + 1) + ' / ' + GAL.length + ' · ' + GAL[idx].n;
   }
-  var galToken = 0;
-
   function openLight(i){
     show(i);
-    if (light){
-      light.classList.remove('closing');
-      light.classList.add('on');
-      light.setAttribute('aria-hidden', 'false');
-    }
-    document.body.classList.add('galLightOpen');
+    light.classList.add('on');
+    light.setAttribute('aria-hidden', 'false');
   }
-  function closeLight(instant){
-    if (!light) return;
-    if (instant || !light.classList.contains('on')){
-      light.classList.remove('on', 'closing');
-      light.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('galLightOpen');
-      return;
-    }
-    light.classList.add('closing');
-    setTimeout(function(){
-      light.classList.remove('closing', 'on');
-      light.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('galLightOpen');
-    }, 210);
+  function closeLight(){
+    light.classList.remove('on');
+    light.setAttribute('aria-hidden', 'true');
   }
   function openGal(){
     render();
-    galToken++;
-    if (ov){
-      ov.classList.remove('closing');
-      ov.classList.add('on');
-      ov.setAttribute('aria-hidden', 'false');
-    }
     document.body.classList.add('galOpen');
+    ov.setAttribute('aria-hidden', 'false');
     var dock = document.getElementById('dock');
     if (dock) dock.classList.remove('open');
   }
   function closeGal(){
-    if (!ov || ov.classList.contains('closing')) return;
-    closeLight(true);
-    var token = ++galToken;
-    ov.classList.add('closing');
+    closeLight();
     document.body.classList.remove('galOpen');
-    setTimeout(function(){
-      if (token !== galToken) return;          /* dibuka lagi sebelum animasi selesai */
-      ov.classList.remove('closing', 'on');
-      ov.setAttribute('aria-hidden', 'true');
-    }, 270);
+    ov.setAttribute('aria-hidden', 'true');
   }
 
   function wire(){
@@ -4767,5 +4732,329 @@ body.galLightOpen .walker{opacity:.1}
 })();
 
 </script>
+
+<script id="v21js">
+(function(){
+"use strict";
+var q = function(sel, root){ return (root || document).querySelector(sel); };
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+
+/* ---------------- 1. JAM & TANGGAL DASBOR (MASEHI + HIJRIYAH) ---------------- */
+var WD = {Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6};
+function jkt(){
+  var o = {};
+  try {
+    var f = new Intl.DateTimeFormat("en-GB", { timeZone:"Asia/Jakarta", weekday:"short", day:"2-digit",
+      month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
+    f.formatToParts(new Date()).forEach(function(p){ o[p.type] = p.value; });
+  } catch(e){
+    var n = new Date();
+    o = { weekday:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][n.getDay()], day:pad2(n.getDate()),
+          month:pad2(n.getMonth()+1), year:"" + n.getFullYear(),
+          hour:pad2(n.getHours()), minute:pad2(n.getMinutes()), second:pad2(n.getSeconds()) };
+  }
+  return o;
+}
+function tickDash(){
+  var o = jkt();
+  var a = q("#ddDay"), b = q("#ddDate"), c = q("#ddHij"), d = q("#ddTime");
+  var di = WD[o.weekday], mi = parseInt(o.month, 10) - 1;
+  try {
+    if (a) a.textContent = (typeof HARI !== "undefined" ? HARI[di] : o.weekday) + ",";
+    if (b) b.textContent = parseInt(o.day, 10) + " " + (typeof BULAN !== "undefined" ? BULAN[mi] : o.month) + " " + o.year;
+    if (c) c.textContent = hijriDate(new Date(parseInt(o.year,10), mi, parseInt(o.day,10), 12, 0, 0));
+  } catch(e){}
+  if (d) d.textContent = o.hour + ":" + o.minute + ":" + o.second;
+}
+tickDash();
+setInterval(tickDash, 1000);
+
+/* ---------------- 2. MESIN JAWABAN VISUAL ---------------- */
+var C = { cy:"#38e8ff", vi:"#8b5cf6", go:"#ffce6b", ro:"#ff5d8f", li:"#7cf9b0", bl:"#5b8cff", gr:"#4a6b8a" };
+var APPZ = (typeof APPS !== "undefined" && APPS) ? APPS : [];
+
+function kpis(list){
+  return '<div class="vzGrid">' + list.map(function(x){
+    return '<div class="vzKpi"><b' + (x[2] ? ' style="color:' + x[2] + '"' : '') + '>' + x[0] + '</b><span>' + x[1] + '</span></div>';
+  }).join("") + '</div>';
+}
+function bars(list){
+  return '<div class="vzBars">' + list.map(function(it, i){
+    var c1 = it.c || C.cy, c2 = it.c2 || C.vi;
+    return '<div class="vzBar"><div class="t"><span>' + it.l + '</span><i>' + (it.v == null ? "" : it.v) + '</i></div>' +
+      '<div class="track"><span class="fill" style="--w:' + it.w + '%;--d:' + (i * 0.07).toFixed(2) + 's;background:linear-gradient(90deg,' + c1 + ',' + c2 + ')"></span></div></div>';
+  }).join("") + '</div>';
+}
+function flow(list){
+  return '<div class="vzFlow">' + list.map(function(t, i){
+    return (i ? '<span class="vzArrow">›</span>' : '') + '<span class="vzStep"><i>' + (i + 1) + '</i>' + esc(t) + '</span>';
+  }).join("") + '</div>';
+}
+function chips(list){
+  return '<div class="vzChips">' + list.map(function(t){
+    var m = /^(.+)\|(g|v)$/.exec(t);
+    return '<span class="vzChip ' + (m ? m[2] : '') + '">' + esc(m ? m[1] : t) + '</span>';
+  }).join("") + '</div>';
+}
+function card(t, body, link){
+  return '<div class="vzCard"><b>' + t + '</b><span>' + body + '</span>' +
+    (link ? '<span style="margin-top:4px"><a href="' + link[1] + '" target="_blank" rel="noopener">' + link[0] + ' →</a></span>' : '') + '</div>';
+}
+function note(t){ return '<div class="vzNote">' + t + '</div>'; }
+
+function donut(){
+  var cats = {}, order = [];
+  APPZ.forEach(function(a){ if (!cats[a[2]]) { cats[a[2]] = 0; order.push(a[2]); } cats[a[2]]++; });
+  var arr = order.map(function(k){ return [k, cats[k]]; }).sort(function(a, b){ return b[1] - a[1]; });
+  var top = arr.slice(0, 5), rest = arr.slice(5).reduce(function(n, x){ return n + x[1]; }, 0);
+  if (rest) top.push(["Lainnya", rest]);
+  var cols = [C.cy, C.vi, C.go, C.li, C.ro, C.bl, C.gr];
+  var total = top.reduce(function(n, x){ return n + x[1]; }, 0), acc = 0, segs = [];
+  top.forEach(function(x, i){
+    var from = acc / total * 360; acc += x[1]; var to = acc / total * 360;
+    segs.push(cols[i % cols.length] + " " + from.toFixed(1) + "deg " + to.toFixed(1) + "deg");
+  });
+  var legend = top.map(function(x, i){
+    return '<span><i class="vzDot" style="background:' + cols[i % cols.length] + '"></i>' + esc(x[0]) + ' (' + x[1] + ')</span>';
+  }).join("");
+  return '<div class="vzDonutWrap"><div class="vzDonut" style="background:conic-gradient(' + segs.join(",") + ')">' +
+    '<div class="vzDonutIn"><b>' + total + '</b><span>aplikasi</span></div></div><div class="vzLegend">' + legend + '</div></div>';
+}
+function slopeSvg(){
+  return '<svg class="vzSvg" viewBox="0 0 300 120" role="img" aria-label="Sketsa lereng, muka air tanah, dan bidang gelincir">' +
+    '<defs><linearGradient id="vzg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4b70"/><stop offset="1" stop-color="#101f33"/></linearGradient></defs>' +
+    '<path d="M6 96 L112 30 L294 96 Z" fill="url(#vzg1)" stroke="#3d6288" stroke-width="1.2"/>' +
+    '<path d="M12 104 Q124 38 288 104" fill="none" stroke="' + C.cy + '" stroke-width="1.6" stroke-dasharray="5 4"/>' +
+    '<path d="M18 90 L292 90" stroke="' + C.vi + '" stroke-width="1" stroke-dasharray="2 5"/>' +
+    '<circle cx="150" cy="70" r="2.6" fill="' + C.go + '"/>' +
+    '<text x="150" y="64" fill="' + C.go + '" font-size="7" text-anchor="middle">bidang gelincir</text>' +
+    '<text x="20" y="114" fill="#7f9db9" font-size="7">muka air tanah</text>' +
+    '<text x="204" y="48" fill="#9fc0dc" font-size="7">lereng</text>' +
+    '<text x="120" y="90" fill="#7f9db9" font-size="7">tanah dasar</text></svg>';
+}
+function orbitSvg(){
+  return '<svg class="vzSvg" viewBox="0 0 300 152" role="img" aria-label="Bumi dengan tiga orbit satelit">' +
+    '<defs><radialGradient id="vzEg" cx="35%" cy="30%"><stop offset="0" stop-color="#7fe9ff"/><stop offset="55%" stop-color="#2f7bd6"/><stop offset="100%" stop-color="#0b2340"/></radialGradient></defs>' +
+    '<circle cx="150" cy="76" r="27" fill="url(#vzEg)"/>' +
+    '<ellipse cx="150" cy="76" rx="66" ry="20" fill="none" stroke="rgba(56,232,255,.45)" stroke-dasharray="3 4"/>' +
+    '<ellipse cx="150" cy="76" rx="92" ry="31" fill="none" stroke="rgba(139,92,246,.42)" stroke-dasharray="3 4" transform="rotate(-17 150 76)"/>' +
+    '<ellipse cx="150" cy="76" rx="116" ry="43" fill="none" stroke="rgba(255,206,107,.34)" stroke-dasharray="3 4" transform="rotate(15 150 76)"/>' +
+    '<circle r="3.2" fill="' + C.cy + '"><animateMotion dur="6s" repeatCount="indefinite" path="M84,76 a66,20 0 1,0 132,0 a66,20 0 1,0 -132,0"/></circle>' +
+    '<circle r="3.2" fill="' + C.vi + '"><animateMotion dur="9s" repeatCount="indefinite" path="M58,76 a92,31 0 1,0 184,0 a92,31 0 1,0 -184,0"/></circle>' +
+    '<circle r="3.2" fill="' + C.go + '"><animateMotion dur="13s" repeatCount="indefinite" path="M34,76 a116,43 0 1,0 232,0 a116,43 0 1,0 -232,0"/></circle>' +
+    '<text x="150" y="146" fill="#7f9db9" font-size="7" text-anchor="middle">lintasan satelit berubah seperti model atom</text></svg>';
+}
+function clockSvg(){
+  return '<svg class="vzSvg vzClock" viewBox="0 0 100 100" style="max-width:128px;margin:2px auto 0" role="img" aria-label="Jam analog">' +
+    '<circle cx="50" cy="50" r="45" fill="rgba(8,16,30,.85)" stroke="rgba(56,232,255,.4)" stroke-width="1.4"/>' +
+    '<circle cx="50" cy="50" r="39" fill="none" stroke="rgba(120,190,255,.14)" stroke-width=".8"/>' +
+    '<g stroke="#7fa8c8" stroke-width="1.2">' +
+    '<line x1="50" y1="9" x2="50" y2="14"/><line x1="50" y1="86" x2="50" y2="91"/>' +
+    '<line x1="9" y1="50" x2="14" y2="50"/><line x1="86" y1="50" x2="91" y2="50"/></g>' +
+    '<g class="vzH"><line x1="50" y1="50" x2="50" y2="27" stroke="#eafcff" stroke-width="3.2" stroke-linecap="round"/></g>' +
+    '<g class="vzM"><line x1="50" y1="50" x2="50" y2="19" stroke="' + C.cy + '" stroke-width="2.2" stroke-linecap="round"/></g>' +
+    '<g class="vzS"><line x1="50" y1="50" x2="50" y2="16" stroke="' + C.ro + '" stroke-width="1.2" stroke-linecap="round"/></g>' +
+    '<circle cx="50" cy="50" r="2.4" fill="' + C.go + '"/></svg>';
+}
+
+var BUILD = {
+  geoteknik: function(){
+    return bars([
+      { l:"FK statik (SNI 8460)", v:"1,5", w:83, c:C.li, c2:C.cy },
+      { l:"FK gempa OBE", v:"1,2", w:67, c:C.cy, c2:C.bl },
+      { l:"FK gempa MDE", v:"1,1", w:61, c:C.go, c2:C.ro }
+    ]) + slopeSvg() +
+    chips(["Bishop & Fellenius", "Rembesan & jaringan aliran", "TSF & bendungan", "Instrumentasi"])
+    + note("Ambang faktor keamanan mengikuti SNI 8460:2017. Bila hasil hitung di bawah ambang, prioritas perbaikan biasanya penurunan muka air, perkuatan kaki lereng, atau perubahan geometri.");
+  },
+  struktur: function(){
+    return chips(["SNI 1726|g", "SNI 1727|g", "SNI 2847|g", "SNI 1729|g", "SNI 2833|g"]) +
+      flow(["Beban rencana", "Kombinasi", "Analisis", "Kapasitas", "Kontrol"]) +
+      bars([
+        { l:"Beban mati & hidup", w:70, v:"SNI 1727", c:C.cy, c2:C.bl },
+        { l:"Gempa", w:55, v:"SNI 1726", c:C.vi, c2:C.ro },
+        { l:"Beton bertulang", w:62, v:"SNI 2847", c:C.li, c2:C.cy },
+        { l:"Baja", w:50, v:"SNI 1729", c:C.go, c2:C.ro }
+      ]) + note("Setiap hasil analisis struktur perlu menyebut kombinasi pembebanan dan pasal SNI yang dipakai, agar bisa diperiksa ulang oleh pengawas atau klien.");
+  },
+  hidrologi: function(){
+    return '<div class="vzEq">A = <em>R</em> · <em>K</em> · <em>LS</em> · <em>C</em> · <em>P</em></div>' +
+      chips(["R curah hujan", "K erodibilitas", "LS panjang-lereng", "C tutupan lahan", "P konservasi"]) +
+      flow(["Hujan", "Limpasan", "Erosi", "Angkutan sedimen"]) +
+      note("Persamaan USLE dipakai untuk menduga erosi lahan; hasilnya dikalibrasi dengan SDR (sediment delivery ratio) sebelum dipakai untuk neraca sedimen.");
+  },
+  bumi: function(){
+    return orbitSvg() + kpis([["3", "orbit satelit", C.cy], ["3D", "globe tekstur NASA", C.vi], ["60", "fps target", C.go], ["AI", "asisten", C.li]]) +
+      note("Globe memakai tekstur satelit asli, lapisan awan berputar, dan pendar atmosfer. Kemiringan tiap orbit berosilasi sehingga lintasannya tidak pernah sama.");
+  },
+  ai: function(){
+    return flow(["Pertanyaan", "Normalisasi", "Basis lokal", "Ensiklopedia", "Jawaban + sumber"]) +
+      kpis([[APPZ.length, "aplikasi terindeks", C.cy], ["8", "kanal sumber", C.vi], ["ID", "bahasa", C.go], ["SIRI", "suara", C.li]]) +
+      note("Jawaban disusun dari basis pengetahuan lokal; bila topik di luar cakupan, sistem mencari ke ensiklopedia lalu menandai sumbernya.");
+  },
+  karya: function(){
+    return kpis([[APPZ.length, "aplikasi", C.cy], ["47", "modul teknik", C.vi], ["38", "visualisasi 3D", C.go], ["AI", "asisten", C.li]]) +
+      donut() + note("Semua aplikasi dapat dibuka langsung. Gunakan tombol My Aplikasi untuk pencarian cepat berdasarkan nama atau kategori.");
+  },
+  layanan: function(){
+    return '<div class="vzCards">' +
+      card("Konsultan teknik", "Kajian geoteknik, hidrologi, dan keamanan bendungan beserta laporan teknis.") +
+      card("Supervisi", "Pendampingan pelaksanaan, kontrol mutu, dan verifikasi hasil lapangan.") +
+      card("Pemrograman", "Aplikasi analisis, dashboard, WebGIS, dan asisten AI sesuai kebutuhan proyek.") +
+      '</div>' + chips(["Harga negosiasi", "Sesuai kerumitan|g", "Laporan Word/PDF", "Data bisa diperiksa"]) +
+      note("Lingkup, jadwal, dan biaya ditetapkan setelah kebutuhan dan data lapangan jelas.");
+  },
+  kontak: function(){
+    return '<div class="vzCards">' +
+      card("WhatsApp", "0822-3103-6047 — jalur tercepat untuk diskusi teknis.", ["Chat WhatsApp", "https://wa.me/6282231036047"]) +
+      card("Blog", "newbieonline7.blogspot.com — catatan engineering dan AI.", ["Buka blog", "https://newbieonline7.blogspot.com"]) +
+      card("Facebook", "facebook.com/m.hartadi — jejaring profesional.", ["Buka Facebook", "https://facebook.com/m.hartadi"]) +
+      '</div>' + note("Untuk pekerjaan resmi, sebutkan lokasi proyek, jenis pekerjaan, dan tenggat agar penawaran bisa langsung disusun.");
+  },
+  skill: function(){
+    return bars([
+      { l:"Geoteknik & stabilitas lereng", v:"95%", w:95, c:C.li, c2:C.cy },
+      { l:"Rembesan & bendungan", v:"93%", w:93, c:C.cy, c2:C.bl },
+      { l:"HTML / CSS / JavaScript", v:"92%", w:92, c:C.bl, c2:C.vi },
+      { l:"Struktur & SNI", v:"90%", w:90, c:C.vi, c2:C.ro },
+      { l:"Hidrologi & hidrolika", v:"88%", w:88, c:C.cy, c2:C.li },
+      { l:"AI / chatbot / RAG", v:"87%", w:87, c:C.go, c2:C.ro },
+      { l:"Python & pengolahan data", v:"85%", w:85, c:C.gr, c2:C.cy },
+      { l:"WebGIS & visualisasi 3D", v:"82%", w:82, c:C.ro, c2:C.vi }
+    ]) + note("Penilaian ini menggambarkan porsi pekerjaan sehari-hari, bukan sertifikasi. Alat bantu: GeoStudio, PLAXIS, GEO5, AutoCAD, Python, dan JavaScript.");
+  },
+  profil: function(){
+    return kpis([[APPZ.length, "aplikasi web", C.cy], ["47", "modul teknik", C.vi], ["3", "disiplin ilmu", C.go], ["AI", "asisten", C.li]]) +
+      flow(["Teknik Sipil", "Geoteknik", "Struktur", "AI & aplikasi"]) +
+      note("Berbasis di Kudus, Jawa Tengah. Fokus pada pekerjaan yang bisa dipertanggungjawabkan: asumsi jelas, hitungan bisa diperiksa, dan laporan siap serah.");
+  },
+  lokasi: function(){
+    return kpis([["Kudus", "kota domisili", C.cy], ["Jawa Tengah", "provinsi", C.vi], ["±6,8° LS", "lintang", C.go], ["110,8° BT", "bujur", C.li]]) +
+      note("Pekerjaan lapangan dapat dilakukan di seluruh Indonesia dengan penjadwalan survei dan koordinasi jarak jauh untuk analisis.");
+  },
+  waktu: function(){
+    return '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' + clockSvg() +
+      '<div style="flex:1;min-width:130px">' + kpis([["Masehi", "kalender matahari", C.cy], ["Hijriah", "kalender bulan", C.go]]) + '</div></div>' +
+      note("Tanggal Hijriah dihitung dengan kalender Umm al-Qura, sehingga bisa berbeda satu hari dari penetapan pemerintah.");
+  },
+  thanks: function(){
+    return flow(["Tanya teknis", "Minta contoh", "Buka aplikasi", "Hubungi langsung"]) +
+      note("Kalau ada topik lain, tuliskan saja. Saya akan jelaskan bertahap dengan visual dan sumbernya.");
+  },
+  sapa: function(){
+    return '<div class="vzCards">' +
+      card("Profil & pengalaman", "Siapa, di mana, dan apa yang dikerjakan.") +
+      card("Ilmu teknik", "Geoteknik, struktur, hidrologi, sedimen.") +
+      card("Karya & aplikasi", APPZ.length + " aplikasi siap dibuka.") +
+      '</div>' + chips(["Coba: apa itu geoteknik", "Coba: layanan", "Coba: my aplikasi"]);
+  },
+  umum: function(text, html){
+    var heads = [], re = /<h5[^>]*>([\s\S]*?)<\/h5>/gi, m;
+    while ((m = re.exec(html))) {
+      var t = m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (t) heads.push(t);
+    }
+    var words = String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    var kws = String(text || "").replace(/[^\w\s]/g, " ").split(/\s+/).filter(function(w){ return w.length > 3; }).slice(0, 5);
+    var out = flow(["Pertanyaan", "Pencarian", "Artikel", "Ringkasan"]);
+    out += kpis([
+      [Math.max(1, Math.round(words / 180 * 10) / 10), "menit baca", C.cy],
+      [words, "kata", C.vi],
+      [Math.max(1, heads.length), "bagian", C.go],
+      ["8", "kanal sumber", C.li]
+    ]);
+    if (heads.length >= 2) out += note("<b style='color:#cfe6ff'>Struktur jawaban:</b> " + heads.slice(0, 5).map(esc).join(" \u00b7 "));
+    if (kws.length) out += chips(kws);
+    out += note("Ringkasan ini berasal dari ensiklopedia. Untuk keputusan teknis, jadikan standar atau pedoman resmi sebagai rujukan utama.");
+    return out;
+  }
+};
+
+var TOPICS = [
+  { id:"geoteknik", re:/(geoteknik|tanah|lereng|longsor|slope|stabilitas|bishop|faktor keamanan|rembesan|seepage|tailing|tsf|fondasi|pondasi|bendungan|\bdam\b|instrumentasi)/i, label:"Geoteknik & keamanan lereng" },
+  { id:"struktur", re:/(struktur|sni|beton|baja|balok|kolom|jembatan|gempa|beban|momen|geser|lendutan|drift|rab)/i, label:"Struktur & standar" },
+  { id:"hidrologi", re:/(hidrologi|hidrolika|banjir|debit|curah hujan|usle|\bsdr\b|sedimen|erosi|pasang surut|pasut|gelombang|pantai|abrasi|drainase|pelimpah)/i, label:"Hidrologi & sedimen" },
+  { id:"bumi", re:/(bumi|earth|orbit|satelit|atom|animasi|loading|globe|3d)/i, label:"Bumi 3D & orbit" },
+  { id:"ai", re:/(\bai\b|kecerdasan buatan|chatbot|machine learning|\bllm\b|algoritma|otomasi|pemrograman|koding|coding|website|web|javascript|python)/i, label:"AI & teknologi" },
+  { id:"karya", re:/(karya|portofolio|aplikasi|proyek|project)/i, label:"Direktori karya" },
+  { id:"layanan", re:/(layanan|jasa|produk|paket|harga|biaya|tarif|fee|penawaran|order|sewa)/i, label:"Layanan & harga" },
+  { id:"kontak", re:/(kontak|hubungi|whatsapp|email|facebook|blog|telepon|nomor|kolaborasi|kerja sama|kerjasama|rekrut|hire)/i, label:"Kanal kontak" },
+  { id:"skill", re:/(skill|keahlian|kemampuan|kompeten|tools|software|mastery)/i, label:"Peta keahlian" },
+  { id:"lokasi", re:/(lokasi|domisili|alamat|kota|dimana|di mana|kudus|jawa tengah)/i, label:"Lokasi kerja" },
+  { id:"waktu", re:/(jam berapa|pukul|tanggal|hijriah|hijriyah|hari apa|waktu sekarang)/i, label:"Waktu & kalender" },
+  { id:"thanks", re:/(terima kasih|makasih|thanks|thank you|mantap|keren|bagus)/i, label:"Lanjutan" },
+  { id:"sapa", re:/(halo|hallo|hai\b|hello|hei|selamat (pagi|siang|sore|malam)|assalam|salam)/i, label:"Mulai dari sini" },
+  { id:"profil", re:/(siapa|profil|tentang|perkenalkan|biodata|hartadi|beliau|pemilik|owner)/i, label:"Profil singkat" }
+];
+
+function vizFor(text, html){
+  var t = (text || "").toLowerCase(), topic = null;
+  for (var i = 0; i < TOPICS.length; i++) { if (TOPICS[i].re.test(t)) { topic = TOPICS[i]; break; } }
+  var id = topic ? topic.id : "umum";
+  var label = topic ? topic.label : "Peta jawaban";
+  var body;
+  try { body = (BUILD[id] || BUILD.umum)(text, html); } catch(e){ body = BUILD.umum(text, html); }
+  return '<div class="vz"><div class="vzHead">' +
+    '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 4-6"/></svg>' +
+    '<b>VISUAL</b><span>· ' + label + '</span>' +
+    '<button class="vzTog" type="button">Sembunyikan</button></div>' +
+    '<div class="vzBody">' + body + '</div></div>';
+}
+
+function wire(el){
+  if (!el) return;
+  var tog = el.querySelector(".vzTog");
+  if (tog) tog.addEventListener("click", function(){
+    var box = tog.closest(".vz");
+    var col = box.classList.toggle("vzCollapsed");
+    tog.textContent = col ? "Tampilkan" : "Sembunyikan";
+  });
+  var clk = el.querySelector(".vzClock");
+  if (clk) {
+    var hh = clk.querySelector(".vzH"), mm = clk.querySelector(".vzM"), ss = clk.querySelector(".vzS");
+    var upd = function(){
+      var d = new Date();
+      if (hh) hh.setAttribute("transform", "rotate(" + ((d.getHours() % 12) * 30 + d.getMinutes() * 0.5) + " 50 50)");
+      if (mm) mm.setAttribute("transform", "rotate(" + (d.getMinutes() * 6) + " 50 50)");
+      if (ss) ss.setAttribute("transform", "rotate(" + (d.getSeconds() * 6) + " 50 50)");
+    };
+    upd();
+    var iv = setInterval(function(){ if (!document.body.contains(clk)) { clearInterval(iv); return; } upd(); }, 1000);
+  }
+}
+
+/* ---------------- 3. SAMBUNG KE PIPELINE CHATBOT ---------------- */
+try {
+  var _addMsg = addMsg;
+  addMsg = function(who, html){
+    var el = _addMsg(who, html);
+    if (who === "ai") { try { wire(el); } catch(e){} }
+    return el;
+  };
+  var _answer = answer;
+  answer = async function(text){
+    var html = await _answer(text);
+    try { return html + vizFor(text, html); } catch(e){ return html; }
+  };
+} catch(e){}
+
+/* suara SIRI tidak membaca isi visual */
+try {
+  if (window.SIRI && window.SIRI.speak) {
+    var _speak = window.SIRI.speak;
+    window.SIRI.speak = function(html){
+      var d = document.createElement("div");
+      d.innerHTML = String(html);
+      d.querySelectorAll(".vz,.srcBox,.vzThumb").forEach(function(n){ n.parentNode.removeChild(n); });
+      return _speak(d.innerHTML);
+    };
+  }
+} catch(e){}
+
+window.vizFor = vizFor;
+})();
+</script>
+
 </body>
 </html>
