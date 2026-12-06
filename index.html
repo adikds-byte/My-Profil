@@ -1153,6 +1153,36 @@ body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 152px + 96px
   body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 214px + 96px)}
 }
 </style>
+<style id="v31css">
+/* ===== V31: sembunyikan chatbot saat Play Music + bar irama mini + panel lirik ===== */
+body.mpOpen #chatFab,body.mpOpen #chatWrap{display:none!important}
+
+#mpMini{overflow:hidden;padding-top:9px}
+#mpMiniBars{position:absolute;left:0;right:0;top:0;width:100%;height:7px;display:block;pointer-events:none;
+  border-radius:14px 14px 0 0;opacity:.95}
+@media(max-width:520px){#mpMiniBars{display:none}}
+
+.mpLy{margin-top:9px;border-top:1px dashed rgba(120,190,235,.24);padding-top:9px;display:flex;flex-direction:column;gap:7px}
+.mpLyHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:#8fb0cc;min-width:0}
+.mpLyHead b{color:#cfe7fb;letter-spacing:.16em;white-space:nowrap}
+.mpLyHead span{text-transform:none;letter-spacing:.02em;font-size:9.5px;color:#8fb0cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpLyRow{display:flex;gap:6px;min-width:0}
+.mpLyRow input{flex:1;min-width:0;background:rgba(6,12,24,.62);border:1px solid rgba(120,190,235,.26);border-radius:10px;
+  padding:8px 10px;color:#dff1ff;font-size:11.5px;font-family:inherit}
+.mpLyRow input:focus{outline:none;border-color:rgba(56,232,255,.7);box-shadow:0 0 0 3px rgba(56,232,255,.12)}
+.mpLyRow .mpBtn{padding:8px 10px;font-size:10.5px;flex:0 0 auto}
+.mpLyBody{max-height:150px;overflow:auto;border:1px solid rgba(120,190,235,.18);border-radius:10px;padding:9px 11px;
+  background:rgba(6,12,24,.45);font-size:11.5px;line-height:1.6;color:#d7e9fb;white-space:pre-wrap;letter-spacing:.01em}
+.mpLyBody b{color:#8fe9ff}
+.mpLyBody a{color:#8fe9ff;text-decoration:underline}
+.mpLyEdit{width:100%;min-height:86px;resize:vertical;background:rgba(6,12,24,.72);border:1px solid rgba(56,232,255,.45);
+  border-radius:10px;padding:9px 11px;color:#e6f5ff;font-family:inherit;font-size:11.5px;line-height:1.55}
+.mpLyEdit:focus{outline:none;border-color:rgba(56,232,255,.85);box-shadow:0 0 0 3px rgba(56,232,255,.12)}
+.mpLyAct{display:flex;gap:6px;flex-wrap:wrap}
+.mpLyAct .mpBtn{padding:7px 10px;font-size:10.5px}
+@media(max-width:520px){.mpLyBody{max-height:120px}#mpMini{padding-top:6px}}
+</style>
 </head>
 <body class="locked">
 
@@ -1666,6 +1696,21 @@ body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 152px + 96px
             <input id="mpVol" type="range" min="0" max="100" value="85" aria-label="Volume" />
           </div>
         </div>
+        <div class="mpLy" id="mpLy">
+          <div class="mpLyHead"><b>Lirik</b><span id="mpLyStat">belum ada lirik</span></div>
+          <div class="mpLyRow">
+            <input id="mpLyIn" type="text" placeholder="Judul / artis untuk cari lirik&hellip;" aria-label="Kata kunci lirik" />
+            <button class="mpBtn prim" id="mpLyGo" type="button" title="Cari lirik otomatis di internet">Cari</button>
+            <button class="mpBtn" id="mpLyLocal" type="button" title="Tulis atau tempel lirik sendiri">Lokal</button>
+          </div>
+          <div class="mpLyBody" id="mpLyBody">Tekan <b>Cari</b> untuk mencari lirik otomatis di internet, atau <b>Lokal</b> untuk menulis / menempel lirik sendiri.</div>
+          <textarea id="mpLyEdit" class="mpLyEdit" rows="4" placeholder="Tempel atau tulis lirik di sini, lalu tekan Simpan." hidden></textarea>
+          <div class="mpLyAct" id="mpLyAct" hidden>
+            <button class="mpBtn prim" id="mpLySave" type="button">Simpan</button>
+            <button class="mpBtn" id="mpLyCancel" type="button">Batal</button>
+            <button class="mpBtn danger" id="mpLyDel" type="button">Hapus</button>
+          </div>
+        </div>
       </aside>
     </div>
   </div>
@@ -1682,6 +1727,7 @@ body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 152px + 96px
 </div>
 
 <div id="mpMini" aria-live="polite">
+  <canvas id="mpMiniBars" aria-hidden="true"></canvas>
   <div class="mpMiniThumb" id="mpMiniThumb"></div>
   <button id="mpMiniPlay" type="button" title="Putar / jeda" aria-label="Putar atau jeda">&#9654;</button>
   <div class="mpMiniTxt">
@@ -5684,6 +5730,7 @@ function setNow(){
   var t=MP.tracks[MP.idx]; if(!t) return clearNow();
   el('mpTitle').textContent=t.title||'Tanpa judul';
   el('mpSub').textContent=(t.type==='yt'?'YouTube · ':'Berkas lokal · ')+(t.type==='yt'?(t.vid||''):'audio');
+  try{ lyAuto() }catch(e){}
 }
 
 /* ---------- audio graph ---------- */
@@ -5774,6 +5821,7 @@ function showMini(){
   MINI.hidden=false;
   document.body.classList.add('mpMiniOn');
   updateMini();
+  initMiniBars();
   if(!MP.raf) startLoop();
 }
 function hideMini(){ document.body.classList.remove('mpMiniOn') }
@@ -5803,6 +5851,128 @@ function updateMini(){
     }catch(e){}
   }
 }
+/* ---------- V31: bar irama warna-warni di atas mini player ---------- */
+var MB={c:null,x:null,w:0,h:0,dpr:1};
+function initMiniBars(){
+  var c=el('mpMiniBars'); if(!c) return;
+  var r=c.getBoundingClientRect(); if(!r.width) return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  MB.c=c; MB.x=c.getContext('2d'); MB.dpr=dpr; MB.w=r.width; MB.h=r.height;
+  c.width=Math.round(MB.w*dpr); c.height=Math.round(MB.h*dpr);
+  MB.x.setTransform(dpr,0,0,dpr,0,0);
+}
+function drawMiniBars(){
+  var c=el('mpMiniBars'); if(!c || !miniOn()) return;
+  if(c.offsetParent===null) return;
+  var r=c.getBoundingClientRect();
+  if(!MB.c || MB.c!==c || Math.abs(MB.w-r.width)>1 || MB.h!==r.height) initMiniBars();
+  var x=MB.x; if(!x) return;
+  var w=MB.w, h=MB.h; if(!w || !h) return;
+  x.clearRect(0,0,w,h);
+  var t=MP.tracks[MP.idx];
+  var live=(MP.analyser && t && t.type==='file' && !MP.audio.paused && MP.freq);
+  var N=Math.max(24,Math.min(64,Math.round(w/6)));
+  var bw=w/N;
+  for(var i=0;i<N;i++){
+    var v;
+    if(live){ v=MP.freq[Math.floor(i*MP.freq.length/N)]/255 }
+    else { v=Math.max(.08, MP.energy*(0.5+0.5*Math.abs(Math.sin(MP.phase*3+i*0.55)))) }
+    v=Math.min(1,Math.max(.05,v));
+    var bh=Math.max(1.5, v*h);
+    var hue=(170 + i*(190/N) + MP.phase*26)%360;
+    x.fillStyle='hsla('+hue.toFixed(0)+',100%,'+(58+v*16).toFixed(0)+'%,.95)';
+    x.fillRect(i*bw, h-bh, Math.max(1,bw-1.2), bh);
+  }
+}
+
+/* ---------- V31: lirik otomatis di internet / input lokal ---------- */
+var LY={busy:false, seq:0, tried:{}};
+function lyEsc(t){ return String(t||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
+function lyStore(){ try{ return JSON.parse(localStorage.getItem('mh_mp_lyrics')||'{}') }catch(e){ return {} } }
+function lyPersist(o){ try{ localStorage.setItem('mh_mp_lyrics', JSON.stringify(o)) }catch(e){} }
+function lyStatus(t){ var s=el('mpLyStat'); if(s) s.textContent=t||'' }
+function lyCleanTitle(t){
+  return String(t||'')
+    .replace(/\.[a-z0-9]{2,4}$/i,' ')
+    .replace(/\((?:[^)]*)\)|\[[^\]]*\]/g,' ')
+    .replace(/\b(official|video|lyric|lyrics|audio|music|remaster(?:ed)?|hd|4k|mv|m\/v|clip|full|topic)\b/gi,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function lyCurrentKey(){ var t=MP.tracks[MP.idx]; return t?lyCleanTitle(t.title).toLowerCase():'' }
+function lyRender(text,meta){
+  var b=el('mpLyBody'); if(!b) return;
+  b.textContent=text||'';
+  if(meta) lyStatus(meta);
+}
+function lyFetchJSON(url,ms){
+  return new Promise(function(resolve,reject){
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var to=setTimeout(function(){ if(ctl){ try{ ctl.abort() }catch(e){} } reject(new Error('timeout')) }, ms||9000);
+    fetch(url, ctl?{signal:ctl.signal}:{}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json() })
+      .then(function(j){ clearTimeout(to); resolve(j) })
+      .catch(function(e){ clearTimeout(to); reject(e) });
+  });
+}
+function lySearch(q){
+  q=(q||'').trim(); if(!q){ lyStatus('isi judul dulu'); return }
+  var seq=++LY.seq; LY.busy=true; lyStatus('mencari di internet...');
+  var b=el('mpLyBody'); if(b) b.innerHTML='Mencari lirik untuk <b>'+lyEsc(q)+'</b>&hellip;';
+  lyFetchJSON('https://api.lyrics.ovh/suggest/'+encodeURIComponent(q),9000).then(function(j){
+    var hit=(j&&j.data&&j.data[0])||null;
+    if(!hit) throw new Error('kosong');
+    if(seq!==LY.seq) return null;
+    lyStatus(hit.artist.name+' \u00b7 '+hit.title);
+    return lyFetchJSON('https://api.lyrics.ovh/v1/'+encodeURIComponent(hit.artist.name)+'/'+encodeURIComponent(hit.title),12000).then(function(l){
+      if(seq!==LY.seq) return;
+      var txt=String((l&&l.lyrics)||'').replace(/\r/g,'').trim();
+      if(!txt) throw new Error('kosong');
+      var key=lyCurrentKey()||q.toLowerCase();
+      var st=lyStore(); st[key]={t:txt,m:hit.artist.name+' \u00b7 '+hit.title,src:'internet'}; lyPersist(st);
+      lyRender(txt, hit.artist.name+' \u00b7 '+hit.title);
+    });
+  }).catch(function(){
+    if(seq!==LY.seq) return;
+    lyStatus('lirik tidak ditemukan');
+    var bb=el('mpLyBody');
+    if(bb) bb.innerHTML='Lirik tidak ditemukan otomatis. <a href="https://www.google.com/search?q='+encodeURIComponent('lirik '+q)+'" target="_blank" rel="noopener">Cari di Google</a>, atau tekan <b>Lokal</b> untuk menulis / menempel lirik sendiri.';
+  }).then(function(){ if(seq===LY.seq) LY.busy=false });
+}
+function lyAuto(){
+  var t=MP.tracks[MP.idx]; if(!t) return;
+  var key=lyCurrentKey(); var st=lyStore();
+  var inp=el('mpLyIn'); if(inp) inp.value=lyCleanTitle(t.title);
+  if(st[key]){ lyRender(st[key].t, st[key].src==='lokal'?'lirik lokal':(st[key].m||'tersimpan')); return }
+  var q=lyCleanTitle(t.title);
+  if(!q || q.split(/\s+/).length<2){ lyStatus('belum ada lirik'); return }
+  if(LY.tried[key]) return;
+  LY.tried[key]=true;
+  lySearch(q);
+}
+function lyLocalOpen(){
+  var ed=el('mpLyEdit'), act=el('mpLyAct'); if(!ed) return;
+  var key=lyCurrentKey(); var st=lyStore();
+  ed.value = st[key] ? st[key].t : (el('mpLyBody')?el('mpLyBody').textContent:'');
+  ed.hidden=false; if(act) act.hidden=false;
+  try{ ed.focus() }catch(e){}
+  lyStatus('mode lokal');
+}
+function lyLocalClose(){ var ed=el('mpLyEdit'), act=el('mpLyAct'); if(ed) ed.hidden=true; if(act) act.hidden=true }
+function lyLocalSave(){
+  var ed=el('mpLyEdit'); if(!ed) return;
+  var txt=ed.value.replace(/\r/g,'').trim();
+  var key=lyCurrentKey() || ((el('mpLyIn') && el('mpLyIn').value.trim().toLowerCase())||'');
+  if(!txt){ lyStatus('lirik masih kosong'); return }
+  var st=lyStore(); st[key]={t:txt,m:'lirik lokal',src:'lokal'}; lyPersist(st);
+  lyRender(txt,'lirik lokal tersimpan'); lyLocalClose();
+}
+function lyLocalDelete(){
+  var key=lyCurrentKey(); var st=lyStore();
+  if(st[key]){ delete st[key]; lyPersist(st) }
+  lyLocalClose();
+  var b=el('mpLyBody'); if(b) b.textContent='Lirik dihapus. Tekan Cari untuk mencari di internet, atau Lokal untuk menulis sendiri.';
+  lyStatus('dihapus');
+}
+
 function drawMiniEq(){
   var c = el('mpMiniEq'); if(!c || !miniOn()) return;
   var ctx = c.getContext('2d'); if(!ctx) return;
@@ -6344,6 +6514,7 @@ function loop(now){
   if(open){ drawStar(now); drawNotes(dt); drawEq(); pulseScale(); }
   else { drawFree(dt); }
   drawMiniEq();
+  drawMiniBars();
   MP.raf = requestAnimationFrame(loop);
 }
 
@@ -6398,9 +6569,13 @@ function openMusic(){
   if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
   if(MP.tracks.length && MP.idx < 0) setNow();
   updateMini();
+  var cw=el('chatWrap'); if(cw) cw.classList.remove('on');
+  var cf=el('chatFab'); if(cf) cf.style.display='none';
+  try{ lyAuto(); initMiniBars(); }catch(e){}
 }
 function closeMusic(){
   document.body.classList.remove('mpOpen');
+  var cf=el('chatFab'); if(cf) cf.style.display='';
   el('musicOv').setAttribute('aria-hidden','true');
   wkDetach();
   // pemutaran sengaja TIDAK dihentikan: video pindah ke jendela kecil, audio tetap jalan
@@ -6429,6 +6604,7 @@ function initMusic(){
   var dk=el('dkMusic'); if(dk) dk.addEventListener('click',function(){ openMusic(); var d=el('dock'); if(d) d.classList.remove('open') });
   el('mpClose').addEventListener('click',closeMusic);
   el('mpHelp').addEventListener('click',function(){
+    closeMusic();
     addInfo('Panduan Play Music',
       '<h5>Menambah lagu</h5><ul>'+
       '<li><b>YouTube</b> &mdash; tempel link (watch, youtu.be, shorts, embed) lalu tekan Tambah. Video tampil di panggung dan suaranya ikut.</li>'+
@@ -6599,6 +6775,17 @@ function addInfo(title,html){
 }
 
 /* ---------- V25: kontrol mini player & dock ---------- */
+(function bindLyrics(){
+  function on(id, fn){ var e=el(id); if(e) e.addEventListener('click', function(ev){ ev.preventDefault(); fn() }) }
+  on('mpLyGo', function(){ lySearch(el('mpLyIn')?el('mpLyIn').value:'') });
+  var inp=el('mpLyIn');
+  if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); lySearch(inp.value) } });
+  on('mpLyLocal', lyLocalOpen);
+  on('mpLySave', lyLocalSave);
+  on('mpLyCancel', lyLocalClose);
+  on('mpLyDel', lyLocalDelete);
+})();
+
 (function bindMini(){
   function on(id, fn){ var e = el(id); if(e) e.addEventListener('click', function(ev){ ev.preventDefault(); fn() }) }
   on('mpMiniPlay', function(){ togglePlay(); updateMini() });
@@ -6609,7 +6796,7 @@ function addInfo(title,html){
   on('mpMiniStop', function(){ stopAll(); hideMini() });
   on('mpDockOpen', function(){ openMusic() });
   on('mpDockStop', function(){ stopAll(); hideMini() });
-  window.addEventListener('resize', function(){ initFreeNotes(); if(document.body.classList.contains('mpOpen')) dockFit() });
+  window.addEventListener('resize', function(){ initFreeNotes(); initMiniBars(); if(document.body.classList.contains('mpOpen')) dockFit() });
   window.addEventListener('orientationchange', function(){ setTimeout(function(){ initFreeNotes(); dockFit() }, 260) });
   window.addEventListener('load', function(){ initFreeNotes(); setTimeout(initFreeNotes, 400) });
   initFreeNotes(); setTimeout(initFreeNotes, 300);
