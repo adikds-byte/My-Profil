@@ -1072,39 +1072,8 @@ body.mpMiniOn #mpMini{display:flex;animation:mpMiniIn .34s cubic-bezier(.22,1,.3
 #mpMiniHide{font-size:12px;line-height:1}
 body.mpMiniOn #mpMini{max-width:min(430px,calc(100vw - 24px))}
 
-#mpPill{position:fixed;z-index:212;display:none;place-items:center;padding:0;cursor:pointer;
-  top:calc(env(safe-area-inset-top,0px) + var(--pillTop,72px));right:clamp(8px,2.2vw,20px);
-  width:44px;height:44px;border-radius:50%;color:#eafcff;
-  border:1px solid rgba(56,232,255,.62);
-  background:radial-gradient(circle at 34% 26%,rgba(56,232,255,.30),rgba(8,15,28,.46) 76%);
-  -webkit-backdrop-filter:blur(3px) saturate(135%);backdrop-filter:blur(3px) saturate(135%);
-  box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 0 0 1px rgba(56,232,255,.10),0 0 18px -6px rgba(56,232,255,.7);
-  opacity:.86;transition:opacity .25s,transform .25s,box-shadow .25s,border-color .25s}
-#mpPill:hover,#mpPill:focus-visible{opacity:1;transform:translateY(-2px) scale(1.06);
-  border-color:rgba(56,232,255,.85);box-shadow:0 14px 34px rgba(56,232,255,.35)}
-#mpPill svg{width:20px;height:20px;position:relative;z-index:2;color:#fff;filter:drop-shadow(0 0 5px rgba(56,232,255,.9)) drop-shadow(0 0 10px rgba(139,92,246,.55))}
-#mpPill .bars{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;height:10px;z-index:2}
-#mpPill .bars i{width:2.5px;height:3px;border-radius:2px;background:linear-gradient(180deg,#38e8ff,#ff5d8f);opacity:.55}
-#mpPill.playing .bars i{opacity:1;animation:mpPillEq .9s ease-in-out infinite}
-#mpPill.playing .bars i:nth-child(2){animation-delay:.15s}
-#mpPill.playing .bars i:nth-child(3){animation-delay:.3s}
-#mpPill.playing .bars i:nth-child(4){animation-delay:.45s}
-@keyframes mpPillEq{0%,100%{height:3px}50%{height:10px}}
-#mpPill .dot{position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;
-  background:#ff5d8f;box-shadow:0 0 10px #ff5d8f;opacity:0;transition:opacity .25s}
-#mpPill.playing .dot{opacity:1;animation:blink 1.6s infinite}
-body.mpPillOn #mpPill{display:grid;animation:mpPillIn .3s cubic-bezier(.22,1,.36,1)}
-@keyframes mpPillIn{from{opacity:0;transform:scale(.55)}to{opacity:.7;transform:none}}
-@media(max-width:940px){
-  #mpPill{right:9px;width:40px;height:40px;opacity:.84}
-  #mpPill svg{width:18px;height:18px}
-  #mpPill .bars{height:9px}
-}
-@media(max-width:520px){
-  #mpPill{right:6px;width:38px;height:38px;opacity:.82}
-  #mpPill svg{width:17px;height:17px}
-  #mpPill:hover,#mpPill:focus-visible{transform:none}
-}
+#mpNotesFree{position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none;z-index:199}
+
 </style>
 <style id="v28css">
 /* ===== V28: tombol play terlihat + tombol play mini kecil di samping ikon musik ===== */
@@ -1132,6 +1101,56 @@ body.mpPillOn #mpPill{display:grid;animation:mpPillIn .3s cubic-bezier(.22,1,.36
 #mpMiniPlay:active{transform:scale(.95)}
 @media(max-width:520px){
   #mpMiniPlay{width:25px;height:25px;font-size:9px;margin-left:-3px}
+}
+</style>
+<style id="v29css">
+/* ===== V29: mini player di samping tombol Play Music + simbol nada bebas ===== */
+#mpMini{left:auto;right:calc(clamp(14px,3vw,28px) + 68px);
+  bottom:calc(clamp(16px,3.4vw,28px) + 82px);
+  width:min(430px,calc(100vw - 120px));z-index:8400}
+@media(max-width:940px){
+  #mpMini{right:calc(clamp(14px,3vw,28px) + 68px);bottom:calc(clamp(16px,3.4vw,28px) + 82px);
+    width:min(420px,calc(100vw - 118px))}
+}
+@media(max-width:520px){
+  #mpMini{right:calc(clamp(14px,3vw,28px) + 58px);bottom:calc(clamp(16px,3.4vw,28px) + 74px);
+    width:calc(100vw - 96px);gap:6px;padding:6px 7px;border-radius:14px}
+  #mpMiniEq{display:none}
+  #mpMiniPrev,#mpMiniNext{display:none}
+  .mpMiniBtns button{width:26px;height:26px;font-size:10px}
+  .mpMiniThumb{width:32px;height:32px;border-radius:9px}
+  .mpMiniTxt b{font-size:10.5px}
+  .mpMiniTxt span{font-size:8.5px}
+}
+</style>
+<style id="v30css">
+/* ===== V30: mini player ringkas di atas tombol Play Music, tidak menimpa teks nama ===== */
+#mpMini{left:auto;right:clamp(14px,3vw,28px);
+  bottom:calc(clamp(16px,3.4vw,28px) + 82px + 56px + 28px);
+  width:min(280px,calc(100vw - 96px));padding:6px 8px;gap:7px;border-radius:14px;z-index:8400}
+#mpMiniEq{display:none}
+#mpMiniPrev,#mpMiniNext{display:none}
+.mpMiniThumb{width:32px;height:32px;border-radius:9px;font-size:13px}
+.mpMiniTxt b{font-size:10.5px;letter-spacing:.01em}
+.mpMiniTxt span{font-size:8.5px}
+.mpMiniBtns{gap:4px}
+.mpMiniBtns button{width:26px;height:26px;border-radius:8px;font-size:10px}
+#mpMiniPlay{width:24px;height:24px;font-size:9px;margin-left:-2px}
+/* dorong dock video YouTube agar tidak menimpa mini player */
+body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 152px + 96px)}
+@media(min-width:521px) and (max-width:940px){
+  #mpMini{bottom:calc(clamp(16px,3.4vw,28px) + 82px + 56px + 28px);width:min(300px,calc(100vw - 96px))}
+  body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 218px + 96px)}
+}
+@media(max-width:520px){
+  #mpMini{right:clamp(14px,3vw,28px);bottom:calc(clamp(16px,3.4vw,28px) + 74px + 50px + 16px);
+    width:min(240px,calc(100vw - 92px));padding:5px 7px;gap:6px;border-radius:13px}
+  .mpMiniThumb{width:28px;height:28px;border-radius:8px;font-size:12px}
+  .mpMiniTxt b{font-size:10px}
+  .mpMiniTxt span{display:none}
+  .mpMiniBtns button{width:24px;height:24px;font-size:9.5px}
+  #mpMiniPlay{width:22px;height:22px;font-size:8.5px}
+  body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 214px + 96px)}
 }
 </style>
 </head>
@@ -1674,16 +1693,12 @@ body.mpPillOn #mpPill{display:grid;animation:mpPillIn .3s cubic-bezier(.22,1,.36
     <button id="mpMiniPrev" type="button" title="Sebelumnya">&#9198;</button>
     <button id="mpMiniNext" type="button" title="Berikutnya">&#9197;</button>
     <button id="mpMiniOpen" type="button" title="Buka Play Music">&#8663;</button>
-    <button id="mpMiniHide" type="button" title="Sembunyikan jadi simbol di pojok kanan atas" aria-label="Sembunyikan pemutar">&#9662;</button>
+    <button id="mpMiniHide" type="button" title="Sembunyikan mini player (tombol Play Music di bawah tetap ada)" aria-label="Sembunyikan mini player">&#9662;</button>
     <button id="mpMiniStop" type="button" title="Hentikan">&#10005;</button>
   </div>
 </div>
 
-<button id="mpPill" type="button" title="Tampilkan Play Music" aria-label="Tampilkan Play Music">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span class="dot" aria-hidden="true"></span>
-</button>
+<canvas id="mpNotesFree" aria-hidden="true"></canvas>
 
 <button id="chatFab" aria-label="Buka asisten AI">
   <span class="orb"><i></i></span>
@@ -5756,41 +5771,20 @@ function dockSync(){
 function miniOn(){ return document.body.classList.contains('mpMiniOn') }
 function showMini(){
   if(MP.idx < 0 && !MP.ytActive) return;
-  hidePill();
-  try{ localStorage.setItem(PILL_KEY,'0') }catch(e){}
+  MINI.hidden=false;
   document.body.classList.add('mpMiniOn');
   updateMini();
   if(!MP.raf) startLoop();
 }
 function hideMini(){ document.body.classList.remove('mpMiniOn') }
 
-/* ---------- V27: mini player disembunyikan jadi simbol di pojok kanan atas ---------- */
-var PILL_KEY='mh_mp_pill';
-function pillPref(){ try{ return localStorage.getItem(PILL_KEY)==='1' }catch(e){ return false } }
-function updatePill(){
-  var p=el('mpPill'); if(!p) return;
-  p.classList.toggle('playing',!!MP.playing);
-  var t=MP.tracks[MP.idx];
-  var lbl='Tampilkan Play Music'+(t&&t.title?' \u00b7 '+t.title:'');
-  p.title=lbl; p.setAttribute('aria-label',lbl);
-}
-function placePill(){
-  var p=el('mpPill'); if(!p) return;
-  var t=el('top');
-  var b = t ? Math.round(t.getBoundingClientRect().bottom) : 64;
-  var gap = (window.innerWidth<=520) ? 8 : 10;
-  p.style.top = Math.max(56, b+gap)+'px';
-}
-function showPill(){
-  if(MP.idx<0 && !MP.ytActive) return;
+/* ---------- V29: mini player bisa disembunyikan, tombol Play Music tunggal di bawah ---------- */
+var MINI={hidden:false};
+function hideMiniNow(){
+  MINI.hidden=true;
   hideMini();
-  placePill();
-  document.body.classList.add('mpPillOn');
-  try{ localStorage.setItem(PILL_KEY,'1') }catch(e){}
-  updatePill();
-  if(!MP.raf) startLoop();
+  if(!MP.raf && MP.playing) startLoop();
 }
-function hidePill(){ document.body.classList.remove('mpPillOn') }
 function updateMini(){
   var t = MP.tracks[MP.idx] || null;
   var ti = el('mpMiniTitle'), su = el('mpMiniSub'), th = el('mpMiniThumb'), pb = el('mpMiniPlay');
@@ -5826,6 +5820,108 @@ function drawMiniEq(){
     ctx.fillStyle = g;
     ctx.fillRect(i*bw + 1, h-bh, bw-2.2, bh);
   }
+}
+
+/* ---------- V29: simbol nada bebas di sekitar mini player / orang berjalan / tombol Play ---------- */
+var FN={c:null,x:null,w:0,h:0,dpr:1,arr:[],acc:0,anchors:[],at:0};
+try{ window.mpFree=FN }catch(e){}
+function initFreeNotes(){
+  var c=el('mpNotesFree'); if(!c) return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  FN.c=c; FN.x=c.getContext('2d'); FN.dpr=dpr;
+  FN.w=Math.max(1,window.innerWidth); FN.h=Math.max(1,window.innerHeight);
+  c.width=Math.round(FN.w*dpr); c.height=Math.round(FN.h*dpr);
+  FN.x.setTransform(dpr,0,0,dpr,0,0);
+  FN.arr=[]; FN.at=0;
+}
+function freeAnchors(){
+  var out=[];
+  if(miniOn()){
+    var m=el('mpMini');
+    if(m){ var r=m.getBoundingClientRect(); if(r.width>0) out.push(r) }
+  } else {
+    var f=el('musicFab');
+    if(f){ var rf=f.getBoundingClientRect(); if(rf.width>0) out.push(rf) }
+    var wk=el('walker');
+    if(wk){
+      var rw=wk.getBoundingClientRect();
+      if(rw.width>0 && rw.bottom>0 && rw.top<window.innerHeight){
+        out.push({left:rw.left+rw.width*0.18, top:rw.top+rw.height*0.34, width:rw.width*0.64, height:rw.height*0.60});
+      }
+    }
+  }
+  return out;
+}
+function freeNote(a){
+  var px=28, py=24;
+  var nx=a.left-px+Math.random()*(a.width+px*2);
+  var ny=a.top-py+Math.random()*(a.height+py*1.6);
+  if(nx<8) nx=8; if(nx>FN.w-8) nx=FN.w-8;
+  if(ny<10) ny=10+Math.random()*26;
+  if(ny>FN.h-8) ny=FN.h-8-Math.random()*40;
+  return {
+    g:NOTE_GLYPHS[Math.floor(Math.random()*NOTE_GLYPHS.length)],
+    hue:NOTE_HUES[Math.floor(Math.random()*NOTE_HUES.length)]+(Math.random()*26-13),
+    x:nx,
+    y:ny,
+    vy:-(0.32+Math.random()*0.72),
+    vx:(Math.random()-.5)*0.55,
+    sz:10+Math.random()*12,
+    rot:(Math.random()-.5)*0.7,
+    vr:(Math.random()-.5)*0.026,
+    sw:0.5+Math.random()*1.1,
+    swp:Math.random()*6.283,
+    life:0, max:3.2+Math.random()*3.4, a:0
+  };
+}
+function clearFree(){
+  if(FN.x) FN.x.clearRect(0,0,FN.w,FN.h);
+  FN.arr=[];
+}
+function drawFree(dt){
+  if(!FN.x) initFreeNotes();
+  var x=FN.x; if(!x) return;
+  var now=performance.now();
+  if(now-FN.at>420){ FN.at=now; FN.anchors=freeAnchors() }
+  if(!FN.anchors.length){ if(FN.arr.length) clearFree(); return }
+  x.clearRect(0,0,FN.w,FN.h);
+  var en=Math.max(0,Math.min(1.4,MP.energy||0));
+  var cap=(FN.w<520?18:(FN.w<900?26:34));
+  if(!FN.arr.length){
+    for(var q=0;q<7;q++){
+      var seed=freeNote(FN.anchors[Math.floor(Math.random()*FN.anchors.length)]);
+      seed.life=Math.random()*seed.max*0.62;
+      seed.y-=seed.life*seed.vy*60;
+      FN.arr.push(seed);
+    }
+  }
+  FN.acc += dt*1000*(0.0016+en*0.0034);
+  while(FN.acc>=1){
+    FN.acc-=1;
+    if(FN.arr.length<cap) FN.arr.push(freeNote(FN.anchors[Math.floor(Math.random()*FN.anchors.length)]));
+  }
+  var keep=[];
+  for(var i=0;i<FN.arr.length;i++){
+    var n=FN.arr[i]; n.life+=dt;
+    n.y+=n.vy*dt*60*(1+en*0.9);
+    n.x+=(n.vx+Math.sin(n.life*n.sw+n.swp)*0.5)*dt*60;
+    n.rot+=n.vr*dt*60;
+    var t=n.life/n.max;
+    n.a = t<0.18 ? (t/0.18) : (t>0.62 ? (1-t)/0.38 : 1);
+    if(t>=1) continue;
+    keep.push(n);
+    x.save();
+    x.globalAlpha=Math.max(0,Math.min(1,n.a))*0.88;
+    x.translate(n.x,n.y); x.rotate(n.rot);
+    x.font=noteFont(n.sz);
+    x.textAlign='center'; x.textBaseline='middle';
+    x.shadowColor='hsla('+n.hue.toFixed(0)+',100%,62%,.85)';
+    x.shadowBlur=7+en*12;
+    x.fillStyle='hsl('+n.hue.toFixed(0)+',100%,'+(70+en*10).toFixed(0)+'%)';
+    x.fillText(n.g,0,0);
+    x.restore();
+  }
+  FN.arr=keep; x.globalAlpha=1;
 }
 
 function ytInner(aspect){
@@ -6046,7 +6142,7 @@ function syncPlayBtn(){
   var f=el('musicFab'); if(f) f.classList.toggle('playing',!!MP.playing);
   var st=el('mpStageIn'); if(st) st.classList.toggle('playing',!!MP.playing);
   try{ updateMini() }catch(e){}
-  try{ updatePill() }catch(e){}
+  if(MP.playing && !MP.raf) startLoop();
 }
 
 /* ---------- canvases ---------- */
@@ -6233,7 +6329,7 @@ function startLoop(){
 }
 function loop(now){
   var open = document.body.classList.contains('mpOpen');
-  if(!open && !miniOn()){ MP.raf = 0; return }
+  if(!open && !miniOn() && !MP.playing){ MP.raf = 0; clearFree(); return }
   var dt = Math.min(.1,(now-MP.t0)/1000); MP.t0 = now; MP.phase += dt;
   var e = 0;
   if(MP.analyser && MP.idx>=0 && MP.tracks[MP.idx] && MP.tracks[MP.idx].type === 'file' && !MP.audio.paused){
@@ -6246,6 +6342,7 @@ function loop(now){
   }
   MP.energy += (e-MP.energy)*Math.min(1,dt*7);
   if(open){ drawStar(now); drawNotes(dt); drawEq(); pulseScale(); }
+  else { drawFree(dt); }
   drawMiniEq();
   MP.raf = requestAnimationFrame(loop);
 }
@@ -6290,10 +6387,11 @@ function wkDetach(){
 
 function openMusic(){
   if(!MP.ready) initMusic();
+  MINI.hidden=false;
   document.body.classList.add('mpOpen');
   el('musicOv').setAttribute('aria-hidden','false');
   hideMini();
-  hidePill();
+  clearFree();
   wkAttach();
   setTimeout(function(){ initStar(); startLoop(); dockSync(); dockFit() }, 60);
   setTimeout(function(){ dockFit() }, 420);
@@ -6307,7 +6405,7 @@ function closeMusic(){
   wkDetach();
   // pemutaran sengaja TIDAK dihentikan: video pindah ke jendela kecil, audio tetap jalan
   dockSync();
-  if(pillPref()) showPill(); else showMini();
+  if(MINI.hidden) hideMini(); else showMini();
   if(!MP.raf) startLoop();
   if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
   if(MP.playing && MP.ytActive && YT_STATE.player && YT_STATE.ready){
@@ -6340,7 +6438,8 @@ function initMusic(){
       '<li><b>Buka Daftar</b> memuat kembali daftar yang pernah disimpan, bisa dihapus.</li></ul>'+
       '<h5>Animasi &amp; sembunyikan player</h5><ul>'+
       '<li><b>Simbol nada beraneka warna</b> melayang di panggung mengikuti irama lagu (makin keras musik, makin ramai).</li>'+
-      '<li>Tekan <b>&#9662;</b> pada mini player untuk menyembunyikannya menjadi satu simbol di <b>pojok kanan atas</b> tanpa menutupi teks; ketuk simbol itu untuk menampilkan mini player lagi.</li></ul>'+
+      '<li>Mini player ringkas duduk <b>tepat di atas tombol Play Music</b> di kanan bawah agar tidak menimpa teks nama; tekan <b>&#9662;</b> untuk menyembunyikannya sehingga tinggal satu tombol Play Music di bawah.</li>'+
+      '<li>Saat musik diputar, <b>simbol nada berwarna</b> beterbangan bebas di sekitar mini player; kalau mini player disembunyikan, simbol nada beterbangan di sekitar <b>orang berjalan</b> dan tombol Play Music di bawah.</li></ul>'+
       '<h5>Pintasan</h5><ul><li><b>M</b> buka/tutup player, <b>Esc</b> tutup, <b>Spasi</b> putar/jeda, <b>&larr;</b> <b>&rarr;</b> lagu sebelumnya/berikutnya.</li></ul>');
   });
 
@@ -6506,15 +6605,14 @@ function addInfo(title,html){
   on('mpMiniPrev', function(){ prevTrack() });
   on('mpMiniNext', function(){ nextTrack() });
   on('mpMiniOpen', function(){ openMusic() });
-  on('mpMiniHide', function(){ showPill() });
-  on('mpPill', function(){ showMini() });
-  on('mpMiniStop', function(){ stopAll(); hideMini(); hidePill() });
+  on('mpMiniHide', function(){ hideMiniNow() });
+  on('mpMiniStop', function(){ stopAll(); hideMini() });
   on('mpDockOpen', function(){ openMusic() });
-  on('mpDockStop', function(){ stopAll(); hideMini(); hidePill() });
-  window.addEventListener('resize', function(){ placePill(); if(document.body.classList.contains('mpOpen')) dockFit() });
-  window.addEventListener('orientationchange', function(){ setTimeout(function(){ placePill(); dockFit() }, 260) });
-  window.addEventListener('load', function(){ placePill(); setTimeout(placePill, 400) });
-  placePill(); setTimeout(placePill, 300);
+  on('mpDockStop', function(){ stopAll(); hideMini() });
+  window.addEventListener('resize', function(){ initFreeNotes(); if(document.body.classList.contains('mpOpen')) dockFit() });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ initFreeNotes(); dockFit() }, 260) });
+  window.addEventListener('load', function(){ initFreeNotes(); setTimeout(initFreeNotes, 400) });
+  initFreeNotes(); setTimeout(initFreeNotes, 300);
   if('mediaSession' in navigator){
     try{
       navigator.mediaSession.setActionHandler('play', function(){ if(!MP.playing) togglePlay() });
