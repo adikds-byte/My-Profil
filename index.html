@@ -1064,6 +1064,76 @@ body.mpMiniOn #mpMini{display:flex;animation:mpMiniIn .34s cubic-bezier(.22,1,.3
   #mpDock.floating{width:min(300px,62vw)!important;right:10px;bottom:calc(clamp(16px,3.4vw,28px) + 214px)}
 }
 </style>
+<style id="v27css">
+/* ===== V27: simbol nada warna melayang + mini player jadi simbol pojok ===== */
+#mpNotes{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+#mpStage .mpFloat{display:none!important}
+
+#mpMiniHide{font-size:12px;line-height:1}
+body.mpMiniOn #mpMini{max-width:min(430px,calc(100vw - 24px))}
+
+#mpPill{position:fixed;z-index:212;display:none;place-items:center;padding:0;cursor:pointer;
+  top:calc(env(safe-area-inset-top,0px) + var(--pillTop,72px));right:clamp(8px,2.2vw,20px);
+  width:44px;height:44px;border-radius:50%;color:#eafcff;
+  border:1px solid rgba(56,232,255,.62);
+  background:radial-gradient(circle at 34% 26%,rgba(56,232,255,.30),rgba(8,15,28,.46) 76%);
+  -webkit-backdrop-filter:blur(3px) saturate(135%);backdrop-filter:blur(3px) saturate(135%);
+  box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 0 0 1px rgba(56,232,255,.10),0 0 18px -6px rgba(56,232,255,.7);
+  opacity:.86;transition:opacity .25s,transform .25s,box-shadow .25s,border-color .25s}
+#mpPill:hover,#mpPill:focus-visible{opacity:1;transform:translateY(-2px) scale(1.06);
+  border-color:rgba(56,232,255,.85);box-shadow:0 14px 34px rgba(56,232,255,.35)}
+#mpPill svg{width:20px;height:20px;position:relative;z-index:2;color:#fff;filter:drop-shadow(0 0 5px rgba(56,232,255,.9)) drop-shadow(0 0 10px rgba(139,92,246,.55))}
+#mpPill .bars{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;height:10px;z-index:2}
+#mpPill .bars i{width:2.5px;height:3px;border-radius:2px;background:linear-gradient(180deg,#38e8ff,#ff5d8f);opacity:.55}
+#mpPill.playing .bars i{opacity:1;animation:mpPillEq .9s ease-in-out infinite}
+#mpPill.playing .bars i:nth-child(2){animation-delay:.15s}
+#mpPill.playing .bars i:nth-child(3){animation-delay:.3s}
+#mpPill.playing .bars i:nth-child(4){animation-delay:.45s}
+@keyframes mpPillEq{0%,100%{height:3px}50%{height:10px}}
+#mpPill .dot{position:absolute;top:-1px;right:-1px;width:9px;height:9px;border-radius:50%;
+  background:#ff5d8f;box-shadow:0 0 10px #ff5d8f;opacity:0;transition:opacity .25s}
+#mpPill.playing .dot{opacity:1;animation:blink 1.6s infinite}
+body.mpPillOn #mpPill{display:grid;animation:mpPillIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes mpPillIn{from{opacity:0;transform:scale(.55)}to{opacity:.7;transform:none}}
+@media(max-width:940px){
+  #mpPill{right:9px;width:40px;height:40px;opacity:.84}
+  #mpPill svg{width:18px;height:18px}
+  #mpPill .bars{height:9px}
+}
+@media(max-width:520px){
+  #mpPill{right:6px;width:38px;height:38px;opacity:.82}
+  #mpPill svg{width:17px;height:17px}
+  #mpPill:hover,#mpPill:focus-visible{transform:none}
+}
+</style>
+<style id="v28css">
+/* ===== V28: tombol play terlihat + tombol play mini kecil di samping ikon musik ===== */
+/* lapisan kaca V24 memakai !important sehingga gradien tombol aksen hilang (ikon play jadi gelap di atas gelap) */
+.mpBtn.play,.mpBtns .mpBtn.play{
+  background:linear-gradient(145deg,#38e8ff,#8b5cf6 55%,#ff5d8f)!important;
+  color:#04121b!important;border:0!important;font-weight:800;text-shadow:none;
+  box-shadow:0 10px 28px rgba(56,232,255,.42),inset 0 0 0 1px rgba(255,255,255,.35)!important}
+.mpBtn.play:hover{background:linear-gradient(145deg,#4cecff,#9a6cff 55%,#ff6f9c)!important;
+  transform:translateY(-1px) scale(1.04);box-shadow:0 14px 34px rgba(139,92,246,.5)!important}
+.mpBtn.play:active{transform:scale(.97)}
+.mpBtn.prim{background:linear-gradient(145deg,rgba(56,232,255,.92),rgba(139,92,246,.92))!important;
+  color:#04121b!important;border-color:transparent!important;font-weight:800}
+.mpBtn.on{background:linear-gradient(145deg,rgba(56,232,255,.26),rgba(139,92,246,.26))!important;
+  border-color:rgba(56,232,255,.75)!important;color:#eafcff!important;
+  box-shadow:0 0 0 1px rgba(56,232,255,.22),0 6px 18px rgba(56,232,255,.2)!important}
+
+#mpMini{gap:9px}
+#mpMiniPlay{flex:0 0 auto;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  margin-left:-4px;padding:0;border:0;cursor:pointer;color:#04121b;font-size:10px;font-weight:800;line-height:1;
+  background:linear-gradient(145deg,#38e8ff,#8b5cf6 60%,#ff5d8f);
+  box-shadow:0 5px 14px rgba(56,232,255,.4),inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:transform .18s,box-shadow .18s}
+#mpMiniPlay:hover{transform:scale(1.08);box-shadow:0 7px 18px rgba(56,232,255,.55)}
+#mpMiniPlay:active{transform:scale(.95)}
+@media(max-width:520px){
+  #mpMiniPlay{width:25px;height:25px;font-size:9px;margin-left:-3px}
+}
+</style>
 </head>
 <body class="locked">
 
@@ -1484,6 +1554,7 @@ body.mpMiniOn #mpMini{display:flex;animation:mpMiniIn .34s cubic-bezier(.22,1,.3
     <div class="mpGrid">
       <section class="mpStage" id="mpStage">
         <canvas id="mpStar" aria-hidden="true"></canvas>
+        <canvas id="mpNotes" aria-hidden="true"></canvas>
         <div class="mpFloat" aria-hidden="true"><span>&#9834;</span><span>&#9835;</span><span>&#9834;</span><span>&#9835;</span><span>&#9834;</span><span>&#9835;</span></div>
         <button class="mpBtn mpVideoToggle" id="mpView" type="button" title="Ganti tampilan video / visual">Video</button>
         <div class="mpStageIn" id="mpStageIn">
@@ -1593,6 +1664,7 @@ body.mpMiniOn #mpMini{display:flex;animation:mpMiniIn .34s cubic-bezier(.22,1,.3
 
 <div id="mpMini" aria-live="polite">
   <div class="mpMiniThumb" id="mpMiniThumb"></div>
+  <button id="mpMiniPlay" type="button" title="Putar / jeda" aria-label="Putar atau jeda">&#9654;</button>
   <div class="mpMiniTxt">
     <b id="mpMiniTitle">Belum ada lagu</b>
     <span id="mpMiniSub">Pilih lagu untuk mulai</span>
@@ -1600,12 +1672,18 @@ body.mpMiniOn #mpMini{display:flex;animation:mpMiniIn .34s cubic-bezier(.22,1,.3
   <canvas id="mpMiniEq" width="148" height="60"></canvas>
   <div class="mpMiniBtns">
     <button id="mpMiniPrev" type="button" title="Sebelumnya">&#9198;</button>
-    <button id="mpMiniPlay" class="p" type="button" title="Putar / jeda">&#9654;</button>
     <button id="mpMiniNext" type="button" title="Berikutnya">&#9197;</button>
     <button id="mpMiniOpen" type="button" title="Buka Play Music">&#8663;</button>
+    <button id="mpMiniHide" type="button" title="Sembunyikan jadi simbol di pojok kanan atas" aria-label="Sembunyikan pemutar">&#9662;</button>
     <button id="mpMiniStop" type="button" title="Hentikan">&#10005;</button>
   </div>
 </div>
+
+<button id="mpPill" type="button" title="Tampilkan Play Music" aria-label="Tampilkan Play Music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="dot" aria-hidden="true"></span>
+</button>
 
 <button id="chatFab" aria-label="Buka asisten AI">
   <span class="orb"><i></i></span>
@@ -5678,11 +5756,41 @@ function dockSync(){
 function miniOn(){ return document.body.classList.contains('mpMiniOn') }
 function showMini(){
   if(MP.idx < 0 && !MP.ytActive) return;
+  hidePill();
+  try{ localStorage.setItem(PILL_KEY,'0') }catch(e){}
   document.body.classList.add('mpMiniOn');
   updateMini();
   if(!MP.raf) startLoop();
 }
 function hideMini(){ document.body.classList.remove('mpMiniOn') }
+
+/* ---------- V27: mini player disembunyikan jadi simbol di pojok kanan atas ---------- */
+var PILL_KEY='mh_mp_pill';
+function pillPref(){ try{ return localStorage.getItem(PILL_KEY)==='1' }catch(e){ return false } }
+function updatePill(){
+  var p=el('mpPill'); if(!p) return;
+  p.classList.toggle('playing',!!MP.playing);
+  var t=MP.tracks[MP.idx];
+  var lbl='Tampilkan Play Music'+(t&&t.title?' \u00b7 '+t.title:'');
+  p.title=lbl; p.setAttribute('aria-label',lbl);
+}
+function placePill(){
+  var p=el('mpPill'); if(!p) return;
+  var t=el('top');
+  var b = t ? Math.round(t.getBoundingClientRect().bottom) : 64;
+  var gap = (window.innerWidth<=520) ? 8 : 10;
+  p.style.top = Math.max(56, b+gap)+'px';
+}
+function showPill(){
+  if(MP.idx<0 && !MP.ytActive) return;
+  hideMini();
+  placePill();
+  document.body.classList.add('mpPillOn');
+  try{ localStorage.setItem(PILL_KEY,'1') }catch(e){}
+  updatePill();
+  if(!MP.raf) startLoop();
+}
+function hidePill(){ document.body.classList.remove('mpPillOn') }
 function updateMini(){
   var t = MP.tracks[MP.idx] || null;
   var ti = el('mpMiniTitle'), su = el('mpMiniSub'), th = el('mpMiniThumb'), pb = el('mpMiniPlay');
@@ -5938,6 +6046,7 @@ function syncPlayBtn(){
   var f=el('musicFab'); if(f) f.classList.toggle('playing',!!MP.playing);
   var st=el('mpStageIn'); if(st) st.classList.toggle('playing',!!MP.playing);
   try{ updateMini() }catch(e){}
+  try{ updatePill() }catch(e){}
 }
 
 /* ---------- canvases ---------- */
@@ -5955,6 +6064,7 @@ function initStar(){
     }
   }
   var e=el('mpEq'); if(e){ var er=e.getBoundingClientRect(); e.width=Math.round(er.width*dpr); e.height=Math.round(er.height*dpr); }
+  initNotes();
 }
 function drawStar(now){
   if(!star.x) return;
@@ -6024,6 +6134,78 @@ function drawEq(){
     ctx.fill();
   }
 }
+/* ---------- V27: simbol nada beraneka warna melayang ---------- */
+var notes={c:null,x:null,w:0,h:0,dpr:1,arr:[],acc:0};
+var NOTE_GLYPHS=['\u266A','\u266B','\u266C','\u2669','\u266D','\u266F','\uD834\uDD1E','\uD834\uDD22'];
+var NOTE_HUES=[188,320,42,152,268,206,344,96];
+function noteFont(size){ return '700 '+size.toFixed(1)+'px "Segoe UI Symbol","Apple Symbols","Noto Music","DejaVu Sans",system-ui,sans-serif' }
+function initNotes(){
+  var c=el('mpNotes'); if(!c) return;
+  var r=c.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1,2);
+  notes.c=c; notes.x=c.getContext('2d');
+  notes.w=Math.max(1,r.width); notes.h=Math.max(1,r.height); notes.dpr=dpr;
+  c.width=Math.round(notes.w*dpr); c.height=Math.round(notes.h*dpr);
+  notes.x.setTransform(dpr,0,0,dpr,0,0);
+  if(!notes.arr.length){
+    for(var i=0;i<18;i++) notes.arr.push(makeNote(true));
+  }
+}
+function makeNote(pre){
+  var w=notes.w||420, h=notes.h||420;
+  return {
+    g:NOTE_GLYPHS[Math.floor(Math.random()*NOTE_GLYPHS.length)],
+    hue:NOTE_HUES[Math.floor(Math.random()*NOTE_HUES.length)]+(Math.random()*26-13),
+    x:Math.random()*w,
+    y:pre?h*(0.18+Math.random()*0.80):h*(0.84+Math.random()*0.20),
+    vy:-(0.55+Math.random()*1.05),
+    vx:(Math.random()-.5)*0.40,
+    sz:11+Math.random()*17,
+    rot:(Math.random()-.5)*0.6,
+    vr:(Math.random()-.5)*0.020,
+    sw:0.5+Math.random()*1.2,
+    swp:Math.random()*6.283,
+    life:0,
+    max:5.0+Math.random()*4.4,
+    a:0
+  };
+}
+function drawNotes(dt){
+  var x=notes.x; if(!x) return;
+  var w=notes.w, h=notes.h, en=Math.max(0,Math.min(1.4,MP.energy||0));
+  x.clearRect(0,0,w,h);
+  var cap = w<520 ? 46 : (w<760 ? 64 : 90);
+  notes.acc += dt*1000*(0.0017+en*0.0055);
+  while(notes.acc>=1){
+    notes.acc-=1;
+    if(notes.arr.length<cap) notes.arr.push(makeNote(false));
+  }
+  var arr=notes.arr, keep=[];
+  for(var i=0;i<arr.length;i++){
+    var n=arr[i];
+    n.life+=dt;
+    n.y+=n.vy*dt*60*(1+en*1.05);
+    n.x+=(n.vx+Math.sin(n.life*n.sw+n.swp)*0.6)*dt*60;
+    n.rot+=n.vr*dt*60;
+    var t=n.life/n.max;
+    n.a = t<0.16 ? (t/0.16) : (t>0.70 ? (1-t)/0.30 : 1);
+    if(t>=1 || n.y<-70) continue;
+    keep.push(n);
+    var size=n.sz*(1+en*0.30);
+    x.save();
+    x.globalAlpha=Math.max(0,Math.min(1,n.a))*0.94;
+    x.translate(n.x,n.y);
+    x.rotate(n.rot);
+    x.font=noteFont(size);
+    x.textAlign='center'; x.textBaseline='middle';
+    x.shadowColor='hsla('+n.hue.toFixed(0)+',100%,62%,.9)';
+    x.shadowBlur=8+en*16;
+    x.fillStyle='hsl('+n.hue.toFixed(0)+',100%,'+(68+en*12).toFixed(0)+'%)';
+    x.fillText(n.g,0,0);
+    x.restore();
+  }
+  notes.arr=keep;
+  x.globalAlpha=1;
+}
 var scaleEls=[];
 var NOTE_NAMES=['Do','Re','Mi','Fa','Sol','La','Si','Do\u2032'];
 function buildScale(){
@@ -6063,7 +6245,7 @@ function loop(now){
     e = .22 + .5*Math.pow(1-beat,2) + .10*Math.abs(Math.sin(MP.phase*6.3));
   }
   MP.energy += (e-MP.energy)*Math.min(1,dt*7);
-  if(open){ drawStar(now); drawEq(); pulseScale(); }
+  if(open){ drawStar(now); drawNotes(dt); drawEq(); pulseScale(); }
   drawMiniEq();
   MP.raf = requestAnimationFrame(loop);
 }
@@ -6111,6 +6293,7 @@ function openMusic(){
   document.body.classList.add('mpOpen');
   el('musicOv').setAttribute('aria-hidden','false');
   hideMini();
+  hidePill();
   wkAttach();
   setTimeout(function(){ initStar(); startLoop(); dockSync(); dockFit() }, 60);
   setTimeout(function(){ dockFit() }, 420);
@@ -6124,7 +6307,7 @@ function closeMusic(){
   wkDetach();
   // pemutaran sengaja TIDAK dihentikan: video pindah ke jendela kecil, audio tetap jalan
   dockSync();
-  showMini();
+  if(pillPref()) showPill(); else showMini();
   if(!MP.raf) startLoop();
   if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
   if(MP.playing && MP.ytActive && YT_STATE.player && YT_STATE.ready){
@@ -6155,6 +6338,9 @@ function initMusic(){
       '<h5>Daftar lagu</h5><ul>'+
       '<li><b>Simpan Daftar</b> menyimpan semua lagu YouTube dengan nama pilihan Anda.</li>'+
       '<li><b>Buka Daftar</b> memuat kembali daftar yang pernah disimpan, bisa dihapus.</li></ul>'+
+      '<h5>Animasi &amp; sembunyikan player</h5><ul>'+
+      '<li><b>Simbol nada beraneka warna</b> melayang di panggung mengikuti irama lagu (makin keras musik, makin ramai).</li>'+
+      '<li>Tekan <b>&#9662;</b> pada mini player untuk menyembunyikannya menjadi satu simbol di <b>pojok kanan atas</b> tanpa menutupi teks; ketuk simbol itu untuk menampilkan mini player lagi.</li></ul>'+
       '<h5>Pintasan</h5><ul><li><b>M</b> buka/tutup player, <b>Esc</b> tutup, <b>Spasi</b> putar/jeda, <b>&larr;</b> <b>&rarr;</b> lagu sebelumnya/berikutnya.</li></ul>');
   });
 
@@ -6320,11 +6506,15 @@ function addInfo(title,html){
   on('mpMiniPrev', function(){ prevTrack() });
   on('mpMiniNext', function(){ nextTrack() });
   on('mpMiniOpen', function(){ openMusic() });
-  on('mpMiniStop', function(){ stopAll(); hideMini() });
+  on('mpMiniHide', function(){ showPill() });
+  on('mpPill', function(){ showMini() });
+  on('mpMiniStop', function(){ stopAll(); hideMini(); hidePill() });
   on('mpDockOpen', function(){ openMusic() });
-  on('mpDockStop', function(){ stopAll(); hideMini() });
-  window.addEventListener('resize', function(){ if(document.body.classList.contains('mpOpen')) dockFit() });
-  window.addEventListener('orientationchange', function(){ setTimeout(dockFit, 260) });
+  on('mpDockStop', function(){ stopAll(); hideMini(); hidePill() });
+  window.addEventListener('resize', function(){ placePill(); if(document.body.classList.contains('mpOpen')) dockFit() });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ placePill(); dockFit() }, 260) });
+  window.addEventListener('load', function(){ placePill(); setTimeout(placePill, 400) });
+  placePill(); setTimeout(placePill, 300);
   if('mediaSession' in navigator){
     try{
       navigator.mediaSession.setActionHandler('play', function(){ if(!MP.playing) togglePlay() });
