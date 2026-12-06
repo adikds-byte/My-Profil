@@ -1155,7 +1155,6 @@ body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 152px + 96px
 </style>
 <style id="v31css">
 /* ===== V31: sembunyikan chatbot saat Play Music + bar irama mini + panel lirik ===== */
-body.mpOpen #chatFab,body.mpOpen #chatWrap{display:none!important}
 
 #mpMini{overflow:hidden;padding-top:9px}
 #mpMiniBars{position:absolute;left:0;right:0;top:0;width:100%;height:7px;display:block;pointer-events:none;
@@ -1182,6 +1181,36 @@ body.mpOpen #chatFab,body.mpOpen #chatWrap{display:none!important}
 .mpLyAct{display:flex;gap:6px;flex-wrap:wrap}
 .mpLyAct .mpBtn{padding:7px 10px;font-size:10.5px}
 @media(max-width:520px){.mpLyBody{max-height:120px}#mpMini{padding-top:6px}}
+</style>
+<style id="v32css">
+/* ===== V32: MH Player lebih transparan + chatbot tetap tampil & bisa dibuka ===== */
+#musicOv{background:radial-gradient(120% 120% at 50% 0%,rgba(6,13,26,.40),rgba(3,6,14,.62) 74%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.mpStage{background:linear-gradient(160deg,rgba(12,23,44,.32),rgba(5,11,22,.46))!important;
+  border-color:rgba(150,215,255,.30)!important}
+.mpPanel{background:linear-gradient(160deg,rgba(12,22,40,.32),rgba(5,10,20,.46))!important;
+  border-color:rgba(150,215,255,.30)!important}
+.mpBtn{background:rgba(11,20,36,.34)!important}
+.mpBtn:hover{background:rgba(16,30,52,.52)!important}
+.mpItem{background:rgba(8,16,30,.26)!important}
+.mpItem:hover{background:rgba(12,22,40,.46)!important}
+.mpAdd input,.mpLyRow input{background:rgba(6,12,24,.34)!important}
+.mpLyBody{background:rgba(6,12,24,.26)!important}
+.mpLyEdit{background:rgba(6,12,24,.42)!important}
+.mpSaved{background:rgba(6,12,24,.22)!important}
+#mpMini{background:rgba(8,15,28,.55)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
+
+/* chatbot tetap terlihat di atas MH Player */
+body.mpOpen #chatFab{display:flex!important;z-index:8740;padding:8px;border-radius:50%;
+  bottom:16px;right:16px;
+  background:linear-gradient(120deg,rgba(11,20,38,.72),rgba(24,16,48,.72));border-color:rgba(56,232,255,.6);
+  box-shadow:0 18px 44px -18px rgba(0,0,0,.9),0 0 0 1px rgba(56,232,255,.18),0 0 26px -8px rgba(56,232,255,.7)}
+body.mpOpen #chatFab .lab{display:none}
+body.mpOpen #chatFab .orb{width:28px;height:28px}
+body.mpOpen #chatWrap{display:grid!important;z-index:8780}
+body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgba(56,232,255,.18),0 0 60px -20px rgba(56,232,255,.45)}
+@media(max-width:520px){body.mpOpen #chatFab{bottom:12px;right:10px;padding:7px}body.mpOpen #chatFab .orb{width:26px;height:26px}}
 </style>
 </head>
 <body class="locked">
@@ -6569,13 +6598,10 @@ function openMusic(){
   if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
   if(MP.tracks.length && MP.idx < 0) setNow();
   updateMini();
-  var cw=el('chatWrap'); if(cw) cw.classList.remove('on');
-  var cf=el('chatFab'); if(cf) cf.style.display='none';
   try{ lyAuto(); initMiniBars(); }catch(e){}
 }
 function closeMusic(){
   document.body.classList.remove('mpOpen');
-  var cf=el('chatFab'); if(cf) cf.style.display='';
   el('musicOv').setAttribute('aria-hidden','true');
   wkDetach();
   // pemutaran sengaja TIDAK dihentikan: video pindah ke jendela kecil, audio tetap jalan
@@ -6604,7 +6630,6 @@ function initMusic(){
   var dk=el('dkMusic'); if(dk) dk.addEventListener('click',function(){ openMusic(); var d=el('dock'); if(d) d.classList.remove('open') });
   el('mpClose').addEventListener('click',closeMusic);
   el('mpHelp').addEventListener('click',function(){
-    closeMusic();
     addInfo('Panduan Play Music',
       '<h5>Menambah lagu</h5><ul>'+
       '<li><b>YouTube</b> &mdash; tempel link (watch, youtu.be, shorts, embed) lalu tekan Tambah. Video tampil di panggung dan suaranya ikut.</li>'+
