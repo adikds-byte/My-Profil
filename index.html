@@ -1369,11 +1369,119 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Produk</button>
       <button class="tab" data-tab="kontak">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>Kontak</button>
+      <button class="tab" data-tab="cuaca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Radar Cuaca</button>
     </nav>
   </div>
 
   <!-- ============ PANELS ============ -->
   <div class="panels">
+    <article class="panel" data-panel="cuaca">
+      <div class="radarHead reveal">
+        <div>
+          <div class="radarKick"><span class="pulseDot"></span>LIVE RADAR &middot; WINDY</div>
+          <h2 class="radarTitle">Pemantauan Cuaca <em>Radar</em></h2>
+          <p class="radarSub">Peta radar profesional: cari kota atau masukkan koordinat, lalu pantau radar hujan, angin, suhu, awan, dan tekanan secara langsung.</p>
+        </div>
+        <div class="radarStat">
+          <div><b id="radarLat">-8,483</b><span>LAT</span></div>
+          <div><b id="radarLon">114,150</b><span>LON</span></div>
+          <div><b id="radarZoom">7</b><span>ZOOM</span></div>
+        </div>
+      </div>
+
+      <div class="radarBar reveal">
+        <div class="radarSearch">
+          <input type="text" id="radarCity" placeholder="Cari kota / lokasi, mis. Banyuwangi, Surabaya, Jakarta" autocomplete="off">
+          <button type="button" id="radarGo">CARI</button>
+        </div>
+        <div class="radarCoord">
+          <input type="text" id="radarLatIn" placeholder="Latitude" inputmode="decimal">
+          <input type="text" id="radarLonIn" placeholder="Longitude" inputmode="decimal">
+          <button type="button" id="radarCoordGo">PAKAI KOORDINAT</button>
+          <button type="button" id="radarHere" title="Pakai lokasi perangkat">LOKASI SAYA</button>
+        </div>
+        <div class="radarChips" id="radarChips"></div>
+        <div class="radarHint" id="radarHint">Menyiapkan radar&hellip;</div>
+      </div>
+
+      <div class="radarGrid">
+        <div class="radarMap reveal">
+          <div class="radarTools">
+            <div class="radarOver" id="radarOver">
+              <button type="button" data-ov="radar" class="on">RADAR HUJAN</button>
+              <button type="button" data-ov="wind">ANGIN</button>
+              <button type="button" data-ov="temp">SUHU</button>
+              <button type="button" data-ov="rain">AKUMULASI HUJAN</button>
+              <button type="button" data-ov="clouds">AWAN</button>
+              <button type="button" data-ov="pressure">TEKANAN</button>
+            </div>
+            <div class="radarZoomRow">
+              <button type="button" id="radarZin" aria-label="Perbesar">+</button>
+              <button type="button" id="radarZout" aria-label="Perkecil">&minus;</button>
+              <button type="button" id="radarOpen" aria-label="Buka Windy">&#8599;</button>
+            </div>
+          </div>
+          <div class="radarFrame">
+            <iframe id="radarFrame" title="Windy radar cuaca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe>
+          </div>
+        </div>
+
+        <aside class="radarSide">
+          <div class="wxCard reveal" id="wxCard">
+            <div class="wxTop">
+              <div>
+                <div class="wxPlace" id="wxPlace">Tujuh Bukit &middot; Banyuwangi</div>
+                <div class="wxCond" id="wxCond">Memuat data cuaca&hellip;</div>
+              </div>
+              <div class="wxIcon" id="wxIcon">&#9729;</div>
+            </div>
+            <div class="wxTemp"><b id="wxTemp">&mdash;</b><span>&deg;C</span><i id="wxFeels"></i></div>
+            <div class="wxGrid">
+              <div><span>Angin</span><b id="wxWind">&mdash;</b></div>
+              <div><span>Kelembapan</span><b id="wxHum">&mdash;</b></div>
+              <div><span>Hujan kini</span><b id="wxRain">&mdash;</b></div>
+              <div><span>Awan</span><b id="wxCloud">&mdash;</b></div>
+              <div><span>Tekanan</span><b id="wxPres">&mdash;</b></div>
+              <div><span>Terasa</span><b id="wxApp">&mdash;</b></div>
+            </div>
+            <div class="wxDays" id="wxDays"></div>
+            <div class="wxFoot"><span id="wxStamp">Open-Meteo</span><a id="wxSrc" href="https://www.windy.com" target="_blank" rel="noopener">Windy.com &#8599;</a></div>
+          </div>
+          <div class="radarTips reveal">
+            <b>Panduan singkat</b>
+            <ul>
+              <li>Ketik nama kota lalu tekan <em>CARI</em>, atau isi koordinat desimal (contoh -8,483 / 114,150).</li>
+              <li>Ganti lapisan peta: radar hujan, angin, suhu, akumulasi hujan, awan, tekanan.</li>
+              <li>Klik dua kali pada peta Windy untuk memperbesar ke titik tertentu.</li>
+              <li>Data cuaca ringkas diambil dari Open-Meteo, peta dari Windy.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+      <div class="wxFc reveal">
+        <div class="wxFcHead">
+          <b>PRAKIRAAN CUACA 7 HARI</b>
+          <span id="wxFcPlace">Tujuh Bukit &middot; Banyuwangi</span>
+          <span class="wxFcSum" id="wxFcSum"></span>
+        </div>
+        <div class="wxFcGrid" id="wxFcGrid"></div>
+        <div class="wxFcBars" id="wxFcBars"></div>
+      </div>
+
+      <div class="advGrid">
+        <div class="advCard reveal">
+          <div class="advHead"><b>SARAN TEKNIS</b><span id="advBadge" class="advBadge">MENUNGGU DATA</span></div>
+          <ul id="advList"><li>Menyiapkan saran berdasarkan prakiraan cuaca&hellip;</li></ul>
+        </div>
+        <div class="conCard reveal">
+          <div class="advHead"><b>KESIMPULAN</b><span class="conDot" id="conDot"></span></div>
+          <div id="conBody" class="conBody">Kesimpulan disusun otomatis setelah data prakiraan cuaca dimuat.</div>
+          <div class="conMeta" id="conMeta"></div>
+        </div>
+      </div>
+</article>
 
     <!-- NAMA -->
     <article class="panel on" data-panel="nama">
@@ -1925,7 +2033,7 @@ function toast(msg){
 /* =========================================================
    BAGIAN 2 - CONTENT: KARYA, TAB, REVEAL
    ========================================================= */
-const APPS = [["https://adikds-byte.github.io/My-Profil/", "My Profil", "Animasi & AI", ["3d"]], ["https://adikds-byte.github.io/MATRIX-ORBIT-3D/", "MATRIX 3D ORBIT WORLD", "Animasi & AI", ["3d"]], ["https://adikds.github.io/jarvis-ai/", "JARVIS AI", "AI & Agent", ["web"]], ["https://adikds.github.io/-Doa-Digital-Pro/", "Doa Digital Pro", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/-Al-Qur-an-Digital/", "Al-Quran Karim", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/MASJID-AL-HUDA/", "Masjid Al-Huda", "Religi & Islami", ["web"]], ["https://adikds.github.io/ai-meeting-assistant/", "AI Meeting Pro", "AI & Produktivitas", ["web"]], ["https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/", "Nexus Page Agent", "AI & Agent", ["web"]], ["https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/", "Mining SafetyToolbox", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/", "Apex Foundations", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/", "Analisis Pondasi", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/", "AASHTO Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/", "Minning Geologist", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/GEOLOGI-COMMAND-CENTRE/", "Geologi Command Center", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ATLAS-GEOTEKNIK/", "Atlas Geoteknik", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/", "GeoStructPro 15", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/", "GeoStruct Pro 20", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/", "USCS Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/SLOPE-STABILITY-ANALISIS-FAKTOR-KEAMANAN-LERENG/", "Analisis Stabilitas Lereng", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/WAY-APU-DAM/", "Way Apu Dam", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/", "Dam Analytics", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds-byte.github.io/BENDUNGAN-URUGAN-COMMAND-CENTRE/", "Analisis Stabilitas Bendungan", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/", "Monitoring Seismik", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/", "El Nino La Nina", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/", "Monitoring Cuaca", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/AERORADAR-PRO/", "AeroRadar Pro", "Radar & Navigasi", ["teknik", "3d"]], ["https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/", "HydraCanal Pro", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/", "EDA AI Agents", "AI & Agent", ["web"]], ["https://adikds.github.io/edu-market-pro/", "EduMarket Pro", "Edukasi & Pasar", ["web"]], ["https://adikds.github.io/iptv-terminal/", "IPTV Terminal", "Media & Streaming", ["web"]], ["https://adikds.github.io/TV-streaming-live/", "TV Streaming Live", "Media & Streaming", ["web"]], ["https://adikds-byte.github.io/TB-SINAR-MURIA/", "Aplikasi Kasir TB. Sinar Muria", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/SEBLAK-ASMARA/", "Aplikasi Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/", "Aplikasi Sistem Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/pos-system/", "POS Terminal Pro", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/", "POS Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/business-suite/", "Business Suite", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/stock-manager/", "Stock Manager", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/financial-planner/", "Financial Planner", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/KEUANGANKU/", "Keuanganku", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/DOKTER-AI/", "DOKTER AI EXPERT", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/HabitFlow_Pro/", "HabitFlow", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/APOTEK-DARUSSYIFA/", "APOTIK DARUSSYIFA", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA-MEDIKA/", "DARUSSYIFA V.5.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA_MEDIKA/", "DARUSSYIFA V.2.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SMILE-SYIFA-AI/", "SMILE SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SKIN_SYIFA_AI/", "SKIN SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/NEURO-PSYCH_AI/", "NEURO-PSYCH AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/-MEGA-ATLAS-FKG/", "Mega Atlas FKG", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", "Neurology Atlas", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/", "NutriTrackID Kuliner Makro Kalkulator", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/STATISTICS_for_ENGINEERS-/", "Statistics Engineers", "Teknik & Sains", ["teknik"]], ["https://adikds.github.io/AI-VIDEO-EDITOR/", "AI Video Editor", "Multimedia & AI", ["web"]], ["https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/", "World Cup 2026", "Olahraga & Hiburan", ["web", "3d"]], ["https://adikds.github.io/FREE-CLAUDE-CODE/", "Free Claude Code", "AI & Developer", ["web"]], ["https://adikds.github.io/konstruksi-ai/", "KONAI Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/pabrik-ai/", "Pabrik AI Pro", "AI & Industri", ["web"]], ["https://adikds.github.io/gudang-bulog/", "Gudang Bulog FEM", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/Adi_Newbie/", "ADI NEWBIE", "Personal & Portofolio", ["web"]], ["https://famelack.com/radio/id", "Famelack Radio ID", "Media & Streaming", ["web"]], ["https://famelack.com/tv/id", "Famelack TV ID", "Media & Streaming", ["web"]], ["https://www.f15library.com/", "F15 Library", "Edukasi & Perpustakaan", ["web"]], ["https://adikds-byte.github.io/InaTEWS-Pro-v45/", "InaTEWS Pro Tsunami", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/", "ABRASI SHIELD", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/Seismic_Site_Report_Pro/", "Seismic Site Report Pro", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/", "DSS Sedimen Pro", "Pesisir & Sedimen", ["teknik"]], ["https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/", "Coastal SWI Engine", "Pesisir & Coastal SWI", ["teknik", "3d"]], ["https://adikds-byte.github.io/Indonesia_Dams_DSS/", "Indonesia Dams DSS", "Bendungan & Energy", ["teknik", "3d"]], ["https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/", "GeoStruct Pro Master", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/", "SoilLabKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/", "Kalkulator Budget Rumah", "Budget & Home", ["teknik"]], ["https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/", "GeoTestKit-PRO", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/", "AL FALAK RAMADAN", "Religi & Islami", ["web", "3d"]], ["https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/", "Tailing Dam Command Centre", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DCPKit-Pro/", "DCPKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/", "SaboDam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/", "Gravity Dam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/", "Analisis Struktur", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/", "HYDROPOWER DSS DESIGN STUDIO", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/", "HYDROPOWER DSS Poso Energy Simulasi", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/", "USLE SDR SEDIMENT YIELD CONVERTER", "Hidrologi & Sedimentasi", ["teknik"]], ["https://adikds-byte.github.io/MinePond-Studio-PRO/", "MinePond Studio PRO", "Hidrologi & Sedimentasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/X-civil-Structure-Pro/", "X-Civil Structure Pro", "Struktur & Sipil", ["teknik"]], ["https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./", "BuildRAB AI (RAB Kontrol)", "Kalkulator & Rumah", ["teknik"]], ["https://newbieonline7.blogspot.com/", "My Blog Engineering & AI", "Blog Artikel & AI", ["web"]], ["https://adikds-byte.github.io/HACKER-SCREEN-HUD/", "Simulasi Hacker", "Animasi & AI", ["3d"]], ["https://adikds-byte.github.io/Play-Music-X-Ray/", "Play Music X Ray", "Media & Streaming", ["3d"]], ["https://adikds-byte.github.io/-AIR-STRINGS-PRO/", "Air String Pro", "Media & Streaming", ["3d"]], ["https://adikds-byte.github.io/X-Ray_Mirror/", "X Ray Mirror", "AI & Agent", ["3d"]], ["https://adikds-byte.github.io/SAFETY-OFFICER-45-DAY-ADAPTATION-KPI-HSE-COMMAND-CENTRE-PRO-/", "45 Days Safety Officer", "K3 & HSE", ["teknik"]], ["https://adikds-byte.github.io/LEAPFROG-GEO-Pemodelan-Litologi-3D-Implicit-Investigasi-Lapangan", "Leapfrog Geo Borlog & Pemodelan", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/INSTRUMENTASI-GEOTEKNIK-HIDROGEOLOGI-PAD-C-EXTENSION-Integritas-Geomembran-Kendali-TARP", "Instrumentasi Geoteknik & Kendali TARP", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/HS-GOLD-SPECTRAGEO-PRO-/", "HS-Gold SpectraGeo Pro", "Geosains & Eksplorasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/COSMOS-EXPLORER-PRO-ENSIKLOPEDIA-3D-TATA-SURYA-GALAKSI/", "Insklopedia Tata Surya", "AI & Agent", ["3d"]], ["https://adikds-byte.github.io/Earth-Watch-Indonesia/", "Earth Watch Indonesia", "AI & Agent", ["3d", "teknik"]], ["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-HIDRAULIKA-PELIMPAH-BENDUNGAN/", "Sistem Simulasi Analisis Hidraulika Pelimpah Bendungan", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DAYA-DUKUNG-TANAH-PRO-SOIL-BEARING-CAPACITY/", "Analisis Daya Dukung Tanah", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/MONITORING-PREDIKSI-CUACA/", "Monitoring Cuaca", "Klimatologi & Cuaca", ["3d"]]];
+const APPS = [["https://adikds-byte.github.io/My-Profil/", "My Profil", "Animasi & AI", ["3d"]], ["https://adikds-byte.github.io/MATRIX-ORBIT-3D/", "MATRIX 3D ORBIT WORLD", "Animasi & AI", ["3d"]], ["https://adikds.github.io/jarvis-ai/", "JARVIS AI", "AI & Agent", ["web"]], ["https://adikds.github.io/-Doa-Digital-Pro/", "Doa Digital Pro", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/-Al-Qur-an-Digital/", "Al-Quran Karim", "Religi & Islami", ["web"]], ["https://adikds-byte.github.io/MASJID-AL-HUDA/", "Masjid Al-Huda", "Religi & Islami", ["web"]], ["https://adikds.github.io/ai-meeting-assistant/", "AI Meeting Pro", "AI & Produktivitas", ["web"]], ["https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/", "Nexus Page Agent", "AI & Agent", ["web"]], ["https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/", "Mining SafetyToolbox", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/", "Apex Foundations", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/", "Analisis Pondasi", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/", "AASHTO Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/", "Minning Geologist", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/GEOLOGI-COMMAND-CENTRE/", "Geologi Command Center", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/ATLAS-GEOTEKNIK/", "Atlas Geoteknik", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/", "GeoStructPro 15", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/", "GeoStruct Pro 20", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/", "USCS Soil", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/SLOPE-STABILITY-ANALISIS-FAKTOR-KEAMANAN-LERENG/", "Analisis Stabilitas Lereng", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/WAY-APU-DAM/", "Way Apu Dam", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/", "Dam Analytics", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds-byte.github.io/BENDUNGAN-URUGAN-COMMAND-CENTRE/", "Analisis Stabilitas Bendungan", "Bendungan & Hidrologi", ["teknik", "3d"]], ["https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/", "Monitoring Seismik", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/", "El Nino La Nina", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/", "Monitoring Cuaca", "Klimatologi & Cuaca", ["teknik", "3d"]], ["https://adikds.github.io/AERORADAR-PRO/", "AeroRadar Pro", "Radar & Navigasi", ["teknik", "3d"]], ["https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/", "HydraCanal Pro", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/", "EDA AI Agents", "AI & Agent", ["web"]], ["https://adikds.github.io/edu-market-pro/", "EduMarket Pro", "Edukasi & Pasar", ["web"]], ["https://adikds.github.io/iptv-terminal/", "IPTV Terminal", "Media & Streaming", ["web"]], ["https://adikds.github.io/TV-streaming-live/", "TV Streaming Live", "Media & Streaming", ["web"]], ["https://adikds-byte.github.io/TB-SINAR-MURIA/", "Aplikasi Kasir TB. Sinar Muria", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/SEBLAK-ASMARA/", "Aplikasi Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/", "Aplikasi Sistem Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/pos-system/", "POS Terminal Pro", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/", "POS Kasir", "Bisnis & Kasir", ["web"]], ["https://adikds.github.io/business-suite/", "Business Suite", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/stock-manager/", "Stock Manager", "Bisnis & Manajemen", ["web"]], ["https://adikds.github.io/financial-planner/", "Financial Planner", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/KEUANGANKU/", "Keuanganku", "Keuangan & Finansial", ["web"]], ["https://adikds.github.io/DOKTER-AI/", "DOKTER AI EXPERT", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/HabitFlow_Pro/", "HabitFlow", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/APOTEK-DARUSSYIFA/", "APOTIK DARUSSYIFA", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA-MEDIKA/", "DARUSSYIFA V.5.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/DARUSSYIFA_MEDIKA/", "DARUSSYIFA V.2.0", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SMILE-SYIFA-AI/", "SMILE SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/SKIN_SYIFA_AI/", "SKIN SYIFA AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/NEURO-PSYCH_AI/", "NEURO-PSYCH AI", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/-MEGA-ATLAS-FKG/", "Mega Atlas FKG", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/", "Neurology Atlas", "Medis & Kesehatan", ["web"]], ["https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/", "NutriTrackID Kuliner Makro Kalkulator", "Medis & Kesehatan", ["web"]], ["https://adikds.github.io/STATISTICS_for_ENGINEERS-/", "Statistics Engineers", "Teknik & Sains", ["teknik"]], ["https://adikds.github.io/AI-VIDEO-EDITOR/", "AI Video Editor", "Multimedia & AI", ["web"]], ["https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/", "World Cup 2026", "Olahraga & Hiburan", ["web", "3d"]], ["https://adikds.github.io/FREE-CLAUDE-CODE/", "Free Claude Code", "AI & Developer", ["web"]], ["https://adikds.github.io/konstruksi-ai/", "KONAI Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds.github.io/pabrik-ai/", "Pabrik AI Pro", "AI & Industri", ["web"]], ["https://adikds.github.io/gudang-bulog/", "Gudang Bulog FEM", "Geoteknik & Sipil", ["teknik"]], ["https://github.com/adikds-byte", "ADI NEWBIE", "Personal & Portofolio", ["web"]], ["https://famelack.com/radio/id", "Famelack Radio ID", "Media & Streaming", ["web"]], ["https://famelack.com/tv/id", "Famelack TV ID", "Media & Streaming", ["web"]], ["https://www.f15library.com/", "F15 Library", "Edukasi & Perpustakaan", ["web"]], ["https://adikds-byte.github.io/InaTEWS-Pro-v45/", "InaTEWS Pro Tsunami", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/", "ABRASI SHIELD", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/Seismic_Site_Report_Pro/", "Seismic Site Report Pro", "Seismik & Mitigasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/", "DSS Sedimen Pro", "Pesisir & Sedimen", ["teknik"]], ["https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/", "Coastal SWI Engine", "Pesisir & Coastal SWI", ["teknik", "3d"]], ["https://adikds-byte.github.io/Indonesia_Dams_DSS/", "Indonesia Dams DSS", "Bendungan & Energy", ["teknik", "3d"]], ["https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/", "GeoStruct Pro Master", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/", "SoilLabKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/", "Kalkulator Budget Rumah", "Budget & Home", ["teknik"]], ["https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/", "GeoTestKit-PRO", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/", "AL FALAK RAMADAN", "Religi & Islami", ["web", "3d"]], ["https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/", "Tailing Dam Command Centre", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DCPKit-Pro/", "DCPKit Pro", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/", "SaboDam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/", "Gravity Dam Analisis", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/", "Analisis Struktur", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/", "HYDROPOWER DSS DESIGN STUDIO", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/", "HYDROPOWER DSS Poso Energy Simulasi", "HydroPower & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/", "USLE SDR SEDIMENT YIELD CONVERTER", "Hidrologi & Sedimentasi", ["teknik"]], ["https://adikds-byte.github.io/MinePond-Studio-PRO/", "MinePond Studio PRO", "Hidrologi & Sedimentasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/X-civil-Structure-Pro/", "X-Civil Structure Pro", "Struktur & Sipil", ["teknik"]], ["https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./", "BuildRAB AI (RAB Kontrol)", "Kalkulator & Rumah", ["teknik"]], ["https://newbieonline7.blogspot.com/", "My Blog Engineering & AI", "Blog Artikel & AI", ["web"]], ["https://adikds-byte.github.io/HACKER-SCREEN-HUD/", "Simulasi Hacker", "Animasi & AI", ["3d"]], ["https://adikds-byte.github.io/Play-Music-X-Ray/", "Play Music X Ray", "Media & Streaming", ["3d"]], ["https://adikds-byte.github.io/-AIR-STRINGS-PRO/", "Air String Pro", "Media & Streaming", ["3d"]], ["https://adikds-byte.github.io/X-Ray_Mirror/", "X Ray Mirror", "AI & Agent", ["3d"]], ["https://adikds-byte.github.io/SAFETY-OFFICER-45-DAY-ADAPTATION-KPI-HSE-COMMAND-CENTRE-PRO-/", "45 Days Safety Officer", "K3 & HSE", ["teknik"]], ["https://adikds-byte.github.io/LEAPFROG-GEO-Pemodelan-Litologi-3D-Implicit-Investigasi-Lapangan", "Leapfrog Geo Borlog & Pemodelan", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/INSTRUMENTASI-GEOTEKNIK-HIDROGEOLOGI-PAD-C-EXTENSION-Integritas-Geomembran-Kendali-TARP", "Instrumentasi Geoteknik & Kendali TARP", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/HS-GOLD-SPECTRAGEO-PRO-/", "HS-Gold SpectraGeo Pro", "Geosains & Eksplorasi", ["teknik", "3d"]], ["https://adikds-byte.github.io/COSMOS-EXPLORER-PRO-ENSIKLOPEDIA-3D-TATA-SURYA-GALAKSI/", "Insklopedia Tata Surya", "AI & Agent", ["3d"]], ["https://adikds-byte.github.io/Earth-Watch-Indonesia/", "Earth Watch Indonesia", "AI & Agent", ["3d", "teknik"]], ["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-HIDRAULIKA-PELIMPAH-BENDUNGAN/", "Sistem Simulasi Analisis Hidraulika Pelimpah Bendungan", "Geoteknik & Sipil", ["teknik", "3d"]], ["https://adikds-byte.github.io/DAYA-DUKUNG-TANAH-PRO-SOIL-BEARING-CAPACITY/", "Analisis Daya Dukung Tanah", "Geoteknik & Sipil", ["teknik"]], ["https://adikds-byte.github.io/MONITORING-PREDIKSI-CUACA/", "Monitoring Cuaca", "Klimatologi & Cuaca", ["3d"]]];
 const KIND_LABEL = {web:'Web', teknik:'Teknik', '3d':'3D'};
 function appCardHTML(a, i){
   const [u,n,c,k] = a;
@@ -4602,6 +4710,122 @@ footer{border-top-color:rgba(140,175,230,.14)}
   .btnP,.btnG{min-height:44px}
 }
 
+
+/* ===== v38 — RADAR CUACA WINDY ===== */
+.radarHead{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.radarKick{display:inline-flex;align-items:center;gap:8px;font:700 10.5px var(--display);letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+.pulseDot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(56,232,255,.6);animation:pulseDot 1.9s infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(56,232,255,.55)}70%{box-shadow:0 0 0 14px rgba(56,232,255,0)}100%{box-shadow:0 0 0 0 rgba(56,232,255,0)}}
+.radarTitle{font:700 clamp(24px,3.2vw,38px)/1.1 var(--display);margin:8px 0 6px;letter-spacing:-.02em}
+.radarTitle em{font-style:normal;background:linear-gradient(92deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.radarSub{color:var(--muted);font-size:13.5px;max-width:62ch;line-height:1.6;margin:0}
+.radarStat{display:flex;gap:10px}
+.radarStat>div{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:8px 13px;text-align:center;backdrop-filter:blur(12px)}
+.radarStat b{display:block;font:700 15px var(--display);color:var(--cyan)}
+.radarStat span{font-size:8.6px;letter-spacing:.14em;color:var(--dim)}
+.radarBar{border:1px solid var(--line);background:linear-gradient(180deg,rgba(12,20,36,.72),rgba(7,12,24,.6));border-radius:18px;padding:12px;margin-bottom:14px;backdrop-filter:blur(14px)}
+.radarSearch{display:flex;gap:8px}
+.radarSearch input,.radarCoord input{flex:1;min-width:0;background:rgba(4,8,18,.75);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 13px var(--font);padding:10px 13px;outline:none;transition:.25s}
+.radarSearch input:focus,.radarCoord input:focus{border-color:rgba(56,232,255,.6);box-shadow:0 0 0 3px rgba(56,232,255,.12)}
+.radarBar button{cursor:pointer;border:1px solid rgba(56,232,255,.4);background:linear-gradient(180deg,rgba(56,232,255,.2),rgba(139,92,246,.16));color:#dff6ff;font:700 11px var(--display);letter-spacing:.08em;padding:10px 15px;border-radius:12px;transition:.25s;white-space:nowrap}
+.radarBar button:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 10px 26px -14px rgba(56,232,255,.9)}
+.radarCoord{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.radarCoord input{flex:0 1 150px}
+.radarChips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.radarChips button{cursor:pointer;border:1px solid var(--line);background:rgba(10,18,32,.7);color:var(--muted);font:600 10.5px var(--font);padding:6px 11px;border-radius:99px;transition:.22s}
+.radarChips button:hover{color:#dff6ff;border-color:rgba(56,232,255,.55);transform:translateY(-1px)}
+.radarChips button.on{color:#04121a;background:linear-gradient(92deg,var(--cyan),#7cf9b0);border-color:transparent}
+.radarHint{margin-top:9px;font:600 11px var(--font);color:var(--cyan);letter-spacing:.02em;min-height:14px}
+.radarGrid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,.95fr);gap:14px;align-items:start}
+.radarMap{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--glass2);box-shadow:var(--shadow)}
+.radarTools{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-bottom:1px solid var(--line);background:rgba(6,11,22,.8);flex-wrap:wrap}
+.radarOver{display:flex;gap:6px;flex-wrap:wrap}
+.radarOver button{cursor:pointer;border:1px solid transparent;background:rgba(255,255,255,.04);color:var(--dim);font:700 9.4px var(--display);letter-spacing:.08em;padding:6px 9px;border-radius:9px;transition:.22s}
+.radarOver button:hover{color:var(--ink);background:rgba(56,232,255,.12)}
+.radarOver button.on{color:#04121a;background:linear-gradient(92deg,var(--cyan),#8b5cf6);box-shadow:0 8px 20px -12px rgba(56,232,255,.9)}
+.radarZoomRow{display:flex;gap:5px}
+.radarZoomRow button{cursor:pointer;width:30px;height:28px;border-radius:9px;border:1px solid var(--line);background:rgba(10,18,32,.8);color:var(--ink);font:700 14px var(--display);transition:.2s}
+.radarZoomRow button:hover{border-color:var(--cyan);color:var(--cyan)}
+.radarFrame{position:relative;height:clamp(380px,54vh,620px);background:#03060d}
+.radarFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(1.05)}
+.radarSide{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wxCard{border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(160deg,rgba(14,24,44,.92),rgba(7,12,24,.9));box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.wxTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.wxPlace{font:700 13px var(--display);letter-spacing:.01em}
+.wxCond{font-size:11.5px;color:var(--muted);margin-top:3px}
+.wxIcon{font-size:30px;line-height:1;filter:drop-shadow(0 0 12px rgba(56,232,255,.5))}
+.wxTemp{display:flex;align-items:baseline;gap:6px;margin:10px 0 12px}
+.wxTemp b{font:700 clamp(38px,5vw,54px)/1 var(--display);background:linear-gradient(92deg,#dff6ff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wxTemp span{font:600 15px var(--display);color:var(--muted)}
+.wxTemp i{font-style:normal;font-size:10.5px;color:var(--dim);margin-left:4px}
+.wxGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wxGrid>div{border:1px solid var(--line);border-radius:11px;padding:7px 9px;background:rgba(4,9,18,.6)}
+.wxGrid span{display:block;font-size:8.6px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.wxGrid b{display:block;font:700 13px var(--display);color:#dff6ff;margin-top:2px}
+.wxDays{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.wxDays>div{border:1px solid var(--line);border-radius:11px;padding:7px 6px;text-align:center;background:rgba(4,9,18,.5)}
+.wxDays span{display:block;font-size:8.4px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.wxDays b{display:block;font:700 12px var(--display);margin-top:3px}
+.wxDays i{display:block;font-style:normal;font-size:9.4px;color:var(--cyan);margin-top:2px}
+.wxFoot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:9.6px;color:var(--dim)}
+.wxFoot a{color:var(--cyan);text-decoration:none;font-weight:700}
+.radarTips{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--glass);backdrop-filter:blur(12px)}
+.radarTips b{font:700 11px var(--display);letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.radarTips ul{margin:7px 0 0;padding-left:16px;color:var(--muted);font-size:11px;line-height:1.65}
+.radarTips em{color:var(--cyan);font-style:normal;font-weight:700}
+@media(max-width:980px){
+  .radarGrid{grid-template-columns:1fr}
+  .radarFrame{height:clamp(320px,48vh,460px)}
+  .radarStat{width:100%;justify-content:space-between}
+  .radarCoord input{flex:1 1 44%}
+}
+
+/* ===== v39 — prakiraan 7 hari, saran teknis, kesimpulan ===== */
+.wxFc{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:13px 14px;background:linear-gradient(180deg,rgba(12,20,36,.8),rgba(7,12,24,.66));backdrop-filter:blur(14px)}
+.wxFcHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wxFcHead b{font:700 11px var(--display);letter-spacing:.12em;color:var(--cyan)}
+.wxFcHead span{font-size:10.6px;color:var(--dim)}
+.wxFcSum{margin-left:auto;color:var(--gold)!important;font-weight:700;letter-spacing:.03em}
+.wxFcGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.wxFcGrid>div{border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;background:rgba(4,9,18,.55);transition:.25s}
+.wxFcGrid>div:hover{transform:translateY(-2px);border-color:rgba(56,232,255,.5);box-shadow:0 14px 30px -22px rgba(56,232,255,.9)}
+.wxFcGrid .d{font:700 9.4px var(--display);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.wxFcGrid .ic{font-size:19px;line-height:1.5}
+.wxFcGrid .t{font:700 11.4px var(--display);color:#dff6ff}
+.wxFcGrid .r{font-size:9.2px;color:var(--cyan);margin-top:2px}
+.wxFcGrid .w{font-size:8.8px;color:var(--dim)}
+.wxFcBars{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.wxFcBars .row{display:grid;grid-template-columns:52px 1fr 62px;gap:8px;align-items:center;font-size:9.4px;color:var(--muted)}
+.wxFcBars .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.wxFcBars .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38e8ff,#8b5cf6)}
+.wxFcBars .val{text-align:right;color:#dff6ff;font-weight:700}
+.advGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.advCard,.conCard{border:1px solid var(--line);border-radius:18px;padding:13px 15px;background:var(--glass);backdrop-filter:blur(14px)}
+.advHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.advHead b{font:700 11px var(--display);letter-spacing:.12em;color:var(--gold)}
+.advBadge{font:700 9.4px var(--display);letter-spacing:.1em;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.advBadge.siaga{color:#ffd9e4;border-color:rgba(255,93,143,.55);background:rgba(255,93,143,.16)}
+.advBadge.waspada{color:#ffe9c2;border-color:rgba(255,206,107,.55);background:rgba(255,206,107,.14)}
+.advBadge.aman{color:#d6ffe8;border-color:rgba(124,249,176,.5);background:rgba(124,249,176,.12)}
+#advList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+#advList li{position:relative;padding-left:24px;font-size:11.4px;line-height:1.55;color:var(--ink)}
+#advList li:before{content:'\25B8';position:absolute;left:6px;top:0;color:var(--cyan);font-size:11px}
+#advList li.lv3:before{content:'\26A0';color:#ff5d8f}
+#advList li.lv2:before{content:'\25CF';color:#ffce6b}
+#advList li b{color:#dff6ff}
+.conBody{font-size:11.6px;line-height:1.65;color:var(--ink)}
+.conBody b{color:var(--cyan)}
+.conDot{width:10px;height:10px;border-radius:50%;background:var(--dim);box-shadow:0 0 12px currentColor}
+.conDot.siaga{background:#ff5d8f;color:#ff5d8f}
+.conDot.waspada{background:#ffce6b;color:#ffce6b}
+.conDot.aman{background:#7cf9b0;color:#7cf9b0}
+.conMeta{margin-top:9px;font-size:9.4px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap}
+.conMeta b{color:#dff6ff}
+@media(max-width:980px){
+  .wxFcGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .advGrid{grid-template-columns:1fr}
+}
+@media(max-width:520px){.wxFcGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script id="v15js">
 
@@ -6985,5 +7209,267 @@ if(document.readyState!=='loading') initMusic();
 })();
 </script>
 
+
+<script>
+/* ================= RADAR CUACA WINDY (v38) ================= */
+(function(){
+  var LAT=-8.483, LON=114.150, ZOOM=7, OV='radar';
+  var PLACES=[
+    ['Tujuh Bukit',-8.483,114.150,11],
+    ['Banyuwangi',-8.219,114.369,10],
+    ['Kudus',-6.805,110.840,10],
+    ['Semarang',-6.967,110.417,10],
+    ['Surakarta',-7.575,110.825,10],
+    ['Yogyakarta',-7.795,110.369,10],
+    ['Magelang',-7.470,110.218,10],
+    ['Purwokerto',-7.424,109.230,10],
+    ['Tegal',-6.869,109.140,10],
+    ['Pekalongan',-6.889,109.675,10],
+    ['Cirebon',-6.732,108.552,10],
+    ['Bandung',-6.917,107.619,10],
+    ['Jakarta',-6.208,106.846,10],
+    ['Bogor',-6.595,106.816,10],
+    ['Serang',-6.110,106.150,10],
+    ['Bandar Lampung',-5.429,105.261,10],
+    ['Palembang',-2.976,104.775,10],
+    ['Jambi',-1.610,103.613,10],
+    ['Padang',-0.949,100.354,10],
+    ['Pekanbaru',0.507,101.447,10],
+    ['Medan',3.595,98.672,10],
+    ['Banda Aceh',5.548,95.324,10],
+    ['Batam',1.130,104.053,10],
+    ['Pontianak',-0.026,109.342,10],
+    ['Banjarmasin',-3.319,114.591,10],
+    ['Balikpapan',-1.267,116.828,10],
+    ['Samarinda',-0.502,117.153,10],
+    ['Makassar',-5.147,119.432,10],
+    ['Manado',1.474,124.842,10],
+    ['Denpasar',-8.650,115.217,10],
+    ['Mataram',-8.583,116.116,10],
+    ['Kupang',-10.177,123.607,10],
+    ['Ambon',-3.695,128.181,10],
+    ['Jayapura',-2.533,140.717,10],
+    ['Malang',-7.966,112.633,10],
+    ['Jember',-8.168,113.700,10],
+    ['Surabaya',-7.257,112.752,10]
+  ];
+  var WMO={0:['Cerah','\u2600\ufe0f'],1:['Cerah berawan','\ud83c\udf24\ufe0f'],2:['Berawan sebagian','\u26c5'],3:['Berawan','\u2601\ufe0f'],
+    45:['Berkabut','\ud83c\udf2b\ufe0f'],48:['Kabut beku','\ud83c\udf2b\ufe0f'],51:['Gerimis ringan','\ud83c\udf26\ufe0f'],53:['Gerimis','\ud83c\udf26\ufe0f'],55:['Gerimis lebat','\ud83c\udf26\ufe0f'],
+    61:['Hujan ringan','\ud83c\udf27\ufe0f'],63:['Hujan','\ud83c\udf27\ufe0f'],65:['Hujan lebat','\ud83c\udf27\ufe0f'],66:['Hujan beku','\ud83c\udf28\ufe0f'],67:['Hujan beku lebat','\ud83c\udf28\ufe0f'],
+    71:['Salju ringan','\ud83c\udf28\ufe0f'],73:['Salju','\u2744\ufe0f'],75:['Salju lebat','\u2744\ufe0f'],77:['Butir salju','\u2744\ufe0f'],
+    80:['Hujan lokal','\ud83c\udf26\ufe0f'],81:['Hujan lokal lebat','\ud83c\udf27\ufe0f'],82:['Hujan sangat lebat','\u26c8\ufe0f'],
+    85:['Hujan salju','\ud83c\udf28\ufe0f'],86:['Hujan salju lebat','\ud83c\udf28\ufe0f'],95:['Hujan guntur','\u26c8\ufe0f'],96:['Guntur + hujan es','\u26c8\ufe0f'],99:['Guntur hebat + es','\u26c8\ufe0f']};
+  var $=function(s){return document.querySelector(s);};
+  var fmt=function(v,d){ return (v==null||!isFinite(v))?'\u2014':Number(v).toFixed(d).replace('.',','); };
+
+  function frameURL(){
+    var w=Math.max(320,Math.round(($('.radarFrame')||{clientWidth:900}).clientWidth||900));
+    var hh=Math.max(320,Math.round(($('.radarFrame')||{clientHeight:480}).clientHeight||480));
+    return 'https://embed.windy.com/embed2.html?lat='+LAT.toFixed(4)+'&lon='+LON.toFixed(4)
+      +'&detailLat='+LAT.toFixed(4)+'&detailLon='+LON.toFixed(4)
+      +'&width='+w+'&height='+hh+'&zoom='+ZOOM+'&level=surface&overlay='+OV+'&product='+OV
+      +'&menu=false&message=false&marker=true&calendar=now&pressure=true&type=map&location=coordinates'
+      +'&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1';
+  }
+  function paintFrame(){
+    var f=$('#radarFrame'); if(f) f.src=frameURL();
+    var a=$('#radarLat'), b=$('#radarLon'), c=$('#radarZoom');
+    if(a) a.textContent=fmt(LAT,3); if(b) b.textContent=fmt(LON,3); if(c) c.textContent=ZOOM;
+    var li=$('#radarLatIn'), lo=$('#radarLonIn');
+    if(li && document.activeElement!==li) li.value=fmt(LAT,4);
+    if(lo && document.activeElement!==lo) lo.value=fmt(LON,4);
+  }
+  function hint(t,err){ var e=$('#radarHint'); if(e){ e.textContent=t; e.style.color=err?'#ff5d8f':'var(--cyan)'; } }
+
+  /* ---- cuaca ringkas: Open-Meteo ---- */
+  function wx(){
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON
+      +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m'
+      +'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&timezone=auto&forecast_days=7';
+    fetch(url).then(function(r){ return r.json(); }).then(function(d){
+      var c=d.current||{}, code=c.weather_code!=null?c.weather_code:0, w=WMO[code]||['Cuaca','\ud83c\udf24\ufe0f'];
+      var set=function(id,v){ var e=$(id); if(e) e.textContent=v; };
+      set('#wxTemp',fmt(c.temperature_2m,1)); set('#wxFeels','terasa '+fmt(c.apparent_temperature,1)+'\u00b0C');
+      set('#wxCond',w[0]); var ic=$('#wxIcon'); if(ic) ic.textContent=w[1];
+      set('#wxWind',fmt(c.wind_speed_10m,0)+' km/j · '+fmt(c.wind_direction_10m,0)+'\u00b0');
+      set('#wxHum',fmt(c.relative_humidity_2m,0)+' %'); set('#wxRain',fmt(c.precipitation,1)+' mm');
+      set('#wxCloud',fmt(c.cloud_cover,0)+' %'); set('#wxPres',fmt(c.pressure_msl,0)+' hPa'); set('#wxApp',fmt(c.apparent_temperature,1)+'\u00b0C');
+      var days=(d.daily&&d.daily.time)||[], box=$('#wxDays'), html='';
+      for(var i=0;i<days.length;i++){
+        var dt=new Date(days[i]+'T00:00:00');
+        var nm=['Min','Sen','Sel','Rab','Kam','Jum','Sab'][dt.getDay()];
+        var wc=WMO[d.daily.weather_code[i]]||['',''];
+        html+='<div><span>'+nm+'</span><b>'+fmt(d.daily.temperature_2m_max[i],0)+'&deg; / '+fmt(d.daily.temperature_2m_min[i],0)+'&deg;</b><i>'+fmt(d.daily.precipitation_sum[i],1)+' mm</i></div>';
+      }
+      if(box) box.innerHTML=html;
+      renderForecast(d);
+      renderAdvice(d);
+      var st=$('#wxStamp'); if(st) st.textContent='Open-Meteo · '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+      var src=$('#wxSrc'); if(src) src.href='https://www.windy.com/'+LAT.toFixed(3)+'/'+LON.toFixed(3)+'?radar,'+LAT.toFixed(3)+','+LON.toFixed(3)+','+ZOOM;
+    }).catch(function(){ set_cond_err(); });
+  }
+
+  /* ---- prakiraan 7 hari + saran teknis + kesimpulan ---- */
+  var HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  var BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function dname(s,i){ var dt=new Date(s+'T00:00:00'); return i===0?'Hari ini':(i===1?'Besok':HARI[dt.getDay()]); }
+  function dshort(s){ var dt=new Date(s+'T00:00:00'); return dt.getDate()+' '+BULAN[dt.getMonth()]; }
+
+  function renderForecast(d){
+    var dl=d.daily||{}, days=dl.time||[];
+    var g=$('#wxFcGrid'), bars=$('#wxFcBars'), sum=$('#wxFcSum');
+    var rain=dl.precipitation_sum||[], tmax=dl.temperature_2m_max||[], tmin=dl.temperature_2m_min||[];
+    var prob=dl.precipitation_probability_max||[], wind=dl.wind_speed_10m_max||[], code=dl.weather_code||[];
+    if(g){
+      g.innerHTML=days.map(function(s,i){
+        var w=WMO[code[i]]||['','\\ud83c\\udf24\\ufe0f'];
+        return '<div><div class="d">'+dname(s,i)+'</div><div class="d" style="color:var(--dim);font-weight:600">'+dshort(s)+'</div>'
+          +'<div class="ic">'+w[1]+'</div><div class="t">'+fmt(tmax[i],0)+'&deg; / '+fmt(tmin[i],0)+'&deg;</div>'
+          +'<div class="r">'+fmt(rain[i],1)+' mm</div><div class="w">'+fmt(prob[i],0)+'% &middot; '+fmt(wind[i],0)+' km/j</div></div>';
+      }).join('');
+    }
+    var mx=Math.max.apply(null,rain.map(function(v){return +v||0;}).concat([1]));
+    if(bars){
+      bars.innerHTML=days.map(function(s,i){
+        var pc=Math.round(((+rain[i]||0)/mx)*100);
+        return '<div class="row"><span>'+dshort(s)+'</span><span class="bar"><i style="width:'+pc+'%"></i></span><span class="val">'+fmt(rain[i],1)+' mm</span></div>';
+      }).join('');
+    }
+    var tot=rain.reduce(function(a,b){return a+(+b||0);},0);
+    if(sum) sum.textContent='Total hujan 7 hari '+fmt(tot,1)+' mm';
+    var p=$('#wxFcPlace'); if(p && $('#wxPlace')) p.textContent=$('#wxPlace').textContent;
+  }
+
+  function renderAdvice(d){
+    var dl=d.daily||{}, rain=(dl.precipitation_sum||[]).map(Number), tmax=(dl.temperature_2m_max||[]).map(Number);
+    var prob=(dl.precipitation_probability_max||[]).map(Number), wind=(dl.wind_speed_10m_max||[]).map(Number), code=(dl.weather_code||[]).map(Number);
+    var days=dl.time||[];
+    var tot=rain.reduce(function(a,b){return a+(b||0);},0);
+    var rmax=Math.max.apply(null,rain.concat([0])), rday=rain.indexOf(rmax);
+    var wmax=Math.max.apply(null,wind.concat([0])), tmaxv=Math.max.apply(null,tmax.concat([0])), tminv=Math.min.apply(null,(dl.temperature_2m_min||[]).map(Number).concat([99]));
+    var pmax=Math.max.apply(null,prob.concat([0]));
+    var storm=code.some(function(c){ return c>=95; });
+    var heavyDays=rain.filter(function(v){return v>=20;}).length;
+
+    var list=[], score=0;
+    if(rmax>=40||tot>=120){ score+=3; list.push([3,'<b>Siaga hujan ekstrem:</b> puncak '+fmt(rmax,1)+' mm ('+(days[rday]?dshort(days[rday]):'-')+'). Tunda penimbunan lift baru, tutup permukaan timbunan dengan geomembran, dan kosongkan settling pond sebelum hujan.']); }
+    else if(rmax>=20||heavyDays>=2){ score+=2; list.push([2,'<b>Waspada hujan lebat:</b> '+heavyDays+' hari di atas 20 mm (puncak '+fmt(rmax,1)+' mm). Batasi penambahan tinggi lift, jaga kemiringan permukaan minimum 2% agar tidak tergenang.']); }
+    else if(tot>=25){ score+=1; list.push([1,'Hujan sedang total '+fmt(tot,1)+' mm sepekan. Cukup lakukan pemeriksaan drainase dan bersihkan saluran dari sedimen.']); }
+    if(pmax>=70){ score+=1; list.push([1,'Peluang hujan mencapai '+fmt(pmax,0)+'%. Siapkan pompa cadangan dan periksa akses haul road sebelum shift.']); }
+    if(wmax>=35){ score+=2; list.push([2,'<b>Angin kencang '+fmt(wmax,0)+' km/j:</b> hentikan operasi crane, drone survei, dan pekerjaan di tebing; ikat material ringan.']); }
+    else if(wmax>=22){ score+=1; list.push([1,'Angin hingga '+fmt(wmax,0)+' km/j. Amankan terpal dan peralatan ringan di area terbuka.']); }
+    if(storm){ score+=2; list.push([2,'<b>Risiko petir</b> terdeteksi pada prakiraan. Hentikan aktivitas di area terbuka saat guntur terdengar dan jauhkan pekerja dari peralatan listrik.']); }
+    if(tmaxv>=34){ score+=1; list.push([1,'Suhu maksimum '+fmt(tmaxv,0)+'\u00b0C. Atur shift kerja pagi, sediakan air minum, dan pantau gejala heat stress.']); }
+    if(tminv<=18){ score+=1; list.push([1,'Suhu minimum '+fmt(tminv,0)+'\u00b0C. Perhatikan kondensasi pada lereng dan jalan akses licin di pagi hari.']); }
+    if(tot>=60){ score+=1; list.push([2,'Air hujan tinggi menaikkan muka air terperangkap. Tambah frekuensi pembacaan piezometer dan hitung ulang faktor keamanan lereng dengan r\u1d64 lebih tinggi.']); }
+    if(!list.length){ list.push([1,'Cuaca relatif kering (total '+fmt(tot,1)+' mm sepekan). Waktu yang baik untuk penimbunan lift, pemadatan, dan pengujian kepadatan lapangan.']); }
+    list.push([0,'Rutin: periksa instrumentasi (piezometer, inclinometer, patok geser) setiap pagi sebelum aktivitas dimulai.']);
+
+    var ul=$('#advList');
+    if(ul) ul.innerHTML=list.map(function(x){ var c=x[0]>=3?'lv3':(x[0]===2?'lv2':''); return '<li class="'+c+'">'+x[1]+'</li>'; }).join('');
+
+    var lvl = score>=5?'siaga':(score>=2?'waspada':'aman');
+    var lbl = lvl==='siaga'?'STATUS SIAGA':(lvl==='waspada'?'STATUS WASPADA':'STATUS AMAN');
+    var bd=$('#advBadge'); if(bd){ bd.textContent=lbl; bd.className='advBadge '+lvl; }
+    var dt2=$('#conDot'); if(dt2) dt2.className='conDot '+lvl;
+
+    var cond=WMO[code[0]]||['berawan',''];
+    var body=$('#conBody');
+    if(body){
+      body.innerHTML='Prakiraan <b>'+(($('#wxPlace')||{}).textContent||'lokasi terpilih')+'</b> sepekan ke depan didominasi <b>'+cond[0].toLowerCase()
+        +'</b> dengan total hujan <b>'+fmt(tot,1)+' mm</b> (puncak '+fmt(rmax,1)+' mm pada '+(days[rday]?dshort(days[rday]):'-')
+        +'), peluang hujan maksimum <b>'+fmt(pmax,0)+'%</b>, angin maksimum <b>'+fmt(wmax,0)+' km/j</b>, dan suhu <b>'+fmt(tminv,0)+'&ndash;'+fmt(tmaxv,0)+'\u00b0C</b>. '
+        +(lvl==='siaga'
+          ? 'Kondisi ini <b>berisiko tinggi</b> bagi pekerjaan timbunan dan lereng, sehingga jadwal penimbunan sebaiknya digeser ke jendela cuaca kering dan pengendalian air menjadi prioritas utama.'
+          : lvl==='waspada'
+            ? 'Kondisi ini <b>perlu pengawasan</b>: pekerjaan masih dapat berjalan dengan pengendalian drainase, pembatasan tinggi lift, dan pemantauan muka air harian.'
+            : 'Kondisi ini <b>mendukung</b> pekerjaan lapangan; manfaatkan untuk penimbunan, pemadatan, dan pengujian lapangan sambil tetap memantau perubahan cuaca radar.')
+        +' Status akhir: <b>'+lbl.replace('STATUS ','')+'</b>.';
+    }
+    var meta=$('#conMeta');
+    if(meta){
+      meta.innerHTML='<span>Skor risiko <b>'+score+'</b></span><span>Hari hujan &ge;20 mm <b>'+heavyDays+'</b></span>'
+        +'<span>Sumber <b>Open-Meteo</b></span><span>Diperbarui <b>'+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'</b></span>';
+    }
+  }
+  function set_cond_err(){ var e=$('#wxCond'); if(e) e.textContent='Data cuaca tidak tersedia (offline)'; }
+
+  /* ---- pencarian kota ---- */
+  function geocode(q){
+    hint('Mencari "'+q+'"\u2026');
+    var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=id&format=json';
+    fetch(url).then(function(r){return r.json();}).then(function(d){
+      var r=(d.results||[])[0];
+      if(!r){ hint('Lokasi "'+q+'" tidak ditemukan. Coba nama lain atau koordinat.',1); return; }
+      go(r.latitude,r.longitude,r.name+(r.admin1?', '+r.admin1:'')+(r.country_code?', '+r.country_code:''),9);
+    }).catch(function(){ hint('Pencarian kota gagal, periksa koneksi internet.',1); });
+  }
+  function go(lat,lon,name,zoom){
+    LAT=+lat; LON=+lon; if(zoom) ZOOM=+zoom;
+    var p=$('#wxPlace'); if(p) p.textContent=name||fmt(LAT,3)+', '+fmt(LON,3);
+    hint('Radar dipusatkan ke '+(name||(fmt(LAT,3)+', '+fmt(LON,3)))+' \u00b7 zoom '+ZOOM);
+    paintFrame(); wx();
+    document.querySelectorAll('#radarChips button').forEach(function(b){
+      var ok=(b.dataset.lat&&Math.abs(+b.dataset.lat-LAT)<0.02&&Math.abs(+b.dataset.lon-LON)<0.02);
+      b.classList.toggle('on',!!ok);
+    });
+  }
+
+  function bind(){
+    var chips=$('#radarChips');
+    if(chips && !chips.dataset.b){
+      chips.dataset.b='1';
+      chips.innerHTML=PLACES.map(function(p,i){ return '<button type="button" data-i="'+i+'" data-lat="'+p[1]+'" data-lon="'+p[2]+'">'+p[0]+'</button>'; }).join('');
+      chips.addEventListener('click',function(e){
+        var b=e.target.closest('button'); if(!b) return;
+        var p=PLACES[+b.dataset.i]; go(p[1],p[2],p[0],p[3]);
+      });
+    }
+    var inp=$('#radarCity'), gob=$('#radarGo');
+    if(gob && !gob.dataset.b){ gob.dataset.b='1'; gob.addEventListener('click',function(){ var v=(inp.value||'').trim(); if(v) geocode(v); else hint('Ketik nama kota lebih dulu.',1); }); }
+    if(inp && !inp.dataset.b){ inp.dataset.b='1'; inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(gob) gob.click(); } }); }
+    var cg=$('#radarCoordGo');
+    if(cg && !cg.dataset.b){ cg.dataset.b='1'; cg.addEventListener('click',function(){
+      var la=parseFloat(($('#radarLatIn').value||'').replace(',','.')), lo=parseFloat(($('#radarLonIn').value||'').replace(',','.'));
+      if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180){ hint('Koordinat tidak valid. Contoh: -8,483 dan 114,150',1); return; }
+      go(la,lo,'Koordinat '+fmt(la,3)+', '+fmt(lo,3),10);
+    }); }
+    var here=$('#radarHere');
+    if(here && !here.dataset.b){ here.dataset.b='1'; here.addEventListener('click',function(){
+      if(!navigator.geolocation){ hint('Perangkat tidak mendukung geolokasi.',1); return; }
+      hint('Mengambil lokasi perangkat\u2026');
+      navigator.geolocation.getCurrentPosition(function(p){ go(p.coords.latitude,p.coords.longitude,'Lokasi saya',11); },
+        function(){ hint('Izin lokasi ditolak. Masukkan koordinat manual.',1); },{timeout:9000});
+    }); }
+    var ov=$('#radarOver');
+    if(ov && !ov.dataset.b){ ov.dataset.b='1'; ov.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-ov]'); if(!b) return;
+      OV=b.dataset.ov;
+      ov.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+      paintFrame(); hint('Lapisan peta: '+b.textContent.trim().toLowerCase());
+    }); }
+    var zi=$('#radarZin'), zo=$('#radarZout'), op=$('#radarOpen');
+    if(zi && !zi.dataset.b){ zi.dataset.b='1'; zi.addEventListener('click',function(){ ZOOM=Math.min(14,ZOOM+1); paintFrame(); }); }
+    if(zo && !zo.dataset.b){ zo.dataset.b='1'; zo.addEventListener('click',function(){ ZOOM=Math.max(3,ZOOM-1); paintFrame(); }); }
+    if(op && !op.dataset.b){ op.dataset.b='1'; op.addEventListener('click',function(){ window.open('https://www.windy.com/'+LAT.toFixed(3)+'/'+LON.toFixed(3)+'?radar,'+LAT.toFixed(3)+','+LON.toFixed(3)+','+ZOOM,'_blank'); }); }
+    var first=document.querySelector('#radarChips button'); if(first) first.classList.add('on');
+  }
+
+  function boot(){
+    bind();
+    var p=$('#wxPlace'); if(p) p.textContent='Tujuh Bukit \u00b7 Banyuwangi';
+    paintFrame();
+    hint('Radar siap \u00b7 pilih kota cepat atau masukkan koordinat');
+    try{ wx(); }catch(e){}
+    document.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('.tab[data-tab="cuaca"]');
+      if(t){ setTimeout(function(){ bind(); paintFrame(); },260); }
+    },true);
+    var rz; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ var f=$('#radarFrame'); if(f&&f.src) paintFrame(); },320); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,600); });
+  else setTimeout(boot,600);
+})();
+</script>
 </body>
 </html>
