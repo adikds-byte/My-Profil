@@ -2037,7 +2037,10 @@ const APPS = [["https://adikds-byte.github.io/Asmaul-Husna/", "Asmaul Husna", "R
 const KIND_LABEL = {web:'Web', teknik:'Teknik', '3d':'3D'};
 function appCardHTML(a, i){
   const [u,n,c,k] = a;
-  const kinds = k.map(x => '<i class="' + (x==='3d'?'d3':x) + '">' + KIND_LABEL[x] + '</i>').join('');
+  const kinds = k.map(x => {
+  const cls = x === '3d' ? 'd3' : (KIND_LABEL[x] ? x : 'web');
+  return '<i class="' + cls + '">' + (KIND_LABEL[x] || x) + '</i>';
+}).join('');
   return '<a class="appCard" style="animation-delay:' + Math.min(i,24)*28 + 'ms" href="' + u + '" target="_blank" rel="noopener">' +
     '<div class="row"><span class="no">' + pad(i+1) + '</span><span class="kd">' + kinds + '</span></div>' +
     '<h4>' + n + '</h4><div class="cat">' + c + '</div>' +
