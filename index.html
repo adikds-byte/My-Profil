@@ -1019,6 +1019,7 @@ body.mpOpen{overflow:hidden}
   transition:left .34s cubic-bezier(.22,1,.36,1),top .34s cubic-bezier(.22,1,.36,1),
     width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1),opacity .25s}
 #mpDock.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#mpDock.audioBg{left:-9999px!important;top:-9999px!important;width:4px!important;height:4px!important;opacity:.01!important;pointer-events:none!important;visibility:visible!important;border:0!important;box-shadow:none!important}
 #mpDock.inStage{border:0;border-radius:14px;box-shadow:none;background:#000}
 #mpDock.floating{left:auto!important;top:auto!important;right:14px;bottom:calc(clamp(16px,3.4vw,28px) + 152px);
   width:min(340px,56vw)!important;height:auto!important;border-radius:14px}
@@ -1611,13 +1612,28 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
                 <button type="button" class="ewsLayBtn on" data-layer="sweep">Sapuan Radar</button>
               </div>
               <div class="ewsZoom">
+                <div class="ewsModeSeg" role="group" aria-label="Mode Peta Satelit">
+                  <button type="button" id="ewsMode2d" class="ewsModeBtn on" title="Peta Satelit 2D &amp; Radar">Satelit 2D</button>
+                  <button type="button" id="ewsMode3d" class="ewsModeBtn" title="Bumi 3D Satelit Realistis seperti Google Earth">3D Earth</button>
+                </div>
                 <button type="button" id="ewsZin" aria-label="Perbesar peta">+</button>
                 <button type="button" id="ewsZout" aria-label="Perkecil peta">&minus;</button>
-                <button type="button" id="ewsZrst" class="rst" title="Reset ke seluruh Indonesia">Reset</button>
+                <button type="button" id="ewsZrst" class="rst" title="Reset tampilan peta">Reset</button>
+                <button type="button" id="ewsMapFs" title="Layar penuh peta" aria-label="Layar penuh peta">&#x26F6;</button>
               </div>
             </div>
             <div class="ewsCanvasWrap" id="ewsCanvasWrap">
-              <canvas id="ewsRadarCanvas" aria-label="Peta Radar Gempa dan Bencana Indonesia"></canvas>
+              <canvas id="ewsRadarCanvas" aria-label="Peta Radar Gempa dan Bencana Indonesia &amp; Global"></canvas>
+              <div id="ews3dWrap" aria-hidden="true">
+                <div id="ews3dHost"></div>
+                <canvas id="ews3dHud" aria-hidden="true"></canvas>
+                <div class="ews3dCtrl" id="ews3dCtrl">
+                  <button type="button" id="ews3dSpin" class="on" title="Putar bumi otomatis">&#10227; Auto Putar</button>
+                  <button type="button" id="ews3dClouds" class="on" title="Tampilkan / sembunyikan awan satelit">&#9729; Awan</button>
+                  <button type="button" id="ews3dTiles" class="on" title="Tile Satelit HD Esri saat zoom dekat">&#128752; Satelit HD</button>
+                  <span class="ews3dBadge" id="ews3dStatus">Google Earth 3D Satelit</span>
+                </div>
+              </div>
               <div class="ewsTooltip" id="ewsTooltip"></div>
             </div>
             <div class="ewsMapLegend">
@@ -2433,7 +2449,7 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
   <div class="mpDockBar">
     <span class="mpDockTitle" id="mpDockTitle">YouTube</span>
     <button class="mpDockBtn" id="mpDockOpen" type="button" title="Buka Play Music">Buka</button>
-    <button class="mpDockBtn" id="mpDockStop" type="button" title="Hentikan video">&#10005;</button>
+    <button class="mpDockBtn" id="mpDockStop" type="button" title="Tutup video (musik tetap diputar)" aria-label="Tutup video, musik tetap diputar">&#10005;</button>
   </div>
   <div class="mpDockHost" id="mpDockHost"></div>
 </div>
@@ -2450,6 +2466,7 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
   <div class="mpMiniBtns">
     <button id="mpMiniPrev" type="button" title="Sebelumnya">&#9198;</button>
     <button id="mpMiniNext" type="button" title="Berikutnya">&#9197;</button>
+    <button id="mpMiniVid" type="button" title="Tampilkan / tutup video YouTube" aria-label="Video YouTube" style="display:none">&#128250;</button>
     <button id="mpMiniOpen" type="button" title="Buka Play Music">&#8663;</button>
     <button id="mpMiniStop" type="button" title="Tutup mini player (musik tetap berputar)" aria-label="Tutup mini player, musik tetap berputar">&#10005;</button>
   </div>
@@ -4975,7 +4992,15 @@ html:fullscreen, html:-webkit-full-screen{overscroll-behavior:none}
 </div>
 
 <!-- ============ V19 · KONTROL ZOOM BUMI 3D ============ -->
-<div id="earthZoom" role="group" aria-label="Zoom bumi 3D">
+<div id="earthZoom" role="group" aria-label="Zoom &amp; Eksplorasi Bumi 3D">
+  <button id="ezExplore" type="button" title="Eksplorasi Penuh Bumi 3D Nyata (E)" aria-label="Eksplorasi Penuh Bumi 3D Nyata">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <ellipse cx="12" cy="12" rx="4.2" ry="9"/>
+      <path d="M3.5 9h17M3.5 15h17"/>
+      <circle cx="18.2" cy="5.8" r="2.1" fill="#38e8ff" stroke="none"/>
+    </svg>
+  </button>
   <button id="ezIn" type="button" title="Perbesar bumi" aria-label="Perbesar bumi">+</button>
   <span id="ezVal">1,0&times;</span>
   <button id="ezOut" type="button" title="Perkecil bumi" aria-label="Perkecil bumi">&minus;</button>
@@ -5217,11 +5242,45 @@ body.galOpen{overflow:hidden}
 #ezVal{font-family:var(--display);font-size:9.5px;letter-spacing:.04em;color:#9fe9ff;
   font-variant-numeric:tabular-nums;padding:1px 0}
 #earthZoom::before{content:"BUMI";font-family:var(--display);font-size:7.5px;letter-spacing:.18em;color:#6d86a6;margin-bottom:1px}
+#earthZoom #ezExplore{background:linear-gradient(145deg,rgba(16,185,129,.26),rgba(56,232,255,.24));border-color:rgba(56,232,255,.65);color:#7ef9ff;
+  box-shadow:0 0 16px rgba(56,232,255,.28),inset 0 0 8px rgba(16,185,129,.2);position:relative}
+#earthZoom #ezExplore:hover{background:linear-gradient(145deg,rgba(16,185,129,.5),rgba(56,232,255,.45));color:#fff;transform:translateY(-1px) scale(1.06);
+  box-shadow:0 0 22px rgba(56,232,255,.55)}
+#earthZoom #ezExplore svg{width:19px;height:19px;animation:ezGlobeSpin 18s linear infinite}
+@keyframes ezGlobeSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#mxEarthX{position:fixed;inset:0;z-index:99970;display:none;background:radial-gradient(circle at 50% 45%,#07203a 0%,#03101d 48%,#01060d 100%);overflow:hidden}
+#mxEarthX.on{display:block}
+#mxEarthHost{position:absolute;inset:0;cursor:grab;touch-action:none}
+#mxEarthHost:active{cursor:grabbing}
+#mxEarthHost canvas{display:block;width:100%!important;height:100%!important}
+#mxEarthX .exGlow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.13),transparent 62%)}
+#mxEarthX .exTop{position:absolute;top:0;left:0;right:0;padding:14px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;z-index:3}
+#mxEarthX .exTitle{font:900 13px var(--display),monospace;letter-spacing:.08em;color:#6ee7b7;text-shadow:0 2px 12px #000}
+#mxEarthX .exSub{font:600 11.5px var(--sans),sans-serif;color:#93c5fd;margin-top:3px;text-shadow:0 1px 8px #000}
+#mxEarthX .exClock{text-align:right;font:700 11.5px var(--display),monospace;color:#e2e8f0;text-shadow:0 2px 10px #000;line-height:1.55}
+#mxEarthX .exClock b{display:block;font-size:22px;color:#fff;letter-spacing:.05em}
+#mxEarthX .exHint{position:absolute;left:50%;transform:translateX(-50%);bottom:72px;font:600 11px var(--sans),sans-serif;color:#a5bed8;text-align:center;width:92%;text-shadow:0 2px 8px #000;pointer-events:none;z-index:3}
+#mxEarthX .exBar{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;gap:7px;z-index:4;
+  background:rgba(3,12,22,.88);border:1px solid rgba(56,232,255,.45);border-radius:999px;padding:7px 11px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.65);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#mxEarthX .exB{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  background:#0c1e34;border:1px solid rgba(56,232,255,.4);color:#e2f5ff;font:800 14px var(--display),monospace;transition:.2s}
+#mxEarthX .exB:hover{background:#38e8ff;color:#04121f;transform:translateY(-1px)}
+#mxEarthX .exB.pill{width:auto;padding:0 12px;border-radius:999px;font-size:11px;gap:5px}
+#mxEarthX .exB.warn{color:#fbbf24;border-color:rgba(251,191,36,.5)}
+#mxEarthX .exB.warn:hover{background:#f59e0b;color:#1a1204}
+#mxEarthX .exB.close{background:rgba(244,63,94,.22);border-color:rgba(244,63,94,.55);color:#fecdd3}
+#mxEarthX .exB.close:hover{background:#f43f5e;color:#fff}
+#mxEarthX .exZoom{font:800 11.5px var(--display),monospace;color:#7dd3fc;min-width:50px;text-align:center}
 @media (max-width:600px){
   #earthZoom{padding:6px 4px;gap:5px;border-radius:12px;right:6px}
   #earthZoom button{width:30px;height:30px;border-radius:9px;font-size:15px}
+  #earthZoom #ezExplore svg{width:16px;height:16px}
   #ezVal{font-size:9px}
   #earthZoom::before{display:none}
+  #mxEarthX .exB{width:34px;height:34px;font-size:13px}
+  #mxEarthX .exClock b{font-size:17px}#mxEarthX .exClock{font-size:10.5px}#mxEarthX .exTitle{font-size:11px}
+  #mxEarthX .exHint{bottom:64px;font-size:10px}
 }
 @media (max-height:520px){#earthZoom{top:auto;bottom:96px;transform:none}}
 
@@ -5646,16 +5705,33 @@ footer{border-top-color:rgba(140,175,230,.14)}
 .ewsLayBtn.on.vol{background:rgba(255,140,66,.22);border-color:rgba(255,140,66,.6);color:#ffe4cf}
 .ewsLayBtn.on.tsu{background:rgba(255,93,143,.22);border-color:rgba(255,93,143,.6);color:#ffd8e2}
 .ewsLayBtn.on.haz{background:rgba(255,206,107,.2);border-color:rgba(255,206,107,.55);color:#fff0cb}
-.ewsZoom{display:flex;gap:5px}
+.ewsZoom{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .ewsZoom button{
   width:29px;height:28px;border-radius:9px;border:1px solid rgba(182,222,255,.2);
   background:rgba(8,16,32,.75);color:#eaf6ff;font:700 13px var(--display);cursor:pointer;transition:.2s
 }
 .ewsZoom button:hover{border-color:var(--cyan);color:var(--cyan)}
 .ewsZoom button.rst{width:auto;padding:0 9px;font-size:10px;letter-spacing:.06em}
-.ewsCanvasWrap{position:relative;height:clamp(360px,52vh,520px);background:#030915;touch-action:none;cursor:grab}
+.ewsModeSeg{display:inline-flex;padding:2px;border-radius:10px;border:1px solid rgba(56,232,255,.28);background:rgba(5,12,24,.82);gap:2px}
+.ewsZoom .ewsModeBtn{width:auto!important;height:24px!important;padding:0 8px!important;border-radius:7px!important;border:0!important;background:transparent!important;color:#9eb7d4!important;font:700 9.5px var(--display)!important;letter-spacing:.05em}
+.ewsZoom .ewsModeBtn.on{background:linear-gradient(120deg,#38e8ff,#7cf9b0)!important;color:#031422!important;box-shadow:0 4px 12px rgba(56,232,255,.35)}
+.ewsCanvasWrap{position:relative;height:clamp(360px,52vh,520px);background:#030915;touch-action:none;cursor:grab;overflow:hidden}
 .ewsCanvasWrap.dragging{cursor:grabbing}
 .ewsCanvasWrap canvas{display:block;width:100%;height:100%}
+#ews3dWrap{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(circle at 50% 45%,#061d34 0%,#030e1c 52%,#01050b 100%);z-index:2}
+#ews3dWrap.on{display:block}
+#ews3dHost{position:absolute;inset:0;cursor:grab;touch-action:none}
+#ews3dHost:active{cursor:grabbing}
+#ews3dHost canvas{display:block;width:100%!important;height:100%!important}
+#ews3dHud{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ews3dCtrl{position:absolute;left:10px;bottom:10px;z-index:4;display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  padding:5px 7px;border-radius:12px;background:rgba(4,12,24,.8);border:1px solid rgba(56,232,255,.28);backdrop-filter:blur(10px)}
+.ews3dCtrl button{border:1px solid rgba(182,222,255,.22);background:rgba(10,20,38,.78);color:#b7d2ed;
+  border-radius:8px;padding:4px 8px;font:700 9.5px var(--display);cursor:pointer;transition:.18s}
+.ews3dCtrl button.on{background:rgba(56,232,255,.2);border-color:rgba(56,232,255,.6);color:#e9fbff}
+.ews3dBadge{font:700 9px var(--display);letter-spacing:.06em;color:#7cf9b0;padding:0 4px}
+.ewsMapCard:fullscreen,.ewsMapCard:-webkit-full-screen{background:#020813;display:flex;flex-direction:column;height:100vh}
+.ewsMapCard:fullscreen .ewsCanvasWrap,.ewsMapCard:-webkit-full-screen .ewsCanvasWrap{flex:1 1 auto;height:auto!important;min-height:0}
 .ewsTooltip{
   position:absolute;pointer-events:none;z-index:10;max-width:250px;padding:9px 11px;border-radius:12px;
   border:1px solid rgba(182,222,255,.32);background:rgba(6,13,26,.92);
@@ -6614,9 +6690,10 @@ footer{border-top-color:rgba(140,175,230,.14)}
   function wire(){
     var box = document.getElementById('earthZoom');
     if (!box) return;
-    box.title = 'Zoom bumi 3D: tombol + / \u2212, Ctrl + scroll, klik dua kali untuk reset';
+    box.title = 'Eksplorasi Bumi 3D & Zoom: tombol Bumi Explore, + / \u2212, Ctrl + scroll';
     box.addEventListener('click', function(e){
-      if (e.target.closest('#ezIn')) by(STEP);
+      if (e.target.closest('#ezExplore')){ if (typeof window.mxExOpen === 'function') window.mxExOpen(); }
+      else if (e.target.closest('#ezIn')) by(STEP);
       else if (e.target.closest('#ezOut')) by(1 / STEP);
       else if (e.target.closest('#ezReset')) setZoom(1);
     });
@@ -6627,7 +6704,7 @@ footer{border-top-color:rgba(140,175,230,.14)}
       var onBg = (t === document.body || t === document.documentElement ||
                   (t.closest && t.closest('#earthZoom')));
       if (!onBg && !(e.ctrlKey || e.metaKey)) return;   /* tanpa Ctrl, halaman tetap bisa digulir */
-      var inPanel = t.closest && t.closest('#galOv, #chatWrap, #ss, #guardOv');
+      var inPanel = t.closest && t.closest('#galOv, #chatWrap, #ss, #guardOv, #mxEarthX, #ewsCanvasWrap, #musicOv');
       if (inPanel) return;
       e.preventDefault();
       by(e.deltaY < 0 ? STEP : 1 / STEP);
@@ -6648,6 +6725,393 @@ footer{border-top-color:rgba(140,175,230,.14)}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
+})();
+
+/* ============================================================
+   V19B · EKSPLORASI PENUH BUMI 3D NYATA (ala PadC_Command)
+   ============================================================ */
+(function(){
+  'use strict';
+  var g = function(id){ return document.getElementById(id); };
+  var EARTH_DAY = [
+    'https://unpkg.com/three-globe@2.45.5/example/img/earth-blue-marble.jpg',
+    'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_atmos_2048.jpg'
+  ];
+  var EARTH_CLOUDS = [
+    'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_clouds_1024.png'
+  ];
+  var EARTH_SPEC = [
+    'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_specular_2048.jpg'
+  ];
+  var EARTH_NORM = [
+    'https://unpkg.com/three-globe@2.45.5/example/img/earth-topology.png',
+    'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_normal_2048.jpg'
+  ];
+  var ORBIT_SRCS = [
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
+    'https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js'
+  ];
+
+  function loadScript(src){
+    return new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = res; s.onerror = function(){ rej(new Error('fail')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  window.mxEnsureThreeAndOrbit = async function(){
+    if (!window.THREE && typeof window.ensureThree === 'function'){
+      try { await window.ensureThree(); } catch(e){}
+    }
+    if (!window.THREE){
+      var threeUrls = [
+        'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+        'https://unpkg.com/three@0.128.0/build/three.min.js'
+      ];
+      for (var i = 0; i < threeUrls.length; i++){
+        try { await loadScript(threeUrls[i]); if (window.THREE) break; } catch(e){}
+      }
+    }
+    if (window.THREE && !window.THREE.OrbitControls){
+      for (var j = 0; j < ORBIT_SRCS.length; j++){
+        try { await loadScript(ORBIT_SRCS[j]); if (window.THREE.OrbitControls) break; } catch(e){}
+      }
+    }
+    return window.THREE || null;
+  };
+
+  function makeProceduralTex(THREE){
+    var cv = document.createElement('canvas');
+    cv.width = 1024; cv.height = 512;
+    var ctx = cv.getContext('2d');
+    var og = ctx.createLinearGradient(0, 0, 0, 512);
+    og.addColorStop(0, '#0c4a6e'); og.addColorStop(0.5, '#0369a1'); og.addColorStop(1, '#0c4a6e');
+    ctx.fillStyle = og; ctx.fillRect(0, 0, 1024, 512);
+    var poly = function(pts, col){
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    };
+    poly([[140,85],[260,70],[310,135],[255,215],[195,210],[150,150]], '#2e7d32');
+    poly([[265,245],[335,275],[320,395],[275,445],[255,330]], '#388e3c');
+    poly([[475,205],[565,205],[585,295],[545,395],[505,390],[470,285]], '#4d7c0f');
+    poly([[475,85],[760,75],[835,145],[780,220],[650,225],[570,190],[485,175]], '#3f6212');
+    poly([[735,248],[765,255],[760,268],[730,260]], '#15803d');
+    poly([[768,262],[805,264],[802,276],[766,274]], '#16a34a');
+    poly([[808,242],[832,244],[828,264],[805,262]], '#15803d');
+    poly([[845,252],[885,256],[882,272],[844,268]], '#16a34a');
+    poly([[785,315],[865,310],[875,375],[795,380]], '#b45309');
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 1024, 32); ctx.fillRect(0, 476, 1024, 36);
+    var tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
+  }
+
+  function loadTexChain(THREE, urls, ok, srgb){
+    if (!urls || !urls.length) return;
+    var l = new THREE.TextureLoader();
+    l.setCrossOrigin('anonymous');
+    l.load(urls[0], function(t){
+      if (srgb && THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
+      ok(t);
+    }, undefined, function(){ loadTexChain(THREE, urls.slice(1), ok, srgb); });
+  }
+
+  var state = { open:false, obj:null, clockT:null, spin:true, sats:true, dist:68 };
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tickClock(){
+    var c = g('exClock'); if (!c) return;
+    var d = new Date();
+    var days = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    var hij = '';
+    try {
+      hij = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' }).format(d).replace(/\s*H$/, '') + ' H';
+    } catch(e){
+      hij = new Intl.DateTimeFormat('id-ID', { day:'numeric', month:'long', year:'numeric' }).format(d);
+    }
+    c.innerHTML = '<b>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '</b>' +
+      days[d.getDay()] + ', ' + d.getDate() + ' ' + mo[d.getMonth()] + ' ' + d.getFullYear() + '<br>' + hij;
+  }
+
+  function updateZoomLbl(){
+    var z = g('exZoom'); if (!z) return;
+    var d = state.obj ? state.obj.getDist() : state.dist;
+    var pct = Math.round((68 / Math.max(28, Math.min(140, d))) * 100);
+    z.textContent = pct + '%';
+  }
+
+  function buildModal(){
+    if (g('mxEarthX')) return;
+    var ov = document.createElement('div');
+    ov.id = 'mxEarthX';
+    ov.innerHTML =
+      '<div id="mxEarthHost"></div><div class="exGlow"></div>' +
+      '<div class="exTop">' +
+        '<div><div class="exTitle">&#127757; BUMI 3D &middot; EKSPLORASI PENUH</div>' +
+        '<div class="exSub">Bumi Nyata 3D Realistis &middot; Awan, Atmosfer &amp; Orbit Satelit</div></div>' +
+        '<div class="exClock" id="exClock"></div>' +
+      '</div>' +
+      '<div class="exHint">Seret untuk memutar bumi 360&deg; &middot; Cubit atau gulir untuk zoom &middot; Esc untuk menutup</div>' +
+      '<div class="exBar">' +
+        '<button class="exB" id="exZoomIn" type="button" title="Perbesar">+</button>' +
+        '<button class="exB" id="exZoomOut" type="button" title="Perkecil">&minus;</button>' +
+        '<span class="exZoom" id="exZoom">100%</span>' +
+        '<button class="exB pill" id="exIndoBtn" type="button" title="Fokus ke Indonesia">&#127470;&#127465; Indonesia</button>' +
+        '<button class="exB warn" id="exResetBtn" type="button" title="Reset orbit">&#10226;</button>' +
+        '<button class="exB" id="exSpinBtn" type="button" title="Putar otomatis">&#9208;</button>' +
+        '<button class="exB" id="exSatBtn" type="button" title="Tampilkan/sembunyikan orbit satelit">&#128752;</button>' +
+        '<button class="exB close" id="exCloseBtn" type="button" title="Tutup (Esc)">&#10005;</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    g('exZoomIn').onclick = function(){ zoomBy(-8); };
+    g('exZoomOut').onclick = function(){ zoomBy(8); };
+    g('exIndoBtn').onclick = function(){ focusIndo(); };
+    g('exResetBtn').onclick = function(){ resetAll(); };
+    g('exSpinBtn').onclick = function(){ toggleSpin(); };
+    g('exSatBtn').onclick = function(){ toggleSats(); };
+    g('exCloseBtn').onclick = function(){ window.mxExClose(); };
+  }
+
+  function createExplorerGlobe(THREE, container){
+    container.innerHTML = '';
+    var W = Math.max(container.clientWidth || window.innerWidth, 240);
+    var H = Math.max(container.clientHeight || window.innerHeight, 240);
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 3000);
+    var R = 24;
+    var initDist = 68;
+    camera.position.set(0, 4, initDist);
+
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' }); }
+    catch(e){ return null; }
+    renderer.setSize(W, H);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+    container.appendChild(renderer.domElement);
+
+    var sun = new THREE.DirectionalLight(0xfff6e5, 1.55);
+    sun.position.set(60, 22, 54);
+    scene.add(sun);
+    var rim = new THREE.DirectionalLight(0x38bdf8, 0.55);
+    rim.position.set(-50, -18, -40);
+    scene.add(rim);
+    scene.add(new THREE.AmbientLight(0x6e8fb8, 0.85));
+
+    var globeGroup = new THREE.Group();
+    scene.add(globeGroup);
+
+    var earthMat = new THREE.MeshPhongMaterial({
+      map: makeProceduralTex(THREE),
+      shininess: 18,
+      specular: new THREE.Color(0x284d72)
+    });
+    var earth = new THREE.Mesh(new THREE.SphereGeometry(R, 72, 72), earthMat);
+    // Orientasi awal menghadap Indonesia (~118 BT)
+    earth.rotation.y = -3.65;
+    globeGroup.add(earth);
+
+    var clouds = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 1.013, 56, 56),
+      new THREE.MeshPhongMaterial({ color:0xffffff, transparent:true, opacity:0.32, depthWrite:false })
+    );
+    clouds.rotation.y = -3.65;
+    globeGroup.add(clouds);
+
+    var atmoMat = new THREE.ShaderMaterial({
+      uniforms: { glow: { value: new THREE.Color(0x5ec8ff) } },
+      vertexShader: 'varying float vI; void main(){ vec3 n = normalize(normalMatrix * normal); vI = pow(1.0 - abs(dot(n, vec3(0.0,0.0,1.0))), 3.1); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying float vI; uniform vec3 glow; void main(){ gl_FragColor = vec4(glow * vI, vI * 0.92); }',
+      blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent:true, depthWrite:false
+    });
+    var atmo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.13, 48, 48), atmoMat);
+    globeGroup.add(atmo);
+
+    // Starfield
+    var sg = new THREE.BufferGeometry(), sa = [];
+    for (var i = 0; i < 1400; i++){
+      var r = 320 + Math.random() * 520, t = Math.random() * 6.283, p = Math.acos(2 * Math.random() - 1);
+      sa.push(r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t));
+    }
+    sg.setAttribute('position', new THREE.Float32BufferAttribute(sa, 3));
+    scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color:0xd8f0ff, size:1.35, transparent:true, opacity:0.85 })));
+
+    // Satellite orbits
+    var satGroup = new THREE.Group();
+    globeGroup.add(satGroup);
+    var satColors = [0x38e8ff, 0xa78bfa, 0x7cf9b0];
+    var satItems = [];
+    var satTilts = [{x:1.12,z:0.22},{x:-0.75,z:0.95},{x:0.35,z:-1.05}];
+    for (var si = 0; si < 3; si++){
+      var sr = R * (1.28 + si * 0.16);
+      var og = new THREE.Group();
+      var pts = [];
+      for (var a = 0; a <= 128; a++){
+        var rad = (a / 128) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(rad)*sr, Math.sin(rad*2)*R*0.02, Math.sin(rad)*sr*0.95));
+      }
+      og.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({ color:satColors[si], transparent:true, opacity:0.32 })));
+      var satDot = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 10), new THREE.MeshBasicMaterial({ color:0xffffff }));
+      og.add(satDot);
+      og.rotation.set(satTilts[si].x, 0, satTilts[si].z);
+      satGroup.add(og);
+      satItems.push({ dot:satDot, r:sr, speed:0.45 + si*0.18, phase:si*2.1 });
+    }
+
+    // Load real NASA satellite & planet textures
+    loadTexChain(THREE, EARTH_DAY, function(t){ earthMat.map = t; earthMat.needsUpdate = true; }, true);
+    loadTexChain(THREE, EARTH_SPEC, function(t){ earthMat.specularMap = t; earthMat.specular = new THREE.Color(0x4a739c); earthMat.shininess = 28; earthMat.needsUpdate = true; }, false);
+    loadTexChain(THREE, EARTH_NORM, function(t){ earthMat.bumpMap = t; earthMat.bumpScale = 0.45; earthMat.needsUpdate = true; }, false);
+    loadTexChain(THREE, EARTH_CLOUDS, function(t){ clouds.material.map = t; clouds.material.opacity = 0.85; clouds.material.needsUpdate = true; }, true);
+
+    var controls = null;
+    if (THREE.OrbitControls){
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enablePan = false;
+      controls.minDistance = R * 1.25;
+      controls.maxDistance = 145;
+      controls.rotateSpeed = 0.7;
+      controls.zoomSpeed = 0.9;
+      controls.addEventListener('change', updateZoomLbl);
+    } else {
+      // Fallback pointer drag & wheel
+      var drag = false, px = 0, py = 0;
+      renderer.domElement.addEventListener('pointerdown', function(e){ drag = true; px = e.clientX; py = e.clientY; });
+      window.addEventListener('pointermove', function(e){
+        if (!drag) return;
+        earth.rotation.y += (e.clientX - px) * 0.0055;
+        clouds.rotation.y += (e.clientX - px) * 0.0055;
+        globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x + (e.clientY - py) * 0.0045));
+        px = e.clientX; py = e.clientY;
+      });
+      window.addEventListener('pointerup', function(){ drag = false; });
+      renderer.domElement.addEventListener('wheel', function(e){
+        e.preventDefault();
+        api.zoom(e.deltaY > 0 ? 6 : -6);
+      }, { passive:false });
+    }
+
+    var raf = 0, t0 = performance.now();
+    var api = {
+      loop: function(){
+        var now = performance.now();
+        var dt = Math.min(0.05, (now - t0) * 0.001); t0 = now;
+        var el = now * 0.001;
+        if (state.spin){
+          earth.rotation.y += dt * 0.085;
+          clouds.rotation.y += dt * 0.115;
+        }
+        satGroup.visible = state.sats;
+        if (state.sats){
+          satItems.forEach(function(s){
+            var ang = el * s.speed + s.phase;
+            s.dot.position.set(Math.cos(ang)*s.r, Math.sin(ang*2)*R*0.02, Math.sin(ang)*s.r*0.95);
+          });
+        }
+        if (controls) controls.update();
+        renderer.render(scene, camera);
+        raf = requestAnimationFrame(api.loop);
+      },
+      stop: function(){ cancelAnimationFrame(raf); try{ renderer.dispose(); }catch(e){} },
+      getDist: function(){ return camera.position.length(); },
+      zoom: function(d){
+        var cur = camera.position.length();
+        var nxt = Math.max(R * 1.25, Math.min(145, cur + d));
+        camera.position.setLength(nxt);
+        if (controls) controls.update();
+        updateZoomLbl();
+      },
+      focusIndo: function(){
+        globeGroup.rotation.set(0, 0, 0);
+        earth.rotation.y = -3.65;
+        clouds.rotation.y = -3.65;
+        camera.position.set(0, -1.5, 42);
+        if (controls){ controls.target.set(0,0,0); controls.update(); }
+        updateZoomLbl();
+      },
+      reset: function(){
+        globeGroup.rotation.set(0, 0, 0);
+        earth.rotation.y = -3.65;
+        clouds.rotation.y = -3.65;
+        camera.position.set(0, 4, initDist);
+        if (controls){ controls.target.set(0,0,0); controls.update(); }
+        updateZoomLbl();
+      },
+      resize: function(){
+        var w = Math.max(container.clientWidth || window.innerWidth, 120);
+        var h = Math.max(container.clientHeight || window.innerHeight, 120);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    };
+    return api;
+  }
+
+  function zoomBy(d){ if (state.obj) state.obj.zoom(d); }
+  function focusIndo(){ if (state.obj) state.obj.focusIndo(); }
+  function resetAll(){
+    state.spin = true;
+    var b = g('exSpinBtn'); if (b) b.innerHTML = '&#9208;';
+    if (state.obj) state.obj.reset();
+  }
+  function toggleSpin(){
+    state.spin = !state.spin;
+    var b = g('exSpinBtn'); if (b) b.innerHTML = state.spin ? '&#9208;' : '&#9654;';
+  }
+  function toggleSats(){
+    state.sats = !state.sats;
+    var b = g('exSatBtn'); if (b) b.style.opacity = state.sats ? '1' : '0.45';
+  }
+
+  window.mxExOpen = async function(){
+    buildModal();
+    var ov = g('mxEarthX'); if (!ov) return;
+    ov.classList.add('on');
+    state.open = true;
+    document.documentElement.style.overflow = 'hidden';
+    tickClock();
+    clearInterval(state.clockT);
+    state.clockT = setInterval(tickClock, 1000);
+    if (typeof window.toast === 'function') window.toast('Mode eksplorasi Bumi 3D Nyata aktif');
+    var h = g('mxEarthHost');
+    if (h) h.innerHTML = '<div style="position:absolute;inset:0;display:grid;place-items:center;color:#93c5fd;font:700 13px var(--sans),sans-serif">Memuat Bumi 3D Nyata&hellip;</div>';
+    var THREE = await window.mxEnsureThreeAndOrbit();
+    if (!state.open) return;
+    if (!THREE){
+      if (h) h.innerHTML = '<div style="position:absolute;inset:0;display:grid;place-items:center;color:#fca5a5;font:700 13px var(--sans),sans-serif;padding:24px;text-align:center">Mesin WebGL 3D tidak tersedia di peramban ini.</div>';
+      return;
+    }
+    state.obj = createExplorerGlobe(THREE, h);
+    if (state.obj){ state.obj.loop(); updateZoomLbl(); }
+  };
+
+  window.mxExClose = function(){
+    var ov = g('mxEarthX'); if (!ov) return;
+    ov.classList.remove('on');
+    state.open = false;
+    clearInterval(state.clockT); state.clockT = null;
+    if (state.obj){ try{ state.obj.stop(); }catch(e){} state.obj = null; }
+    var h = g('mxEarthHost'); if (h) h.innerHTML = '';
+    document.documentElement.style.overflow = '';
+  };
+
+  window.pcExOpen = window.mxExOpen;
+  window.pcExClose = window.mxExClose;
+
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (e.key === 'Escape' && state.open){ window.mxExClose(); return; }
+    if (state.open && (e.key === '+' || e.key === '=')) zoomBy(-8);
+    if (state.open && e.key === '-') zoomBy(8);
+  });
+  window.addEventListener('resize', function(){ if (state.obj) try{ state.obj.resize(); }catch(e){} });
 })();
 
 </script>
@@ -7196,8 +7660,13 @@ function ytAspect(vid, url){
 function dockHost(){ return el('mpDockHost') }
 function dockShow(mode){
   var d = el('mpDock'); if(!d) return;
-  d.classList.remove('hidden','inStage','floating');
+  d.classList.remove('hidden','audioBg','inStage','floating');
   if(mode === 'hide'){ d.classList.add('hidden'); return }
+  if(mode === 'audioBg'){
+    d.classList.add('audioBg');
+    d.style.left=''; d.style.top=''; d.style.width=''; d.style.height='';
+    return;
+  }
   if(mode === 'stage'){ d.classList.add('inStage'); dockFit() }
   else {
     d.classList.add('floating');
@@ -7218,7 +7687,7 @@ function dockSync(){
   var open = document.body.classList.contains('mpOpen');
   if(!MP.ytActive || MP.ytMode === 'poster'){ dockShow('hide'); return }
   if(open && MP.view === 'video'){ dockShow('stage'); dockFit() }
-  else if(open){ dockShow('hide') }
+  else if(open || MP.videoClosed || MP.view !== 'video'){ dockShow('audioBg') }
   else { dockShow('float') }
 }
 function miniOn(){ return document.body.classList.contains('mpMiniOn') }
@@ -7241,14 +7710,20 @@ function hideMiniNow(){
 }
 function updateMini(){
   var t = MP.tracks[MP.idx] || null;
-  var ti = el('mpMiniTitle'), su = el('mpMiniSub'), th = el('mpMiniThumb'), pb = el('mpMiniPlay');
+  var ti = el('mpMiniTitle'), su = el('mpMiniSub'), th = el('mpMiniThumb'), pb = el('mpMiniPlay'), mv = el('mpMiniVid');
   if(ti) ti.textContent = t ? t.title : 'Belum ada lagu';
-  if(su) su.textContent = t ? ((t.type === 'yt' ? 'YouTube' : 'Berkas lokal') + (MP.playing ? ' - diputar' : ' - jeda')) : '';
+  if(su) su.textContent = t ? ((t.type === 'yt' ? (MP.videoClosed ? 'YouTube (Audio)' : 'YouTube') : 'Berkas lokal') + (MP.playing ? ' - diputar' : ' - jeda')) : '';
   if(th){
     if(t && t.type === 'yt'){ th.style.backgroundImage = 'url(https://i.ytimg.com/vi/'+t.vid+'/default.jpg)'; th.textContent = '' }
     else { th.style.backgroundImage = ''; th.textContent = t ? '♪' : '' }
   }
   if(pb) pb.innerHTML = MP.playing ? '&#10074;&#10074;' : '&#9654;';
+  if(mv){
+    var canVid = !!(t && t.type === 'yt' && MP.ytActive && MP.ytMode !== 'poster');
+    mv.style.display = canVid ? '' : 'none';
+    mv.style.opacity = MP.videoClosed ? '0.65' : '1';
+    mv.title = MP.videoClosed ? 'Tampilkan video YouTube' : 'Tutup video (musik tetap diputar)';
+  }
   var dt = el('mpDockTitle'); if(dt) dt.textContent = (t && t.title) ? t.title : 'YouTube';
   if('mediaSession' in navigator && t){
     try{
@@ -7639,9 +8114,10 @@ function ytCreate(vid, url, start){
       })(),
       events: {
         onReady: function(){
-          YT_STATE.ready = true; ytSpin(false);
-          try{ YT_STATE.player.setVolume(Math.round(MP.vol*100)) }catch(e){}
+          YT_STATE.ready = true; MP.yt = YT_STATE.player; MP.ytReady = true; ytSpin(false);
+          try{ YT_STATE.player.setVolume(MP.muted ? 0 : Math.round(MP.vol*100)) }catch(e){}
           if(!MP.playing){ try{ YT_STATE.player.pauseVideo() }catch(e){} }
+          else { try{ YT_STATE.player.playVideo() }catch(e){} }
           dockSync();
         },
         onStateChange: function(ev){
@@ -7655,7 +8131,7 @@ function ytCreate(vid, url, start){
           if((code === 101 || code === 150) && !MP.triedIframe){
             MP.triedIframe = true;
             try{ YT_STATE.player.destroy() }catch(e){}
-            YT_STATE.player = null; YT_STATE.ready = false;
+            YT_STATE.player = null; YT_STATE.ready = false; MP.yt = null; MP.ytReady = false;
             ytIframe(vid, url, start);
             return;
           }
@@ -7668,8 +8144,9 @@ function ytCreate(vid, url, start){
 }
 function ytPlay(vid, title, url, start){
   MP.pending = vid; MP.triedIframe = false;
-  var box=el('mpVideo'); if(box) box.classList.add('on');
-  var st=el('mpStage'); if(st) st.classList.add('vidMode');
+  var showStageVid = !MP.videoClosed;
+  var box=el('mpVideo'); if(box) box.classList.toggle('on', showStageVid);
+  var st=el('mpStage'); if(st) st.classList.toggle('vidMode', showStageVid);
   ytClearError(); ytSetMeta(title, vid, url); ytSpin(true);
   MP.playing = true; syncPlayBtn();
 
@@ -7679,13 +8156,13 @@ function ytPlay(vid, title, url, start){
   var stSec = parseInt(start,10)||ytStart(url)||0;
   if(ytApiReady()){ ytCreate(vid, url, stSec); return }
 
-  // API belum siap: tampilkan iframe langsung supaya video pasti terlihat
+  // API belum siap: tampilkan iframe langsung supaya video & audio langsung berjalan
   ytIframe(vid, url, stSec);
   ytLoadApi();
 
   clearTimeout(YT_STATE.timer);
   YT_STATE.timer = setTimeout(function(){
-    if(ytApiReady() && YT_STATE.mode!=='api' && MP.idx>=0){
+    if(ytApiReady() && YT_STATE.mode!=='api' && MP.idx>=0 && !MP.videoClosed){
       var t=MP.tracks[MP.idx];
       if(t && t.type==='yt' && t.vid===vid){ ytCreate(vid, url, stSec) }
     }
@@ -7693,23 +8170,26 @@ function ytPlay(vid, title, url, start){
 }
 function stopYT(){
   if(YT_STATE.player && YT_STATE.ready){ try{ YT_STATE.player.stopVideo() }catch(e){} }
-  MP.ytActive = false;
+  MP.ytActive = false; MP.videoClosed = false;
   var h = dockHost(); if(h) h.innerHTML = '';
   dockShow('hide');
   ytHidePoster(); ytSpin(false);
-  MP.ytReady = false;
+  YT_STATE.player = null; YT_STATE.ready = false; MP.yt = null; MP.ytReady = false;
   var box = el('mpVideo'); if(box) box.classList.remove('on','err','posterMode');
 }
 function ytPause(){
-  if(YT_STATE.player && YT_STATE.ready){ try{ YT_STATE.player.pauseVideo(); return true }catch(e){} }
+  var p = (YT_STATE.player && YT_STATE.ready) ? YT_STATE.player : (MP.ytReady ? MP.yt : null);
+  if(p){ try{ p.pauseVideo(); return true }catch(e){} }
   return false;
 }
 function ytResume(){
-  if(YT_STATE.player && YT_STATE.ready){ try{ YT_STATE.player.playVideo(); return true }catch(e){} }
+  var p = (YT_STATE.player && YT_STATE.ready) ? YT_STATE.player : (MP.ytReady ? MP.yt : null);
+  if(p){ try{ p.playVideo(); return true }catch(e){} }
   return false;
 }
 function setView(mode){
   MP.view = mode;
+  if(mode === 'video') MP.videoClosed = false;
   var v = el('mpVideo'), btn = el('mpView'), st = el('mpStageIn'), stage = el('mpStage');
   var has = ytHasVideo();
   var showVid = (mode === 'video') && has;
@@ -7722,7 +8202,7 @@ function setView(mode){
     btn.style.display = has ? '' : 'none';
     btn.textContent = showVid ? 'Tampilkan Visual' : 'Tampilkan Video';
   }
-  try{ dockSync() }catch(e){}
+  try{ dockSync(); updateMini(); }catch(e){}
 }
 
 /* ---------- playback ---------- */
@@ -7740,8 +8220,9 @@ function playIndex(i){
     MP.audio.play().then(function(){ MP.playing=true; syncPlayBtn() }).catch(function(){ MP.playing=false; syncPlayBtn() });
   } else {
     MP.audio.pause();
+    if(document.body.classList.contains('mpOpen') && MP.view === 'video') MP.videoClosed = false;
     ytPlay(t.vid, t.title, t.url, t.start);
-    setView('video');
+    setView(MP.videoClosed ? 'visual' : 'video');
   }
   startLoop(); syncPlayBtn();
 }
@@ -7993,12 +8474,15 @@ function loop(now){
 }
 
 /* ---------- progress ---------- */
+function ytPlayer(){
+  return (YT_STATE.player && YT_STATE.ready) ? YT_STATE.player : (MP.ytReady ? MP.yt : null);
+}
 function tickProgress(){
   if(!document.body.classList.contains('mpOpen')) return;
-  var cur=0,dur=0,t=MP.tracks[MP.idx];
+  var cur=0,dur=0,t=MP.tracks[MP.idx], yp=ytPlayer();
   if(t && t.type==='file'){ cur=MP.audio.currentTime||0; dur=MP.audio.duration||0 }
-  else if(MP.yt && MP.ytReady && MP.yt.getCurrentTime){
-    try{ cur=MP.yt.getCurrentTime()||0; dur=MP.yt.getDuration()||0 }catch(e){}
+  else if(yp && yp.getCurrentTime){
+    try{ cur=yp.getCurrentTime()||0; dur=yp.getDuration()||0 }catch(e){}
   }
   el('mpCur').textContent=fmt(cur); el('mpDur').textContent=fmt(dur);
   if(dur>0 && !MP.seeking) el('mpSeek').value=Math.round(cur/dur*1000);
@@ -8050,21 +8534,23 @@ function closeMusic(){
   document.body.classList.remove('mpOpen');
   el('musicOv').setAttribute('aria-hidden','true');
   wkDetach();
-  // pemutaran sengaja TIDAK dihentikan: video pindah ke jendela kecil, audio tetap jalan
+  // pemutaran sengaja TIDAK dihentikan: video pindah ke jendela kecil (atau audio tetap jalan bila video ditutup)
   dockSync();
   if(MINI.hidden) hideMini(); else showMini();
   if(!MP.raf) startLoop();
   if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
-  if(MP.playing && MP.ytActive && YT_STATE.player && YT_STATE.ready){
-    try{ YT_STATE.player.playVideo() }catch(e){}
+  var yp = ytPlayer();
+  if(MP.playing && MP.ytActive && yp){
+    try{ yp.playVideo() }catch(e){}
   }
 }
 
 /* ---------- init ---------- */
 function initMusic(){
   if(MP.ready) return; MP.ready=true;
-  window.MP = MP; window.mpDebug = { showError: ytShowError, clearError: ytClearError, setView: setView, state: function(){ var st=null; try{ st=(YT_STATE.player&&YT_STATE.ready)?YT_STATE.player.getPlayerState():null }catch(e){} return { mode: YT_STATE.mode, ready: YT_STATE.ready, api: !!(window.YT&&window.YT.Player), active: MP.ytActive, state: st } } };
+  window.MP = MP; window.mpDebug = { showError: ytShowError, clearError: ytClearError, setView: setView, state: function(){ var st=null; try{ st=(YT_STATE.player&&YT_STATE.ready)?YT_STATE.player.getPlayerState():null }catch(e){} return { mode: YT_STATE.mode, ready: YT_STATE.ready, api: !!(window.YT&&window.YT.Player), active: MP.ytActive, videoClosed: !!MP.videoClosed, state: st } } };
   MP.view='video';
+  if(location.protocol !== 'file:') try{ ytLoadApi() }catch(e){}
   buildScale();
   loadList();
   MP.audio.addEventListener('timeupdate',tickProgress);
@@ -8078,7 +8564,7 @@ function initMusic(){
   el('mpHelp').addEventListener('click',function(){
     addInfo('Panduan Play Music',
       '<h5>Menambah lagu</h5><ul>'+
-      '<li><b>YouTube</b> &mdash; tempel link (watch, youtu.be, shorts, embed) lalu tekan Tambah. Video tampil di panggung dan suaranya ikut.</li>'+
+      '<li><b>YouTube</b> &mdash; tempel link (watch, youtu.be, shorts, embed) lalu tekan Tambah. Video tampil di panggung dan suaranya ikut. Saat video ditutup, musik tetap berputar.</li>'+
       '<li><b>Berkas</b> &mdash; pilih satu atau beberapa MP3/WAV. Berkas lokal tidak ikut tersimpan saat halaman ditutup.</li></ul>'+
       '<h5>Daftar lagu</h5><ul>'+
       '<li><b>Simpan</b> membuka kotak nama daftar (tanpa jendela bawaan peramban) lalu menyimpan semua lagu; berkas lokal hanya tersimpan namanya.</li>'+
@@ -8088,7 +8574,7 @@ function initMusic(){
       '<li>Lirik tampil <b>melayang dan bergerak</b> di dalam frame animasi dekat orang berjalan, baris aktif berwarna gradien.</li></ul>'+
       '<h5>Animasi &amp; sembunyikan player</h5><ul>'+
       '<li><b>Simbol nada beraneka warna</b> melayang di panggung mengikuti irama lagu (makin keras musik, makin ramai).</li>'+
-      '<li>Mini player ringkas duduk <b>tepat di atas tombol Play Music</b> di kanan bawah agar tidak menimpa teks nama; tombolnya <b>sebelumnya</b>, <b>berikutnya</b>, buka, dan <b>&#10005;</b> untuk menutup mini player &mdash; musik tetap berputar.</li>'+
+      '<li>Mini player ringkas duduk <b>tepat di atas tombol Play Music</b> di kanan bawah agar tidak menimpa teks nama; tombolnya <b>sebelumnya</b>, <b>berikutnya</b>, video, buka, dan <b>&#10005;</b> untuk menutup mini player &mdash; musik tetap berputar.</li>'+
       '<li>Saat musik diputar, <b>simbol nada berwarna</b> beterbangan bebas di sekitar mini player; kalau mini player disembunyikan, simbol nada beterbangan di sekitar <b>orang berjalan</b> dan tombol Play Music di bawah.</li></ul>'+
       '<h5>Pintasan</h5><ul><li><b>M</b> buka/tutup player, <b>Esc</b> tutup, <b>Spasi</b> putar/jeda, <b>&larr;</b> <b>&rarr;</b> lagu sebelumnya/berikutnya.</li></ul>');
   });
@@ -8112,15 +8598,19 @@ function initMusic(){
     });
   }
 
-  el('mpView').addEventListener('click',function(){ setView(MP.view==='video'?'visual':'video') });
-  var vv=el('mpVidVisual'); if(vv) vv.addEventListener('click',function(){ setView('visual') });
-  var pv=el('mpPosterVisual'); if(pv) pv.addEventListener('click', function(){ setView('visual') });
+  el('mpView').addEventListener('click',function(){
+    var nextMode = MP.view==='video'?'visual':'video';
+    MP.videoClosed = (nextMode !== 'video');
+    setView(nextMode);
+  });
+  var vv=el('mpVidVisual'); if(vv) vv.addEventListener('click',function(){ MP.videoClosed = true; setView('visual'); toastM('Video ditutup · musik tetap diputar') });
+  var pv=el('mpPosterVisual'); if(pv) pv.addEventListener('click', function(){ MP.videoClosed = true; setView('visual') });
   var pp=el('mpPosterPlay'); if(pp) pp.addEventListener('click', ytPosterPopup);
   var pp2=el('mpPosterPopup'); if(pp2) pp2.addEventListener('click', ytPosterPopup);
-  var pe=el('mpPosterEmbed'); if(pe) pe.addEventListener('click', function(){ ytHidePoster(); ytIframe(MP.pending, (MP.tracks[MP.idx]||{}).url, (MP.tracks[MP.idx]||{}).start) });
+  var pe=el('mpPosterEmbed'); if(pe) pe.addEventListener('click', function(){ ytHidePoster(); MP.videoClosed = false; ytIframe(MP.pending, (MP.tracks[MP.idx]||{}).url, (MP.tracks[MP.idx]||{}).start) });
   var vf=el('mpVidFull'); if(vf) vf.addEventListener('click',function(){
     var dk=el('mpDock');
-    var t=(dk && !dk.classList.contains('hidden')) ? dk : (el('mpVidInner')||el('mpVidFrame'));
+    var t=(dk && !dk.classList.contains('hidden') && !dk.classList.contains('audioBg')) ? dk : (el('mpVidInner')||el('mpVidFrame'));
     if(!t) return;
     if(document.fullscreenElement){ document.exitFullscreen().catch(function(){}) }
     else if(t.requestFullscreen){ t.requestFullscreen().catch(function(){}) }
@@ -8138,20 +8628,21 @@ function initMusic(){
   });
   el('mpMute').addEventListener('click',function(){
     MP.muted=!MP.muted; this.innerHTML=MP.muted?'&#128263;':'&#128266;';
-    MP.audio.muted=MP.muted; if(MP.yt&&MP.ytReady){ try{ MP.yt.setVolume(MP.muted?0:Math.round(MP.vol*100)) }catch(e){} }
+    MP.audio.muted=MP.muted;
+    var yp=ytPlayer(); if(yp){ try{ yp.setVolume(MP.muted?0:Math.round(MP.vol*100)) }catch(e){} }
   });
   el('mpVol').addEventListener('input',function(){
     MP.vol=this.value/100; MP.audio.volume=MP.muted?0:MP.vol;
-    if(MP.yt&&MP.ytReady){ try{ MP.yt.setVolume(MP.muted?0:this.value) }catch(e){} }
+    var yp=ytPlayer(); if(yp){ try{ yp.setVolume(MP.muted?0:Number(this.value)) }catch(e){} }
   });
   var seek=el('mpSeek');
   seek.addEventListener('input',function(){ MP.seeking=true });
   seek.addEventListener('change',function(){
     MP.seeking=false;
     var t=MP.tracks[MP.idx]; if(!t) return;
-    var ratio=this.value/1000;
+    var ratio=this.value/1000, yp=ytPlayer();
     if(t.type==='file' && MP.audio.duration){ MP.audio.currentTime=MP.audio.duration*ratio }
-    else if(MP.yt&&MP.ytReady&&MP.yt.getDuration){ try{ MP.yt.seekTo(MP.yt.getDuration()*ratio,true) }catch(e){} }
+    else if(yp && yp.getDuration){ try{ yp.seekTo(yp.getDuration()*ratio,true) }catch(e){} }
   });
   var clearArmed=false;
   el('mpClear').addEventListener('click',function(){
@@ -8287,10 +8778,29 @@ function addInfo(title,html){
   on('mpMiniPlay', function(){ togglePlay(); updateMini() });
   on('mpMiniPrev', function(){ prevTrack() });
   on('mpMiniNext', function(){ nextTrack() });
+  on('mpMiniVid', function(){
+    if(!MP.ytActive) return;
+    MP.videoClosed = !MP.videoClosed;
+    setView(MP.videoClosed ? 'visual' : 'video');
+    if(!document.body.classList.contains('mpOpen')){
+      dockSync();
+      updateMini();
+      toastM(MP.videoClosed ? 'Video ditutup · musik tetap diputar' : 'Video YouTube ditampilkan');
+    }
+  });
   on('mpMiniOpen', function(){ openMusic() });
   on('mpMiniStop', function(){ hideMini(); if(MP.playing && !MP.raf) startLoop() });
   on('mpDockOpen', function(){ openMusic() });
-  on('mpDockStop', function(){ stopAll(); hideMini() });
+  on('mpDockStop', function(){
+    MP.videoClosed = true;
+    setView('visual');
+    dockSync();
+    if(!MINI.hidden) showMini(); else updateMini();
+    var yp = ytPlayer();
+    if(MP.playing && MP.ytActive && yp){ try{ yp.playVideo() }catch(e){} }
+    if(!MP.raf) startLoop();
+    toastM('Video ditutup · musik YouTube tetap diputar');
+  });
   window.addEventListener('resize', function(){ initFreeNotes(); initMiniBars(); try{ lyrGo(LYR.idx,true) }catch(e){} if(document.body.classList.contains('mpOpen')) dockFit() });
   window.addEventListener('orientationchange', function(){ setTimeout(function(){ initFreeNotes(); dockFit() }, 260) });
   window.addEventListener('load', function(){ initFreeNotes(); setTimeout(initFreeNotes, 400) });
@@ -8587,13 +9097,38 @@ if(document.readyState!=='loading') initMusic();
   var LS_CACHE = 'mh_gempa_cache_v1';
   var COAST = [[143.18,-11.95,143.11,-12.3,143.4,-12.64,143.76,-14.35,143.96,-14.46,144.47,-14.23,145.29,-14.94,145.43,-16.41,145.91,-16.91,146.07,-18,122.24,-17.97,122.16,-17.31,122.92,-16.43,123.56,-17.52,123.59,-17.03,123.83,-17.12,123.87,-16.92,123.49,-16.49,123.65,-16.18,123.86,-16.38,124.77,-16.4,124.4,-16.3,124.65,-15.87,124.5,-15.97,124.38,-15.76,124.44,-15.49,124.69,-15.27,125.06,-15.44,124.84,-15.16,125.04,-15.0,125.36,-15.12,125.18,-14.71,125.63,-14.26,125.66,-14.53,126.02,-14.49,126.05,-13.98,126.57,-14.16,126.9,-13.74,127.46,-14.03,128.2,-14.75,128.07,-15.33,128.58,-14.77,129.06,-14.88,129.22,-15.16,129.27,-14.87,129.63,-15.14,129.64,-14.85,129.85,-14.83,129.38,-14.39,129.84,-13.57,130.26,-13.3,130.17,-12.96,130.62,-12.65,130.62,-12.43,130.87,-12.56,131.29,-12.07,131.44,-12.28,132.41,-12.3,132.71,-12.12,132.67,-11.65,131.82,-11.3,131.96,-11.18,135.03,-12.19,135.92,-11.83,135.7,-12.21,136.01,-12.19,136.08,-12.42,136.26,-12.43,136.27,-12.13,136.54,-11.96,136.95,-12.35,136.54,-12.78,136.46,-13.23,135.93,-13.3,135.95,-13.93,135.45,-14.92,138.25,-16.72,139.01,-16.9,139.25,-17.33,140.04,-17.7,140.51,-17.62,140.83,-17.41,141.41,-16.07,141.63,-15.06,141.47,-13.8,141.61,-12.94,141.93,-12.74,141.69,-12.35,141.96,-12.05,142.17,-10.95,142.46,-10.71,142.78,-11.12,142.87,-11.82],[127.73,0.85,128.22,1.4,128.69,1.57,128.7,1.11,128.26,0.73,128.9,0.22,127.98,0.47,127.89,0.3,127.98,-0.25,128.43,-0.89,127.69,-0.24,127.43,1.14,127.63,1.84,128.04,2.2,127.89,1.83,128.01,1.33,127.65,1.01],[117.31,8.44,117.35,8.71,119.22,10.48,119.55,11.31,119.69,10.5,118.78,9.92,118.43,9.26],[122.5,11.62,123.16,11.54,123.12,11.29,122.77,10.82,121.95,10.44,122.1,11.64,121.92,11.85],[123.13,9.06,122.4,9.82,122.86,10.09,122.98,10.89,123.26,10.99,123.57,10.78,123.16,9.86,123.32,9.27],[124.57,11.34,125.03,11.21,125.27,10.31,125.14,10.19,124.99,10.37,125.03,10.03,124.78,10.17,124.79,10.78,124.45,10.92,124.33,11.54],[125.24,12.53,125.54,12.19,125.49,11.59,125.74,11.05,125.03,11.34,125.0,11.76,124.45,12.15,124.29,12.57],[138.54,-8.27,137.65,-8.39,138.08,-7.57,138.77,-7.39,138.99,-7.7],[129.75,-2.87,130.57,-3.13,130.86,-3.57,130.81,-3.86,129.84,-3.33,129.47,-3.45,128.86,-3.23,128.52,-3.45,128.13,-3.16,127.9,-3.5,127.88,-3.22,128.2,-2.87],[126.86,-3.09,127.23,-3.39,127.23,-3.63,126.69,-3.82,126.06,-3.42,126.09,-3.11],[122.78,-8.61,121.04,-8.94,119.91,-8.86,119.81,-8.7,119.87,-8.42,120.61,-8.24,121.44,-8.58,121.97,-8.46,122.32,-8.63,122.92,-8.11,123.01,-8.33],[120.01,-9.37,120.8,-10.11,120.26,-10.24,118.96,-9.52],[118.24,-8.32,118.93,-8.3,119.13,-8.67,118.48,-8.86,118.38,-8.67,117.06,-9.1,116.79,-9.01,116.84,-8.53,117.16,-8.37,117.97,-8.73,118.23,-8.59,117.76,-8.15,118.12,-8.12],[116.64,-8.61,116.59,-8.89,115.86,-8.79,116.08,-8.74,116.06,-8.44,116.4,-8.2,116.72,-8.34],[115.45,-8.16,115.7,-8.41,115.14,-8.85,115.06,-8.57,114.47,-8.17],[106.05,-1.67,106.37,-2.46,106.82,-2.57,106.67,-3.07,106.0,-2.82,105.79,-2.18,105.13,-2.04,105.46,-1.57,105.7,-1.73,105.91,-1.5],[127.3,-8.42,125.41,-9.28,124.43,-10.15,123.6,-10.27,123.71,-9.61,125.18,-8.65,126.97,-8.32],[126.01,9.32,126.3,8.95,126.14,8.6,126.46,8.2,126.58,7.25,126.19,6.85,126.19,6.31,125.82,7.33,125.69,7.26,125.38,6.69,125.67,5.98,125.35,5.6,125.23,6.07,124.93,5.88,124.08,6.4,123.99,6.99,124.21,7.4,123.67,7.82,123.49,7.81,123.39,7.41,123.1,7.7,122.84,7.53,122.62,7.76,122.14,6.95,121.96,6.97,122.24,7.95,122.91,8.16,123.43,8.7,123.85,8.43,123.8,8.05,124.2,8.23,124.4,8.6,124.73,8.56,124.87,8.97,125.5,9.01,125.47,9.76],[133.47,-0.73,134.11,-0.85,134.19,-2.31,134.46,-2.83,134.63,-2.54,134.7,-2.93,135.09,-3.35,135.49,-3.35,136.39,-2.27,137.07,-2.11,137.12,-1.84,137.91,-1.48,139.79,-2.35,140.62,-2.45,144.48,-3.83,145.77,-4.82,145.75,-5.4,147.42,-5.97,147.8,-6.32,147.81,-6.7,147.12,-6.72,146.96,-6.93,147.26,-7.46,148.13,-8.1,148.58,-9.05,149.2,-9.03,149.26,-9.5,150.01,-9.69,149.76,-9.81,149.87,-10.01,150.85,-10.24,150.45,-10.31,150.65,-10.52,150.32,-10.65,149.75,-10.35,147.77,-10.07,146.03,-8.08,144.51,-7.57,144.14,-7.76,143.65,-7.46,143.94,-7.94,143.52,-8.0,143.61,-8.2,142.21,-8.2,143.11,-8.47,143.38,-8.76,143.37,-8.96,142.65,-9.33,141.13,-9.22,140.0,-8.2,140.12,-7.92,139.39,-8.19,139.25,-7.98,138.93,-8.26,139.09,-7.59,138.75,-7.25,139.18,-7.19,138.6,-6.94,138.86,-6.86,138.2,-5.81,138.34,-5.68,138.09,-5.71,138.06,-5.47,137.28,-4.95,135.2,-4.45,134.68,-4.08,134.89,-3.94,133.97,-3.82,133.68,-3.48,133.84,-3.05,133.4,-3.9,132.97,-4.09,132.75,-3.29,131.97,-2.79,132.72,-2.79,133.19,-2.44,133.7,-2.62,133.92,-2.1,132.31,-2.24,131.93,-1.56,131.0,-1.42,131.26,-0.86,132.39,-0.36],[124.89,1.0,124.43,0.47,123.75,0.31,123.0,0.49,120.58,0.53,120.19,0.27,120.06,-0.56,120.67,-1.37,121.15,-1.34,121.58,-0.83,121.97,-0.93,123.17,-0.57,123.43,-0.78,123.38,-1.0,122.9,-0.9,122.25,-1.56,121.36,-1.88,122.29,-2.91,122.25,-3.62,122.85,-4.06,122.87,-4.39,122.11,-4.54,122.04,-4.83,121.59,-4.76,121.62,-4.09,120.89,-3.52,121.05,-2.75,120.65,-2.67,120.26,-2.95,120.43,-5.59,119.56,-5.61,119.36,-5.31,119.62,-4.03,119.47,-3.51,118.87,-3.4,118.78,-2.72,119.32,-1.93,119.51,-0.91,119.71,-0.68,119.84,-0.86,119.72,-0.09,120.27,0.97,120.6,0.85,121.08,1.33,122.84,0.85,123.93,0.85,125.11,1.69,125.23,1.5],[107.37,-6.01,108.33,-6.29,108.68,-6.79,110.43,-6.95,110.83,-6.42,111.18,-6.69,112.54,-6.93,113.01,-7.66,114.41,-7.79,114.58,-8.77,113.25,-8.29,111.51,-8.31,109.28,-7.7,107.92,-7.72,106.46,-7.37,106.52,-7.05,106.2,-6.93,105.26,-6.84,105.79,-6.46,106.08,-5.91],[96.49,5.23,97.55,5.21,98.25,4.41,98.31,4.09,99.73,3.18,100.52,2.19,100.89,1.95,100.83,2.24,101.05,2.26,101.48,1.69,102.02,1.44,102.39,0.84,103.03,0.58,102.55,0.22,103.34,0.51,103.67,0.29,103.79,0.05,103.43,-0.19,103.44,-0.58,103.72,-0.89,104.36,-1.04,104.52,-1.82,104.85,-2.09,104.65,-2.6,105.4,-2.38,106.04,-3.11,105.84,-3.61,105.75,-5.82,105.35,-5.55,105.08,-5.75,104.64,-5.52,104.6,-5.9,101.58,-3.17,100.89,-2.25,100.31,-0.83,99.67,0.05,99.16,0.35,98.6,1.86,97.7,2.36,97.59,2.85,96.97,3.58,96.44,3.82,95.58,4.66,95.23,5.56,95.63,5.61],[116.81,6.69,117.23,6.94,117.69,6.35,117.5,5.88,118.0,6.05,117.97,5.71,118.35,5.81,119.26,5.37,119.13,5.1,118.26,4.99,118.19,4.83,118.55,4.38,117.7,4.34,117.5,4.13,117.78,3.69,117.06,3.62,118.07,2.32,117.79,2.03,118.98,0.98,118.53,0.81,117.91,1.1,117.96,0.89,117.52,0.24,117.56,-0.77,116.91,-1.22,116.74,-1.04,116.75,-1.33,116.28,-1.78,116.42,-1.78,116.31,-2.14,116.55,-2.41,116.32,-2.55,116.26,-3.13,115.96,-3.6,114.69,-4.17,114.34,-3.24,113.71,-3.46,113.61,-3.2,113.34,-3.25,113.03,-2.93,112.76,-3.32,111.86,-3.55,111.69,-2.89,110.93,-3.07,110.9,-2.91,110.26,-2.97,109.98,-1.27,109.29,-0.85,109.37,-0.64,109.13,-0.45,109.26,0.03,108.94,0.36,108.91,0.79,109.08,1.5,109.63,2.03,109.86,1.76,111.22,1.4,111.03,1.56,111.21,2.38,111.44,2.38,111.51,2.74,112.99,3.16,114.01,4.58,115.0,5.02,115.43,4.97,115.58,5.19,115.42,5.41,115.88,5.61,116.78,6.99],[121.16,6.08,121.41,5.94,120.88,5.95],[113.84,-7.11,113.13,-7.22,112.73,-7.07,113.07,-6.88,114.07,-6.96],[136.71,-13.8,136.89,-13.79,136.75,-14.07,136.89,-14.29,136.34,-14.21,136.42,-13.86,136.66,-13.68],[130.46,-11.68,130.61,-11.82,130.04,-11.79,130.29,-11.34],[130.62,-11.38,131.27,-11.19,131.54,-11.44,130.95,-11.93,130.51,-11.62,130.38,-11.19],[120.1,12.17,120.31,12.01,120.01,12.01,119.89,12.3],[122.65,10.47,122.54,10.61,122.7,10.74],[123.37,9.45,123.39,9.97,124.04,11.27,124.0,10.4],[124.59,9.79,124.12,9.6,123.82,9.82,124.34,10.16],[122.09,6.43,121.83,6.66,122.32,6.6],[125.69,9.91,125.49,10.12,125.67,10.44],[123.72,12.29,124.05,11.75,123.47,12.22,123.16,11.93,123.24,12.58],[148.03,-5.83,147.79,-5.49,148.05,-5.61],[147.07,-1.96,147.44,-2.06,146.55,-2.21,146.66,-1.97],[135.38,-0.65,135.89,-0.73,136.38,-1.09,135.92,-1.18,135.75,-0.82],[135.47,-1.59,136.89,-1.8,136.23,-1.89],[138.9,-8.39,138.56,-8.31,138.8,-8.17],[130.35,-1.69,130.42,-1.97,130.25,-2.05,129.74,-1.87],[131.0,-1.32,130.67,-0.96,131.03,-0.92],[130.81,-0.0,131.34,-0.29,131.01,-0.36,130.62,-0.09,130.9,-0.34,130.75,-0.44,130.24,-0.21],[128.45,2.05,128.22,2.3,128.6,2.6],[127.57,-0.32,127.88,-0.81,127.76,-0.88,127.46,-0.81,127.3,-0.5],[128.15,-1.66,127.4,-1.59,127.65,-1.33],[134.75,-5.71,134.71,-6.3,134.44,-6.33,134.15,-6.06,134.34,-5.83,134.21,-5.71,134.57,-5.43],[134.54,-6.44,134.32,-6.85,134.09,-6.83,134.11,-6.19],[132.81,-5.85,132.68,-5.91,132.63,-5.61],[128.28,-3.67,127.92,-3.7,128.33,-3.52],[123.18,-4.55,122.97,-5.14,123.19,-5.33,122.65,-5.66,122.85,-4.62,123.07,-4.39],[122.65,-5.27,122.28,-5.32,122.37,-4.77,122.7,-4.62],[122.04,-5.44,121.81,-5.26,121.91,-5.07],[126.02,-1.79,126.33,-1.82,125.39,-1.84],[124.97,-1.71,125.31,-1.88,124.42,-2.01,124.33,-1.86,124.42,-1.66],[123.21,-1.17,123.24,-1.39,123.43,-1.24,123.51,-1.45,123.17,-1.62,123.15,-1.3,122.89,-1.59,122.91,-1.18],[126.82,4.03,126.76,4.55,126.92,4.29],[120.53,-6.3,120.49,-6.46,120.48,-5.78],[131.33,-8.0,131.11,-8.0,131.14,-7.68,131.64,-7.11,131.62,-7.63],[126.8,-7.67,126.47,-7.95,125.8,-7.98,125.98,-7.66],[122.95,-10.91,122.85,-10.76,123.37,-10.47,123.42,-10.65],[124.58,-8.14,125.13,-8.33,124.38,-8.42],[124.29,-8.33,124.15,-8.53,123.93,-8.45,124.24,-8.2],[123.92,-8.27,123.55,-8.57,123.23,-8.53,123.39,-8.28],[123.32,-8.35,123.03,-8.4,123.22,-8.24],[115.38,-6.97,115.24,-6.86,115.55,-6.94],[116.3,-3.87,116.06,-4.01,116.06,-3.46,116.27,-3.25],[109.71,-1.18,109.46,-1.28,109.48,-0.99],[108.32,3.69,108.1,3.7,108.24,3.81,108.0,3.98,108.25,4.22],[101.71,2.08,101.72,1.79,101.5,1.73,101.41,2.02],[103.03,0.75,102.49,0.86,102.51,1.09],[104.59,1.22,104.58,0.83,104.25,1.01],[104.78,-0.18,105.01,-0.28,104.45,-0.19,104.54,0.02],[104.47,-0.33,104.59,-0.47,104.36,-0.66,104.26,-0.46],[108.21,-3.0,108.06,-3.23,107.86,-3.09,107.61,-3.21,107.67,-2.57,108.22,-2.7],[97.48,1.47,97.93,0.97,97.82,0.56,97.08,1.43],[100.43,-3.18,100.47,-3.33,100.2,-2.79],[100.2,-2.74,100.01,-2.82,99.99,-2.53],[99.16,-1.78,98.83,-1.61,98.68,-0.97,98.93,-0.95,99.27,-1.63],[98.46,-0.53,98.31,-0.53,98.32,-0.0,98.54,-0.26],[96.46,2.36,95.72,2.83,95.9,2.89],[104.06,10.39,104.02,10.03,103.85,10.37],[98.41,7.9,98.3,7.78,98.32,8.17],[93.89,6.83,93.66,7.02,93.82,7.24],[92.5,10.55,92.35,10.75,92.51,10.9],[92.72,11.54,92.53,11.87,92.79,12.23,92.86,13.36,93.06,13.55],[108.28,16,108.82,15.38,109.3,13.86,109.44,12.6,109.22,12.65,109.17,11.66,108.99,11.34,108.0,10.72,107.26,10.4,107.01,10.66,106.95,10.4,106.61,10.46,106.76,10.3,106.46,10.3,106.79,10.12,106.6,9.86,106.14,10.22,106.56,9.72,106.48,9.56,105.83,10.0,106.17,9.4,105.5,9.09,105.11,8.63,104.77,8.6,105.03,10.07,104.26,10.54,103.59,10.55,103.72,10.89,103.53,11.15,103.15,10.91,103.13,11.46,102.59,12.2,101.72,12.69,100.9,12.65,100.96,13.43,100.6,13.57,100.02,13.35,99.99,12.17,99.17,10.32,99.25,9.27,99.84,9.29,99.99,8.59,100.28,8.27,100.55,7.23,100.26,7.77,100.16,7.6,100.42,7.19,101.02,6.86,101.5,6.87,103.2,5.26,103.45,4.67,103.44,2.93,103.81,2.58,104.29,1.48,104.18,1.36,103.98,1.62,103.99,1.45,103.48,1.33,101.3,2.89,101.3,3.25,100.72,3.97,100.12,6.44,99.7,6.88,99.6,7.36,99.36,7.37,98.7,8.26,98.31,8.23,98.24,8.77,98.7,10.19,98.56,10.03,98.46,10.68,98.88,11.72,98.64,11.74,98.58,13.16,98.2,13.98,98.11,13.71,97.71,15.88,95.69,16,95.39,15.72,95.36,16,94.94,15.82,94.66,16]];
 
-  /* Zona subduksi utama Indonesia (Ring of Fire) [lon, lat] */
+  /* Garis pantai benua dunia (fallback vektor untuk mode Global & offline) */
+  var WORLD_COAST = [
+    [-168,66,-162,70,-141,70,-125,70,-108,69,-92,70,-82,63,-78,53,-66,60,-56,52,-60,46,-67,45,-71,41,-76,35,-81,25,-83,29,-90,29,-97,26,-96,19,-90,21,-87,21,-84,11,-79,9,-83,8,-88,13,-94,16,-105,19,-110,24,-114,31,-117,32,-122,37,-124,42,-124,48,-130,54,-138,59,-152,60,-162,55,-166,60],
+    [-79,9,-75,11,-68,11,-62,10,-52,5,-48,-1,-35,-6,-38,-13,-40,-22,-48,-26,-53,-34,-58,-38,-65,-43,-67,-50,-68,-55,-74,-52,-73,-42,-71,-30,-70,-18,-77,-12,-81,-5,-78,2],
+    [-51,60,-43,60,-32,68,-20,76,-25,82,-52,82,-70,77,-58,69],
+    [-6,36,-9,39,-9,43,-2,44,-5,48,2,51,8,54,8,57,12,56,10,59,5,61,12,66,22,70,32,70,44,68,60,70,74,73,90,74,106,77,128,73,152,70,178,66,170,60,160,55,155,51,142,54,136,44,129,35,126,38,121,39,122,32,120,25,114,22,108,20,108,12,103,2,99,5,97,15,92,22,86,20,80,13,77,8,73,19,68,24,62,25,56,26,51,29,56,23,59,21,54,16,44,13,41,20,35,28,33,31,36,36,27,36,26,41,23,38,19,40,14,45,9,44,3,43,-4,37],
+    [-16,15,-17,21,-13,28,-6,36,10,37,11,33,20,32,33,31,40,21,44,12,51,12,48,5,41,-2,40,-11,35,-20,32,-27,28,-33,20,-35,18,-34,15,-26,12,-16,13,-6,9,4,2,6,-8,5,-14,9],
+    [-5,50,-5,54,-2,58,-1,53,1,51],[-10,52,-9,55,-6,54,-6,52],
+    [130,31,135,34,140,36,141,41,145,44,141,45,137,37,132,34],
+    [44,-25,47,-25,50,-15,49,-12,44,-17],[120,22,122,25,121,25,120,23],[80,9,82,8,81,6,80,7],
+    [114,-22,113,-28,115,-34,122,-34,129,-32,136,-35,141,-38,148,-38,153,-28,150,-21,145,-15,142,-11,136,-15,130,-12,124,-16],
+    [167,-46,172,-44,174,-41,178,-38,175,-35,173,-39,170,-42],
+    [-178,-75,-120,-73,-65,-65,-58,-64,-45,-75,0,-70,60,-68,120,-67,170,-72,178,-75]
+  ];
+
+  /* Zona subduksi utama Indonesia & Ring of Fire Global [lon, lat] */
   var TRENCHES = [
     { name:'Palung Sunda', pts:[[91.5,9.5],[93.5,5.5],[96.2,1.8],[99.5,-2.0],[102.5,-5.8],[105.5,-7.6],[109.5,-9.3],[114.0,-10.2],[118.5,-10.8],[122.0,-10.4]] },
     { name:'Busur Banda', pts:[[122.0,-10.4],[126.5,-9.0],[130.5,-7.6],[132.5,-5.4],[131.0,-3.2],[127.8,-2.8]] },
     { name:'Subduksi Sulawesi–Maluku', pts:[[120.0,1.6],[123.5,2.2],[126.2,3.4],[127.0,0.4],[126.4,-2.4]] },
     { name:'Palung Filipina', pts:[[128.0,2.5],[127.8,6.5],[127.0,10.5],[126.2,14.0]] },
     { name:'Palung Papua', pts:[[131.5,-0.5],[135.5,0.2],[139.5,-0.8],[143.5,-2.0],[147.0,-4.0]] }
+  ];
+  var GLOBAL_TRENCHES = [
+    { name:'Palung Jepang–Kuril', pts:[[139,34],[143,38],[145,42],[152,46],[160,51],[164,55]] },
+    { name:'Busur Aleutian', pts:[[165,55],[176,52],[-172,51],[-160,54],[-150,58]] },
+    { name:'Cascadia & San Andreas', pts:[[-130,50],[-125,44],[-123,38],[-118,34],[-112,28]] },
+    { name:'Palung Amerika Tengah', pts:[[-106,19],[-98,15],[-90,13],[-84,9],[-78,7]] },
+    { name:'Palung Peru–Chile', pts:[[-79,3],[-81,-6],[-78,-14],[-72,-20],[-72,-30],[-75,-42]] },
+    { name:'Palung Tonga–Kermadec', pts:[[-173,-15],[-175,-22],[-177,-30],[-178,-37]] },
+    { name:'Palung Mariana', pts:[[142,11],[146,15],[147,20],[143,26],[140,32]] },
+    { name:'Sabuk Mediterania–Himalaya', pts:[[-6,36],[12,38],[24,36],[38,37],[50,32],[68,34],[82,29],[94,25]] }
   ];
 
   /* Kota referensi di peta */
@@ -8604,6 +9139,12 @@ if(document.readyState!=='loading') initMusic();
     ['Pontianak',109.34,-0.03],['Balikpapan',116.83,-1.27],['Makassar',119.43,-5.15],
     ['Manado',124.84,1.47],['Kupang',123.61,-10.18],['Ambon',128.18,-3.70],
     ['Ternate',127.38,0.79],['Jayapura',140.72,-2.53]
+  ];
+  var GLOBAL_CITIES = [
+    ['Jakarta',106.85,-6.21],['Tokyo',139.69,35.69],
+    ['Manila',120.98,14.60],['Singapore',103.82,1.35],['Sydney',151.21,-33.87],
+    ['New Delhi',77.21,28.61],['Istanbul',28.98,41.01],['London',-0.13,51.51],
+    ['New York',-74.01,40.71],['Los Angeles',-118.24,34.05],['Santiago',-70.67,-33.45]
   ];
 
   var CAT_INFO = {
@@ -9669,6 +10210,76 @@ if(document.readyState!=='loading') initMusic();
     radarCtx = radarCv.getContext('2d');
     radarCtx.setTransform(radarDpr, 0, 0, radarDpr, 0, 0);
   }
+  /* ---------------- Satellite Imagery & Esri Tile Loader (2D & 3D) ---------------- */
+  var satDayImg = null, satDayReady = false;
+  (function loadSatWorldImg(){
+    var urls = [
+      'https://unpkg.com/three-globe@2.45.5/example/img/earth-blue-marble.jpg',
+      'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_atmos_2048.jpg'
+    ];
+    function tryNext(idx){
+      if (idx >= urls.length) return;
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function(){ satDayImg = img; satDayReady = true; };
+      img.onerror = function(){ tryNext(idx + 1); };
+      img.src = urls[idx];
+    }
+    tryNext(0);
+  })();
+
+  var satTileCache = {}, satTileQueue = 0;
+  function getSatTile2D(z, x, y){
+    var n = Math.pow(2, z);
+    var wx = ((x % n) + n) % n;
+    if (y < 0 || y >= n) return null;
+    var key = z + '/' + wx + '/' + y;
+    var ent = satTileCache[key];
+    if (ent) return ent.ok ? ent.img : null;
+    if (satTileQueue > 18) return null;
+    satTileCache[key] = { ok:false, img:null };
+    satTileQueue++;
+    var img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function(){ satTileCache[key].ok = true; satTileCache[key].img = img; satTileQueue = Math.max(0, satTileQueue - 1); };
+    img.onerror = function(){ satTileQueue = Math.max(0, satTileQueue - 1); };
+    img.src = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + wx;
+    return null;
+  }
+  function tileLon(x, z){ return (x / Math.pow(2, z)) * 360 - 180; }
+  function tileLat(y, z){ var n = Math.PI - 2 * Math.PI * y / Math.pow(2, z); return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); }
+  function lon2tileX(lon, z){ return Math.floor((lon + 180) / 360 * Math.pow(2, z)); }
+  function lat2tileY(lat, z){
+    var lr = Math.max(-85, Math.min(85, lat)) * Math.PI / 180;
+    return Math.floor((1 - Math.log(Math.tan(lr) + 1 / Math.cos(lr)) / Math.PI) / 2 * Math.pow(2, z));
+  }
+
+  var ewsMapMode = '2d'; /* '2d' | '3d' */
+  var EWS3D = {
+    inited:false, loading:false, scene:null, camera:null, renderer:null, controls:null,
+    earth:null, clouds:null, trenchesGrp:null, markersGrp:null, tilesGrp:null,
+    tileMeshes:{}, tileKeys:[], spin:false, showClouds:true, showTiles:true,
+    flyTarget:null, hits:[], hudCv:null, hudCtx:null, lastMarkerSig:'',
+    tileTimer:0, R:20
+  };
+
+  function setMapMode(mode){
+    ewsMapMode = (mode === '3d') ? '3d' : '2d';
+    var b2 = $('ewsMode2d'), b3 = $('ewsMode3d'), w3 = $('ews3dWrap'), c2 = $('ewsRadarCanvas');
+    if (b2) b2.classList.toggle('on', ewsMapMode === '2d');
+    if (b3) b3.classList.toggle('on', ewsMapMode === '3d');
+    if (w3){
+      w3.classList.toggle('on', ewsMapMode === '3d');
+      w3.setAttribute('aria-hidden', ewsMapMode === '3d' ? 'false' : 'true');
+    }
+    if (c2) c2.style.visibility = (ewsMapMode === '3d') ? 'hidden' : 'visible';
+    if (ewsMapMode === '3d'){
+      initEws3D();
+    } else {
+      resizeRadar();
+    }
+  }
+
   function proj(lon, lat){
     var m = STATE.map;
     var baseSpanLon = STATE.cfg.scope === 'global' ? 320 : 54;
@@ -9689,30 +10300,561 @@ if(document.readyState!=='loading') initMusic();
     if (isFinite(ev.lat) && isFinite(ev.lon)){
       STATE.map.cLon = ev.lon; STATE.map.cLat = ev.lat;
       if (STATE.map.zoom < 1.8 && STATE.cfg.scope === 'indo') STATE.map.zoom = 1.9;
+      if (ewsMapMode === '3d') ews3dFlyTo(ev.lat, ev.lon, STATE.cfg.scope === 'global' ? 36 : 30);
     }
     renderInspector();
   }
   function resetMapView(){
-    if (STATE.cfg.scope === 'global'){ STATE.map.cLon = 115; STATE.map.cLat = 0; STATE.map.zoom = 1.0; }
-    else { STATE.map.cLon = 118.0; STATE.map.cLat = -2.4; STATE.map.zoom = 1.0; }
+    if (STATE.cfg.scope === 'global'){
+      STATE.map.cLon = 20; STATE.map.cLat = 10; STATE.map.zoom = 1.0;
+      if (ewsMapMode === '3d') ews3dFlyTo(-2.4, 118.0, EWS3D.R * 2.95);
+    } else {
+      STATE.map.cLon = 118.0; STATE.map.cLat = -2.4; STATE.map.zoom = 1.0;
+      if (ewsMapMode === '3d') ews3dFlyTo(-2.4, 118.0, EWS3D.R * 1.85);
+    }
   }
 
+  /* ---------------- 3D Google Earth Realistic Satellite Globe (EWS3D) ---------------- */
+  function ll2v3(THREE, lat, lon, r){
+    var theta = (90 - lat) * Math.PI / 180;
+    var phi = (lon + 180) * Math.PI / 180;
+    return new THREE.Vector3(
+      -r * Math.cos(phi) * Math.sin(theta),
+       r * Math.cos(theta),
+       r * Math.sin(phi) * Math.sin(theta)
+    );
+  }
+
+  function makeProceduralWorldTex3D(THREE){
+    var cv = document.createElement('canvas');
+    cv.width = 1024; cv.height = 512;
+    var ctx = cv.getContext('2d');
+    var og = ctx.createLinearGradient(0, 0, 0, 512);
+    og.addColorStop(0, '#093458'); og.addColorStop(0.5, '#074878'); og.addColorStop(1, '#093458');
+    ctx.fillStyle = og; ctx.fillRect(0, 0, 1024, 512);
+    var drawPolys = function(list, fill){
+      ctx.fillStyle = fill;
+      for (var i = 0; i < list.length; i++){
+        var p = list[i];
+        ctx.beginPath();
+        for (var k = 0; k < p.length; k += 2){
+          var x = (p[k] + 180) / 360 * 1024;
+          var y = (90 - p[k+1]) / 180 * 512;
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath(); ctx.fill();
+      }
+    };
+    drawPolys(WORLD_COAST, '#2a6f47');
+    drawPolys(COAST, '#338855');
+    var tex = new THREE.CanvasTexture(cv); tex.needsUpdate = true; return tex;
+  }
+
+  function ews3dFlyTo(lat, lon, dist){
+    if (!EWS3D.inited || !EWS3D.camera || !window.THREE) return;
+    var targetDist = dist || EWS3D.camera.position.length();
+    EWS3D.flyTarget = {
+      vec: ll2v3(window.THREE, lat, lon, targetDist),
+      dist: targetDist,
+      alpha: 0
+    };
+  }
+
+  function updateEws3DTrenches(){
+    if (!EWS3D.inited || !EWS3D.trenchesGrp || !window.THREE) return;
+    var THREE = window.THREE;
+    while (EWS3D.trenchesGrp.children.length) EWS3D.trenchesGrp.remove(EWS3D.trenchesGrp.children[0]);
+    var list = TRENCHES.concat(GLOBAL_TRENCHES);
+    var mat = new THREE.LineBasicMaterial({ color:0xff5d7a, transparent:true, opacity:0.65 });
+    list.forEach(function(tr){
+      var pts = tr.pts.map(function(p){ return ll2v3(THREE, p[1], p[0], EWS3D.R * 1.006); });
+      EWS3D.trenchesGrp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    });
+  }
+
+  function createTilePatch3D(THREE, z, tx, ty, img){
+    var n = Math.pow(2, z);
+    var lonW = tileLon(tx, z), lonE = tileLon(tx + 1, z);
+    var latN = tileLat(ty, z), latS = tileLat(ty + 1, z);
+    var phiStart = (lonW + 180) * Math.PI / 180;
+    var phiLen = (lonE - lonW) * Math.PI / 180;
+    var thetaStart = (90 - latN) * Math.PI / 180;
+    var thetaLen = (latN - latS) * Math.PI / 180;
+    var geo = new THREE.SphereGeometry(EWS3D.R * 1.0018, 10, 10, phiStart, phiLen, thetaStart, thetaLen);
+    var pos = geo.attributes.position;
+    var uv = geo.attributes.uv;
+    for (var i = 0; i < pos.count; i++){
+      var vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+      var r = Math.sqrt(vx*vx + vy*vy + vz*vz) || 1;
+      var lat = 90 - Math.acos(Math.max(-1, Math.min(1, vy / r))) * 180 / Math.PI;
+      var lr = Math.max(-85.05, Math.min(85.05, lat)) * Math.PI / 180;
+      var mercY = 0.5 - Math.log(Math.tan(Math.PI / 4 + lr / 2)) / (2 * Math.PI);
+      var v = Math.max(0, Math.min(1, (ty + 1) - mercY * n));
+      uv.setY(i, v);
+    }
+    uv.needsUpdate = true;
+    var tex = new THREE.Texture(img);
+    if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+    tex.minFilter = THREE.LinearFilter;
+    tex.needsUpdate = true;
+    var mat = new THREE.MeshBasicMaterial({
+      map: tex, transparent:true, opacity:0.96, depthWrite:false,
+      polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2
+    });
+    return new THREE.Mesh(geo, mat);
+  }
+
+  function refreshEws3DTiles(){
+    if (!EWS3D.inited || !EWS3D.tilesGrp || !window.THREE) return;
+    EWS3D.tilesGrp.visible = EWS3D.showTiles;
+    if (!EWS3D.showTiles) return;
+    var dist = EWS3D.camera.position.length();
+    var stEl = $('ews3dStatus');
+    if (dist > EWS3D.R * 2.35){
+      /* Zoom global: pakai NASA Blue Marble resolusi global, bersihkan tile HD jauh */
+      Object.keys(EWS3D.tileMeshes).forEach(function(k){
+        var m = EWS3D.tileMeshes[k];
+        if (m && m.parent) m.parent.remove(m);
+        if (m && m.geometry) m.geometry.dispose();
+        if (m && m.material){ if (m.material.map) m.material.map.dispose(); m.material.dispose(); }
+      });
+      EWS3D.tileMeshes = {}; EWS3D.tileKeys = [];
+      if (stEl) stEl.textContent = 'Satelit Global · Blue Marble 3D';
+      return;
+    }
+    var z = dist < EWS3D.R * 1.42 ? 5 : (dist < EWS3D.R * 1.78 ? 4 : 3);
+    var dir = EWS3D.camera.position.clone().normalize();
+    var camLat = 90 - Math.acos(Math.max(-1, Math.min(1, dir.y))) * 180 / Math.PI;
+    var camLon = Math.atan2(dir.z, -dir.x) * 180 / Math.PI - 180;
+    while (camLon < -180) camLon += 360;
+    while (camLon > 180) camLon -= 360;
+    var n = Math.pow(2, z);
+    var cx = lon2tileX(camLon, z), cy = lat2tileY(camLat, z);
+    var rad = z >= 5 ? 2 : 1;
+    var wanted = {};
+    for (var dx = -rad; dx <= rad; dx++){
+      for (var dy = -rad; dy <= rad; dy++){
+        var tx = ((cx + dx) % n + n) % n;
+        var ty = cy + dy;
+        if (ty < 0 || ty >= n) continue;
+        var key = z + '/' + tx + '/' + ty;
+        wanted[key] = true;
+        if (!EWS3D.tileMeshes[key]){
+          EWS3D.tileMeshes[key] = 'loading';
+          (function(k, tz, x0, y0){
+            var img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function(){
+              if (!EWS3D.inited || EWS3D.tileMeshes[k] !== 'loading') return;
+              var mesh = createTilePatch3D(window.THREE, tz, x0, y0, img);
+              EWS3D.tileMeshes[k] = mesh;
+              EWS3D.tileKeys.push(k);
+              EWS3D.tilesGrp.add(mesh);
+            };
+            img.onerror = function(){ delete EWS3D.tileMeshes[k]; };
+            img.src = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + tz + '/' + y0 + '/' + x0;
+          })(key, z, tx, ty);
+        }
+      }
+    }
+    /* Hapus tile lama di luar zoom/area agar memori tetap ringan */
+    Object.keys(EWS3D.tileMeshes).forEach(function(k){
+      if (!wanted[k] && k.indexOf(z + '/') !== 0){
+        var m = EWS3D.tileMeshes[k];
+        if (m && m !== 'loading'){
+          if (m.parent) m.parent.remove(m);
+          if (m.geometry) m.geometry.dispose();
+          if (m.material){ if (m.material.map) m.material.map.dispose(); m.material.dispose(); }
+        }
+        delete EWS3D.tileMeshes[k];
+      }
+    });
+    if (stEl) stEl.textContent = 'Satelit HD Esri (Z' + z + ')';
+  }
+
+  function rebuildEws3DMarkers(){
+    if (!EWS3D.inited || !EWS3D.markersGrp || !window.THREE) return;
+    var THREE = window.THREE;
+    while (EWS3D.markersGrp.children.length) EWS3D.markersGrp.remove(EWS3D.markersGrp.children[0]);
+    var items = [];
+    var seen = {};
+    if (STATE.layers.usgs){
+      scopedList(STATE.usgsEq).forEach(function(e){
+        if (e.tsunami && !STATE.layers.tsunami) return;
+        items.push({ ev:e, type:'eq', col:magColor(e.mag, e.tsunami), r:Math.max(0.22, (e.mag - 1.5) * 0.11) });
+      });
+    }
+    if (STATE.layers.bmkg){
+      var bmkgAll = (STATE.latestEq ? [STATE.latestEq] : []).concat(STATE.bmkgM5, STATE.bmkgFelt);
+      bmkgAll.forEach(function(e){
+        if (!e || seen[e.uid]) return; seen[e.uid] = 1;
+        if (e.tsunami && !STATE.layers.tsunami) return;
+        items.push({ ev:e, type:'eq', col:magColor(e.mag, e.tsunami), r:Math.max(0.28, (e.mag - 1.2) * 0.13) });
+      });
+    }
+    if (STATE.layers.volcano){
+      scopedList(STATE.volcanoes).forEach(function(v){
+        items.push({ ev:v, type:'vol', col:'#ff7a3d', r:0.42 });
+      });
+    }
+    if (STATE.layers.hazard){
+      scopedList(STATE.hazards).slice(0, 45).forEach(function(h){
+        items.push({ ev:h, type:'haz', col:h.color || '#a78bfa', r:0.32 });
+      });
+    }
+    var upVec = new THREE.Vector3(0, 1, 0);
+    items.forEach(function(it){
+      var ev = it.ev;
+      if (!isFinite(ev.lat) || !isFinite(ev.lon)) return;
+      var pos = ll2v3(THREE, ev.lat, ev.lon, EWS3D.R * 1.012);
+      var normal = pos.clone().normalize();
+      var g = new THREE.Group();
+      g.position.copy(pos);
+      g.quaternion.setFromUnitVectors(upVec, normal);
+      g.userData = { ev:ev, type:it.type, col:it.col, baseR:it.r, worldPos:pos };
+
+      var colInt = new THREE.Color(it.col);
+      if (it.type === 'vol'){
+        var cone = new THREE.Mesh(
+          new THREE.ConeGeometry(it.r * 0.85, it.r * 2.1, 10),
+          new THREE.MeshBasicMaterial({ color:colInt })
+        );
+        cone.position.y = it.r * 0.8;
+        g.add(cone);
+      } else {
+        var dot = new THREE.Mesh(
+          new THREE.SphereGeometry(it.r, 12, 12),
+          new THREE.MeshBasicMaterial({ color:colInt })
+        );
+        g.add(dot);
+      }
+      var ringGeo = new THREE.RingGeometry(it.r * 1.25, it.r * 1.65, 24);
+      ringGeo.rotateX(-Math.PI / 2);
+      var ringMat = new THREE.MeshBasicMaterial({ color:colInt, transparent:true, opacity:0.75, side:THREE.DoubleSide, depthWrite:false });
+      var ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.y = 0.04;
+      ring.userData.isPulse = true;
+      g.add(ring);
+      EWS3D.markersGrp.add(g);
+    });
+  }
+
+  async function initEws3D(){
+    if (EWS3D.inited){ resizeEws3D(); rebuildEws3DMarkers(); return; }
+    if (EWS3D.loading) return;
+    EWS3D.loading = true;
+    var host = $('ews3dHost');
+    if (host) host.innerHTML = '<div style="position:absolute;inset:0;display:grid;place-items:center;color:#93c5fd;font:700 12.5px var(--sans),sans-serif">Memuat Peta Satelit Bumi 3D Google Earth&hellip;</div>';
+    var THREE = (typeof window.mxEnsureThreeAndOrbit === 'function') ? await window.mxEnsureThreeAndOrbit() : window.THREE;
+    EWS3D.loading = false;
+    if (!THREE || !host){
+      if (host) host.innerHTML = '<div style="position:absolute;inset:0;display:grid;place-items:center;color:#fca5a5;font:700 12px var(--sans),sans-serif;padding:20px;text-align:center">WebGL 3D tidak tersedia — gunakan mode Satelit 2D.</div>';
+      return;
+    }
+    host.innerHTML = '';
+    var W = Math.max(host.clientWidth || 640, 240);
+    var H = Math.max(host.clientHeight || 420, 240);
+    var R = EWS3D.R;
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 1500);
+    var initDist = STATE.cfg.scope === 'global' ? R * 2.95 : R * 1.85;
+    camera.position.copy(ll2v3(THREE, STATE.cfg.scope === 'global' ? -2.4 : STATE.map.cLat, STATE.cfg.scope === 'global' ? 118.0 : STATE.map.cLon, initDist));
+
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' }); }
+    catch(e){ setMapMode('2d'); return; }
+    renderer.setSize(W, H);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+    host.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xa0bcd8, 1.05));
+    var sun = new THREE.DirectionalLight(0xfff7ea, 1.35);
+    sun.position.set(80, 40, 70);
+    scene.add(sun);
+    var fill = new THREE.DirectionalLight(0x4fc3f7, 0.55);
+    fill.position.set(-70, -30, -60);
+    scene.add(fill);
+
+    var earthMat = new THREE.MeshPhongMaterial({
+      map: makeProceduralWorldTex3D(THREE),
+      shininess: 16,
+      specular: new THREE.Color(0x285278)
+    });
+    var earth = new THREE.Mesh(new THREE.SphereGeometry(R, 72, 72), earthMat);
+    scene.add(earth);
+
+    var clouds = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 1.012, 56, 56),
+      new THREE.MeshPhongMaterial({ color:0xffffff, transparent:true, opacity:0.24, depthWrite:false })
+    );
+    scene.add(clouds);
+
+    var atmoMat = new THREE.ShaderMaterial({
+      uniforms: { glow: { value: new THREE.Color(0x5ec8ff) } },
+      vertexShader: 'varying float vI; void main(){ vec3 n = normalize(normalMatrix * normal); vI = pow(1.0 - abs(dot(n, vec3(0.0,0.0,1.0))), 3.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying float vI; uniform vec3 glow; void main(){ gl_FragColor = vec4(glow * vI, vI * 0.85); }',
+      blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent:true, depthWrite:false
+    });
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.11, 48, 48), atmoMat));
+
+    var sg = new THREE.BufferGeometry(), sa = [];
+    for (var i = 0; i < 1100; i++){
+      var sr = 260 + Math.random() * 440, st = Math.random() * 6.283, sp = Math.acos(2 * Math.random() - 1);
+      sa.push(sr * Math.sin(sp) * Math.cos(st), sr * Math.cos(sp), sr * Math.sin(sp) * Math.sin(st));
+    }
+    sg.setAttribute('position', new THREE.Float32BufferAttribute(sa, 3));
+    scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color:0xd8f0ff, size:1.25, transparent:true, opacity:0.8 })));
+
+    var tilesGrp = new THREE.Group(); scene.add(tilesGrp);
+    var trenchesGrp = new THREE.Group(); scene.add(trenchesGrp);
+    var markersGrp = new THREE.Group(); scene.add(markersGrp);
+
+    var loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+    var loadChain = function(urls, srgb, cb){
+      if (!urls.length) return;
+      loader.load(urls[0], function(tx){
+        if (srgb && THREE.sRGBEncoding) tx.encoding = THREE.sRGBEncoding;
+        cb(tx);
+      }, undefined, function(){ loadChain(urls.slice(1), srgb, cb); });
+    };
+    loadChain([
+      'https://unpkg.com/three-globe@2.45.5/example/img/earth-blue-marble.jpg',
+      'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_atmos_2048.jpg'
+    ], true, function(tx){ earthMat.map = tx; earthMat.needsUpdate = true; });
+    loadChain(['https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_specular_2048.jpg'], false, function(tx){
+      earthMat.specularMap = tx; earthMat.specular = new THREE.Color(0x4a739c); earthMat.shininess = 24; earthMat.needsUpdate = true;
+    });
+    loadChain([
+      'https://unpkg.com/three-globe@2.45.5/example/img/earth-topology.png',
+      'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_normal_2048.jpg'
+    ], false, function(tx){ earthMat.bumpMap = tx; earthMat.bumpScale = 0.45; earthMat.needsUpdate = true; });
+    loadChain(['https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_clouds_1024.png'], true, function(tx){
+      clouds.material.map = tx; clouds.material.opacity = 0.42; clouds.material.needsUpdate = true;
+    });
+
+    var controls = null;
+    if (THREE.OrbitControls){
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.065;
+      controls.enablePan = false;
+      controls.minDistance = R * 1.18;
+      controls.maxDistance = R * 4.5;
+      controls.rotateSpeed = 0.6;
+      controls.zoomSpeed = 0.85;
+      controls.autoRotate = false;
+      controls.autoRotateSpeed = 0.55;
+      controls.addEventListener('start', function(){ EWS3D.flyTarget = null; });
+    }
+
+    EWS3D.inited = true;
+    EWS3D.scene = scene; EWS3D.camera = camera; EWS3D.renderer = renderer; EWS3D.controls = controls;
+    EWS3D.earth = earth; EWS3D.clouds = clouds;
+    EWS3D.tilesGrp = tilesGrp; EWS3D.trenchesGrp = trenchesGrp; EWS3D.markersGrp = markersGrp;
+    EWS3D.hudCv = $('ews3dHud');
+    if (EWS3D.hudCv) EWS3D.hudCtx = EWS3D.hudCv.getContext('2d');
+    resizeEws3D();
+    updateEws3DTrenches();
+    rebuildEws3DMarkers();
+    refreshEws3DTiles();
+    setInterval(function(){ if (ewsMapMode === '3d') refreshEws3DTiles(); }, 900);
+  }
+
+  function resizeEws3D(){
+    if (!EWS3D.inited || !EWS3D.renderer) return;
+    var wrap = $('ewsCanvasWrap'); if (!wrap) return;
+    var r = wrap.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    EWS3D.camera.aspect = r.width / r.height;
+    EWS3D.camera.updateProjectionMatrix();
+    EWS3D.renderer.setSize(r.width, r.height);
+    if (EWS3D.hudCv){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      EWS3D.hudCv.width = Math.round(r.width * dpr);
+      EWS3D.hudCv.height = Math.round(r.height * dpr);
+      if (EWS3D.hudCtx) EWS3D.hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function drawEws3D(now){
+    if (!EWS3D.inited || ewsMapMode !== '3d' || !EWS3D.renderer) return;
+    var wrap = $('ewsCanvasWrap'); if (!wrap || wrap.offsetParent === null) return;
+    var t = now * 0.001;
+    var THREE = window.THREE;
+
+    /* Fly-to smooth camera animation */
+    if (EWS3D.flyTarget){
+      EWS3D.flyTarget.alpha += 0.06;
+      EWS3D.camera.position.lerp(EWS3D.flyTarget.vec, 0.1);
+      EWS3D.camera.position.setLength(EWS3D.camera.position.length());
+      if (EWS3D.flyTarget.alpha >= 1 || EWS3D.camera.position.distanceTo(EWS3D.flyTarget.vec) < 0.25){
+        EWS3D.camera.position.copy(EWS3D.flyTarget.vec);
+        EWS3D.flyTarget = null;
+      }
+    }
+    if (EWS3D.controls){
+      EWS3D.controls.autoRotate = EWS3D.spin && !EWS3D.flyTarget;
+      EWS3D.controls.update();
+    }
+    if (EWS3D.clouds){
+      EWS3D.clouds.visible = EWS3D.showClouds;
+      EWS3D.clouds.rotation.y += 0.00025;
+    }
+    if (EWS3D.trenchesGrp) EWS3D.trenchesGrp.visible = !!STATE.layers.trench;
+
+    /* Sync markers if data or layer changed */
+    var sig = [STATE.layers.bmkg, STATE.layers.usgs, STATE.layers.tsunami, STATE.layers.volcano, STATE.layers.hazard,
+      STATE.cfg.scope, STATE.usgsEq.length, STATE.bmkgM5.length, STATE.volcanoes.length, STATE.hazards.length,
+      STATE.latestEq ? STATE.latestEq.uid : ''].join('|');
+    if (sig !== EWS3D.lastMarkerSig){
+      EWS3D.lastMarkerSig = sig;
+      rebuildEws3DMarkers();
+    }
+
+    /* Animate 3D pulse rings */
+    EWS3D.markersGrp.children.forEach(function(g){
+      var ev = g.userData.ev;
+      var ring = g.children[1];
+      if (ring && ring.userData.isPulse){
+        var p = (t * 0.95 + (ev.lat || 0) * 0.4) % 1;
+        var sc = 1 + p * (ev.tsunami || (ev.mag >= 6) ? 2.8 : 1.9);
+        ring.scale.set(sc, 1, sc);
+        ring.material.opacity = (1 - p) * 0.85;
+      }
+    });
+
+    EWS3D.renderer.render(EWS3D.scene, EWS3D.camera);
+
+    /* 2D HUD projection overlay (labels, radar rings, click hit targets) */
+    var ctx = EWS3D.hudCtx, rect = wrap.getBoundingClientRect();
+    var w = rect.width, h = rect.height;
+    if (!ctx || w < 10 || h < 10) return;
+    ctx.clearRect(0, 0, w, h);
+
+    if (STATE.layers.sweep){
+      STATE.sweepAngle = (STATE.sweepAngle + 0.014) % (Math.PI * 2);
+      var rcx = w/2, rcy = h/2, rad = Math.min(w, h) * 0.44;
+      ctx.strokeStyle = 'rgba(56,232,255,.1)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(rcx, rcy, rad, 0, Math.PI*2); ctx.stroke();
+      ctx.save(); ctx.translate(rcx, rcy); ctx.rotate(STATE.sweepAngle);
+      ctx.strokeStyle = 'rgba(92,240,255,.32)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(rad, 0); ctx.stroke();
+      ctx.restore();
+    }
+
+    var camDir = EWS3D.camera.position.clone().normalize();
+    var hits = [];
+    EWS3D.markersGrp.children.forEach(function(g){
+      var wp = g.userData.worldPos;
+      var ev = g.userData.ev;
+      var dot = wp.clone().normalize().dot(camDir);
+      if (dot < 0.08) return;
+      var v = wp.clone().project(EWS3D.camera);
+      var sx = (v.x * 0.5 + 0.5) * w;
+      var sy = (-v.y * 0.5 + 0.5) * h;
+      if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) return;
+      hits.push({ ev:ev, x:sx, y:sy, r:14 });
+      var sel = STATE.selected && STATE.selected.uid === ev.uid;
+      if (sel){
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(sx, sy, 11, 0, Math.PI*2); ctx.stroke();
+      }
+      if ((ev.mag >= 5.0 || sel) && g.userData.type === 'eq'){
+        ctx.fillStyle = '#ffffff'; ctx.font = '800 9.5px Space Grotesk, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(fmtN(ev.mag, 1), sx, sy - 11);
+        ctx.textAlign = 'left';
+      }
+    });
+    EWS3D.hits = hits;
+    STATE.map.hits = hits;
+
+    /* City labels on front hemisphere */
+    var cityList = (EWS3D.camera.position.length() < EWS3D.R * 2.2) ? CITIES : GLOBAL_CITIES;
+    ctx.font = '600 9.5px Plus Jakarta Sans, sans-serif';
+    cityList.forEach(function(c){
+      var wp = ll2v3(THREE, c[2], c[1], EWS3D.R * 1.008);
+      if (wp.clone().normalize().dot(camDir) < 0.25) return;
+      var v = wp.project(EWS3D.camera);
+      var sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
+      if (sx < 10 || sx > w - 40 || sy < 15 || sy > h - 25) return;
+      ctx.fillStyle = 'rgba(220,244,255,.78)';
+      ctx.beginPath(); ctx.arc(sx, sy, 1.8, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(215,238,255,.75)';
+      ctx.fillText(c[0], sx + 4, sy + 3);
+    });
+
+    var zoomPct = Math.round((EWS3D.R * 2.95 / Math.max(EWS3D.R * 1.15, EWS3D.camera.position.length())) * 100);
+    ctx.fillStyle = 'rgba(200,235,255,.72)';
+    ctx.font = '700 9.5px Space Grotesk, sans-serif';
+    ctx.fillText('3D SATELIT · SCOPE: ' + (STATE.cfg.scope === 'global' ? 'GLOBAL' : 'INDONESIA') + ' · ZOOM ' + zoomPct + '% · TITIK: ' + hits.length, 10, 18);
+  }
+
+  /* ---------------- 2D Satellite World Map & Radar ---------------- */
   function drawRadar(now){
+    if (ewsMapMode === '3d'){ drawEws3D(now); return; }
     if (!radarCtx || !radarCv || radarCv.offsetParent === null) return;
     var w = radarW, h = radarH, ctx = radarCtx;
     var t = now * 0.001;
 
     // Ocean gradient backdrop
     var bg = ctx.createRadialGradient(w*0.5, h*0.48, 20, w*0.5, h*0.5, Math.max(w,h)*0.72);
-    bg.addColorStop(0, '#09223e');
-    bg.addColorStop(0.55, '#041226');
+    bg.addColorStop(0, '#07223f');
+    bg.addColorStop(0.55, '#031124');
     bg.addColorStop(1, '#020812');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
 
+    // Real NASA Blue Marble Satellite World Map background (with -360/0/+360 wrap)
+    var pCheck = proj(0, 0);
+    var pxPerDeg = pCheck[2];
+    if (satDayReady && satDayImg){
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      [-360, 0, 360].forEach(function(wOff){
+        var tl = proj(-180 + wOff, 90), br = proj(180 + wOff, -90);
+        if (br[0] > -10 && tl[0] < w + 10){
+          ctx.drawImage(satDayImg, tl[0], tl[1], br[0] - tl[0], br[1] - tl[1]);
+        }
+      });
+      ctx.restore();
+    }
+
+    // Esri World Imagery HD Satellite tiles when zoomed in
+    if (pxPerDeg >= 7){
+      var tz = Math.max(2, Math.min(7, Math.round(Math.log2(pxPerDeg * 360 / 256))));
+      var halfSpanLon = (w / pxPerDeg) / 2, halfSpanLat = (h / pxPerDeg) / 2;
+      var minLon = STATE.map.cLon - halfSpanLon, maxLon = STATE.map.cLon + halfSpanLon;
+      var minLat = Math.max(-82, STATE.map.cLat - halfSpanLat), maxLat = Math.min(82, STATE.map.cLat + halfSpanLat);
+      var x0 = lon2tileX(minLon, tz), x1 = lon2tileX(maxLon, tz);
+      var y0 = lat2tileY(maxLat, tz), y1 = lat2tileY(minLat, tz);
+      var nT = Math.pow(2, tz);
+      if ((x1 - x0 + 1) * (y1 - y0 + 1) <= 36){
+        ctx.save();
+        ctx.globalAlpha = 0.92;
+        for (var tx = x0; tx <= x1; tx++){
+          for (var ty = y0; ty <= y1; ty++){
+            if (ty < 0 || ty >= nT) continue;
+            var tImg = getSatTile2D(tz, tx, ty);
+            if (!tImg) continue;
+            var lw = tileLon(tx, tz), le = tileLon(tx + 1, tz);
+            var ln = tileLat(ty, tz), ls = tileLat(ty + 1, tz);
+            var pNW = proj(lw, ln), pSE = proj(le, ls);
+            ctx.drawImage(tImg, pNW[0], pNW[1], pSE[0] - pNW[0] + 0.6, pSE[1] - pNW[1] + 0.6);
+          }
+        }
+        ctx.restore();
+      }
+    }
+
+    // Subtle radar atmosphere tint over satellite imagery for crisp marker readability
+    ctx.fillStyle = satDayReady ? 'rgba(3, 10, 22, 0.30)' : 'rgba(3, 10, 22, 0.08)';
+    ctx.fillRect(0, 0, w, h);
+
     // Subtle graticule
     var step = STATE.cfg.scope === 'global' ? 30 : 5;
-    ctx.strokeStyle = 'rgba(110,185,245,.085)'; ctx.lineWidth = 1;
-    ctx.font = '600 9.5px Space Grotesk, sans-serif'; ctx.fillStyle = 'rgba(150,195,235,.42)';
+    ctx.strokeStyle = 'rgba(110,185,245,.11)'; ctx.lineWidth = 1;
+    ctx.font = '600 9.5px Space Grotesk, sans-serif'; ctx.fillStyle = 'rgba(180,218,255,.52)';
     for (var lo = -180; lo <= 180; lo += step){
       var p = proj(lo, 0);
       if (p[0] > -20 && p[0] < w+20){
@@ -9728,9 +10870,28 @@ if(document.readyState!=='loading') initMusic();
       }
     }
 
+    // World Continents vector coastlines (always visible in Global mode & offline fallback)
+    if (STATE.cfg.scope === 'global' || !satDayReady){
+      ctx.fillStyle = satDayReady ? 'rgba(20, 56, 92, 0.14)' : 'rgba(22, 66, 106, 0.72)';
+      ctx.strokeStyle = satDayReady ? 'rgba(88, 224, 255, 0.34)' : 'rgba(72, 214, 255, 0.48)';
+      ctx.lineWidth = 1.0;
+      [-360, 0, 360].forEach(function(wOff){
+        if (wOff !== 0 && STATE.cfg.scope !== 'global') return;
+        for (var wi = 0; wi < WORLD_COAST.length; wi++){
+          var wpoly = WORLD_COAST[wi];
+          ctx.beginPath();
+          for (var wk = 0; wk < wpoly.length; wk += 2){
+            var wcp = proj(wpoly[wk] + wOff, wpoly[wk+1]);
+            if (wk === 0) ctx.moveTo(wcp[0], wcp[1]); else ctx.lineTo(wcp[0], wcp[1]);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+      });
+    }
+
     // Coastlines (Natural Earth 50m accurate Indonesia archipelago)
-    ctx.fillStyle = 'rgba(20, 56, 92, 0.72)';
-    ctx.strokeStyle = 'rgba(72, 214, 255, 0.42)';
+    ctx.fillStyle = satDayReady ? 'rgba(20, 56, 92, 0.16)' : 'rgba(20, 56, 92, 0.72)';
+    ctx.strokeStyle = satDayReady ? 'rgba(92, 232, 255, 0.42)' : 'rgba(72, 214, 255, 0.48)';
     ctx.lineWidth = 1.1;
     for (var ci = 0; ci < COAST.length; ci++){
       var poly = COAST[ci];
@@ -9742,13 +10903,14 @@ if(document.readyState!=='loading') initMusic();
       ctx.closePath(); ctx.fill(); ctx.stroke();
     }
 
-    // Tectonic subduction trenches
+    // Tectonic subduction trenches (Indonesia + Global Ring of Fire)
     if (STATE.layers.trench){
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 96, 118, 0.55)';
+      ctx.strokeStyle = 'rgba(255, 96, 118, 0.65)';
       ctx.lineWidth = 1.8;
       ctx.setLineDash([6, 5]);
-      TRENCHES.forEach(function(tr){
+      var allTr = (STATE.cfg.scope === 'global') ? TRENCHES.concat(GLOBAL_TRENCHES) : TRENCHES;
+      allTr.forEach(function(tr){
         ctx.beginPath();
         tr.pts.forEach(function(pt, idx){
           var tp = proj(pt[0], pt[1]);
@@ -9761,19 +10923,18 @@ if(document.readyState!=='loading') initMusic();
     }
 
     // City pins
-    if (STATE.cfg.scope === 'indo' || STATE.map.zoom >= 2){
-      ctx.font = '600 9.5px Plus Jakarta Sans, sans-serif';
-      CITIES.forEach(function(c){
-        var cp = proj(c[1], c[2]);
-        if (cp[0] < 0 || cp[0] > w || cp[1] < 0 || cp[1] > h) return;
-        ctx.fillStyle = 'rgba(220,242,255,.55)';
-        ctx.beginPath(); ctx.arc(cp[0], cp[1], 1.7, 0, Math.PI*2); ctx.fill();
-        if (STATE.map.zoom >= 1.35 || ['Jakarta','Surabaya','Makassar','Medan','Jayapura','Balikpapan','Denpasar'].indexOf(c[0]) >= 0){
-          ctx.fillStyle = 'rgba(200,228,255,.52)';
-          ctx.fillText(c[0], cp[0] + 4, cp[1] + 3);
-        }
-      });
-    }
+    var cityDrawList = (STATE.cfg.scope === 'global' && STATE.map.zoom < 2) ? GLOBAL_CITIES : CITIES;
+    ctx.font = '600 9.5px Plus Jakarta Sans, sans-serif';
+    cityDrawList.forEach(function(c){
+      var cp = proj(c[1], c[2]);
+      if (cp[0] < 0 || cp[0] > w || cp[1] < 0 || cp[1] > h) return;
+      ctx.fillStyle = 'rgba(230,248,255,.72)';
+      ctx.beginPath(); ctx.arc(cp[0], cp[1], 1.8, 0, Math.PI*2); ctx.fill();
+      if (STATE.cfg.scope === 'global' || STATE.map.zoom >= 1.35 || ['Jakarta','Surabaya','Makassar','Medan','Jayapura','Balikpapan','Denpasar'].indexOf(c[0]) >= 0){
+        ctx.fillStyle = 'rgba(220,240,255,.78)';
+        ctx.fillText(c[0], cp[0] + 4, cp[1] + 3);
+      }
+    });
 
     // Sweeping Radar Beam
     if (STATE.layers.sweep){
@@ -9890,9 +11051,9 @@ if(document.readyState!=='loading') initMusic();
     STATE.map.hits = hits;
 
     // Corner HUD telemetry
-    ctx.fillStyle = 'rgba(200,235,255,.62)';
+    ctx.fillStyle = 'rgba(200,235,255,.72)';
     ctx.font = '700 9.5px Space Grotesk, sans-serif';
-    ctx.fillText('SCOPE: ' + (STATE.cfg.scope === 'global' ? 'GLOBAL' : 'INDONESIA') + ' · ZOOM ' + STATE.map.zoom.toFixed(1) + 'x · TITIK: ' + hits.length, 10, 18);
+    ctx.fillText('SATELIT 2D · SCOPE: ' + (STATE.cfg.scope === 'global' ? 'GLOBAL' : 'INDONESIA') + ' · ZOOM ' + STATE.map.zoom.toFixed(1) + 'x · TITIK: ' + hits.length, 10, 18);
   }
 
   /* ---------------- Canvas: Live Seismograph Trace ---------------- */
@@ -10082,9 +11243,32 @@ if(document.readyState!=='loading') initMusic();
     });
     qsa('[data-ews-scope]').forEach(function(b){
       b.addEventListener('click', function(){
-        STATE.cfg.scope = b.dataset.ewsScope; saveCfg(); resetMapView(); renderAll();
-        toastE(STATE.cfg.scope === 'global' ? 'Cakupan peta: Global' : 'Cakupan peta: Indonesia');
+        STATE.cfg.scope = b.dataset.ewsScope; saveCfg();
+        if (STATE.cfg.scope === 'global'){
+          setMapMode('3d');
+        }
+        resetMapView(); renderAll();
+        if (ewsMapMode === '3d') rebuildEws3DMarkers();
+        toastE(STATE.cfg.scope === 'global' ? 'Mode Global · Bumi Satelit 3D Realistis' : 'Cakupan peta: Indonesia');
       });
+    });
+    if ($('ewsMode2d')) $('ewsMode2d').addEventListener('click', function(){ setMapMode('2d'); toastE('Mode Peta Satelit 2D aktif'); });
+    if ($('ewsMode3d')) $('ewsMode3d').addEventListener('click', function(){ setMapMode('3d'); toastE('Mode Bumi Satelit 3D Realistis aktif'); });
+    if ($('ewsMapFs')) $('ewsMapFs').addEventListener('click', function(){
+      var card = qs('.ewsMapCard'); if (!card) return;
+      if (document.fullscreenElement) document.exitFullscreen().catch(function(){});
+      else if (card.requestFullscreen) card.requestFullscreen().catch(function(){});
+      setTimeout(function(){ resizeRadar(); resizeEws3D(); }, 220);
+    });
+    if ($('ews3dSpin')) $('ews3dSpin').addEventListener('click', function(){
+      EWS3D.spin = !EWS3D.spin; this.classList.toggle('on', EWS3D.spin);
+    });
+    if ($('ews3dClouds')) $('ews3dClouds').addEventListener('click', function(){
+      EWS3D.showClouds = !EWS3D.showClouds; this.classList.toggle('on', EWS3D.showClouds);
+    });
+    if ($('ews3dTiles')) $('ews3dTiles').addEventListener('click', function(){
+      EWS3D.showTiles = !EWS3D.showTiles; this.classList.toggle('on', EWS3D.showTiles);
+      refreshEws3DTiles();
     });
     if ($('ewsQuickTest')) $('ewsQuickTest').addEventListener('click', function(){ testAlarm('gempa'); });
     if ($('ewsAskAi')) $('ewsAskAi').addEventListener('click', function(){
@@ -10120,17 +11304,39 @@ if(document.readyState!=='loading') initMusic();
       b.addEventListener('click', function(){
         var k = b.dataset.layer; STATE.layers[k] = !STATE.layers[k];
         b.classList.toggle('on', STATE.layers[k]);
+        if (ewsMapMode === '3d') rebuildEws3DMarkers();
       });
     });
-    if ($('ewsZin')) $('ewsZin').addEventListener('click', function(){ STATE.map.zoom = Math.min(8, STATE.map.zoom * 1.35); });
-    if ($('ewsZout')) $('ewsZout').addEventListener('click', function(){ STATE.map.zoom = Math.max(0.7, STATE.map.zoom / 1.35); });
+    if ($('ewsZin')) $('ewsZin').addEventListener('click', function(){
+      if (ewsMapMode === '3d' && EWS3D.camera){
+        EWS3D.camera.position.setLength(Math.max(EWS3D.R * 1.18, EWS3D.camera.position.length() * 0.78));
+        if (EWS3D.controls) EWS3D.controls.update();
+        refreshEws3DTiles();
+      } else {
+        STATE.map.zoom = Math.min(18, STATE.map.zoom * 1.35);
+      }
+    });
+    if ($('ewsZout')) $('ewsZout').addEventListener('click', function(){
+      if (ewsMapMode === '3d' && EWS3D.camera){
+        EWS3D.camera.position.setLength(Math.min(EWS3D.R * 4.5, EWS3D.camera.position.length() * 1.28));
+        if (EWS3D.controls) EWS3D.controls.update();
+        refreshEws3DTiles();
+      } else {
+        STATE.map.zoom = Math.max(0.7, STATE.map.zoom / 1.35);
+      }
+    });
     if ($('ewsZrst')) $('ewsZrst').addEventListener('click', resetMapView);
 
-    // Canvas drag / wheel / hover / click
+    // Canvas drag / wheel / hover / click (2D + 3D)
     var wrap = $('ewsCanvasWrap'), tt = $('ewsTooltip');
     if (wrap){
-      var moved = false;
+      var moved = false, down3dX = 0, down3dY = 0;
       wrap.addEventListener('pointerdown', function(e){
+        if (e.target && e.target.closest && e.target.closest('#ews3dCtrl')) return;
+        if (ewsMapMode === '3d'){
+          down3dX = e.clientX; down3dY = e.clientY;
+          return;
+        }
         STATE.map.drag = true; moved = false;
         STATE.map.sx = e.clientX; STATE.map.sy = e.clientY;
         STATE.map.slon = STATE.map.cLon; STATE.map.slat = STATE.map.cLat;
@@ -10140,7 +11346,7 @@ if(document.readyState!=='loading') initMusic();
       wrap.addEventListener('pointermove', function(e){
         var rect = wrap.getBoundingClientRect();
         var mx = e.clientX - rect.left, my = e.clientY - rect.top;
-        if (STATE.map.drag){
+        if (STATE.map.drag && ewsMapMode !== '3d'){
           var dx = e.clientX - STATE.map.sx, dy = e.clientY - STATE.map.sy;
           if (Math.hypot(dx, dy) > 4) moved = true;
           var d = unproj(dx, dy);
@@ -10161,13 +11367,28 @@ if(document.readyState!=='loading') initMusic();
           tt.style.left = Math.min(rect.width - 210, Math.max(8, mx + 12)) + 'px';
           tt.style.top = Math.max(8, my - 46) + 'px';
           tt.classList.add('on');
-          wrap.style.cursor = 'pointer';
+          if (ewsMapMode !== '3d') wrap.style.cursor = 'pointer';
         } else if (tt){
           tt.classList.remove('on');
-          wrap.style.cursor = STATE.map.drag ? 'grabbing' : 'grab';
+          if (ewsMapMode !== '3d') wrap.style.cursor = STATE.map.drag ? 'grabbing' : 'grab';
         }
       });
       var endDrag = function(e){
+        if (ewsMapMode === '3d'){
+          if (e.target && e.target.closest && e.target.closest('#ews3dCtrl')) return;
+          if (Math.hypot(e.clientX - down3dX, e.clientY - down3dY) < 6){
+            var rect3 = wrap.getBoundingClientRect();
+            var mx3 = e.clientX - rect3.left, my3 = e.clientY - rect3.top;
+            for (var j = STATE.map.hits.length - 1; j >= 0; j--){
+              var h3 = STATE.map.hits[j];
+              if (Math.hypot(mx3 - h3.x, my3 - h3.y) <= h3.r){
+                STATE.selected = h3.ev; renderInspector();
+                break;
+              }
+            }
+          }
+          return;
+        }
         if (STATE.map.drag && !moved){
           var rect = wrap.getBoundingClientRect();
           var mx = e.clientX - rect.left, my = e.clientY - rect.top;
@@ -10184,8 +11405,9 @@ if(document.readyState!=='loading') initMusic();
       wrap.addEventListener('pointerup', endDrag);
       wrap.addEventListener('pointercancel', endDrag);
       wrap.addEventListener('wheel', function(e){
+        if (ewsMapMode === '3d') return;
         e.preventDefault();
-        STATE.map.zoom = Math.max(0.7, Math.min(8, STATE.map.zoom * (e.deltaY < 0 ? 1.15 : 0.87)));
+        STATE.map.zoom = Math.max(0.7, Math.min(18, STATE.map.zoom * (e.deltaY < 0 ? 1.15 : 0.87)));
       }, { passive:false });
     }
 
@@ -10263,9 +11485,10 @@ if(document.readyState!=='loading') initMusic();
     // Resize observers when tab becomes visible
     document.addEventListener('click', function(e){
       var t = e.target.closest && e.target.closest('.tab[data-tab="gempa"]');
-      if (t) setTimeout(function(){ resizeRadar(); drawTrendChart(); }, 220);
+      if (t) setTimeout(function(){ resizeRadar(); resizeEws3D(); drawTrendChart(); }, 220);
     }, true);
-    window.addEventListener('resize', function(){ resizeRadar(); drawTrendChart(); });
+    window.addEventListener('resize', function(){ resizeRadar(); resizeEws3D(); drawTrendChart(); });
+    document.addEventListener('fullscreenchange', function(){ setTimeout(function(){ resizeRadar(); resizeEws3D(); }, 120); });
   }
 
   /* Expose global API for Chatbot & cross-module integration */
@@ -10280,6 +11503,7 @@ if(document.readyState!=='loading') initMusic();
     stopAlarm: stopAlarm,
     testAlarm: testAlarm,
     openTab: openGempaTab,
+    setMapMode: setMapMode,
     summaryEqHTML: summaryEqHTML,
     summaryTsunamiHTML: summaryTsunamiHTML,
     summaryHazardHTML: summaryHazardHTML,
@@ -10292,6 +11516,8 @@ if(document.readyState!=='loading') initMusic();
     syncCfgUI();
     renderAll();
     resizeRadar();
+    if (STATE.cfg.scope === 'global') setMapMode('3d');
+    var sp = $('ews3dSpin'); if (sp) sp.classList.toggle('on', EWS3D.spin);
     requestAnimationFrame(animLoop);
     startAutoTimer();
     setTimeout(function(){ refreshAll(false); }, 850);
