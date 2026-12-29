@@ -1306,6 +1306,7 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
     <div class="hudChip hijri" id="hudHijri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><b>&mdash;</b></div>
     <div class="hudChip time" id="hudTime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><b>--:--:--</b></div>
   </div>
+  <button id="ewsChip" type="button" title="Radar Gempa &amp; EWS Bencana Live (BMKG)"><span class="dot"></span><span class="lbl">EWS</span><span class="mag" id="ewsChipMag">BMKG</span></button>
   <button id="secChip" title="Cyber Guard HUD - status proteksi konten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4.5"/></svg><span class="lbl">Proteksi</span><span class="n" id="secChipN">0</span></button>
   <button class="qxBtn" id="qxBtn" type="button" aria-pressed="true" title="Animasi Quantum Partikel: AKTIF · klik untuk mematikan" aria-label="Animasi Quantum Partikel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-60 12 12)"/></svg><i class="qState" aria-hidden="true"></i></button>
   <button class="fsBtn" id="fsBtn" title="Tampilkan layar penuh" aria-label="Tampilkan layar penuh" aria-pressed="false"><svg class="icMax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg><svg class="icMin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4a2 2 0 0 1-2 2H3M15 3v4a2 2 0 0 0 2 2h4M21 15h-4a2 2 0 0 0-2 2v4M3 15h4a2 2 0 0 1 2 2v4"/></svg></button>
@@ -1371,6 +1372,8 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>Kontak</button>
       <button class="tab" data-tab="cuaca">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Radar Cuaca</button>
+      <button class="tab tab-ews" data-tab="gempa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l2.5-7 4 14 3-9 2 2H22"/></svg>Radar Gempa &amp; EWS<i class="tabGempaDot" id="tabGempaDot" aria-hidden="true"></i></button>
     </nav>
   </div>
 
@@ -1482,6 +1485,521 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
         </div>
       </div>
 </article>
+
+    <!-- ============ RADAR GEMPA & EWS BENCANA ============ -->
+    <article class="panel" data-panel="gempa">
+      <!-- HERO HEADER -->
+      <div class="ewsGlass ewsHero reveal">
+        <div style="flex:1 1 320px;min-width:0">
+          <div class="ewsKick"><span class="pulseDot"></span>LIVE MULTI-HAZARD RADAR &middot; BMKG &middot; USGS &middot; NASA EONET</div>
+          <h2 class="ewsTitle">Radar Gempa &amp; <em>EWS Bencana</em></h2>
+          <p class="ewsSub">Pemantauan otomatis real-time gempa bumi Indonesia dari <b>BMKG Live API</b>, peringatan dini <b>Tsunami (EWS)</b>, <b>erupsi gunung api</b>, serta bencana hidrometeorologi lainnya lengkap dengan animasi radar, alarm suara ON/OFF, histori pencatatan lokal, panduan di layar, dan integrasi Chatbot AI.</p>
+        </div>
+        <div class="ewsKpis">
+          <div class="ewsKpi"><b id="ewsKpiMag">&mdash;</b><span>Gempa Terbaru</span></div>
+          <div class="ewsKpi"><b id="ewsKpiTsu" class="ok">AMAN</b><span>EWS Tsunami</span></div>
+          <div class="ewsKpi"><b id="ewsKpiVol" class="warn">0</b><span>Gunung Erupsi</span></div>
+          <div class="ewsKpi"><b id="ewsKpiHaz">0</b><span>Bencana Lain</span></div>
+        </div>
+      </div>
+
+      <!-- GLASS CONTROL TOOLBAR -->
+      <div class="ewsGlass ewsCtrl reveal">
+        <div class="ewsCtrlRow">
+          <button type="button" class="ewsBtn alarmOn" id="ewsAlarmBtn" aria-pressed="true" title="Aktifkan / matikan alarm peringatan suara & visual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="ewsAlarmLbl">Alarm: ON</span>
+          </button>
+          <button type="button" class="ewsBtn prim" id="ewsRefreshBtn" title="Ambil data terbaru sekarang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Update Sekarang</span>
+          </button>
+          <select id="ewsIntervalSel" class="ewsSelect" aria-label="Interval pembaruan otomatis" title="Interval update otomatis">
+            <option value="15">Auto: 15 dtk</option>
+            <option value="30" selected>Auto: 30 dtk</option>
+            <option value="60">Auto: 60 dtk</option>
+            <option value="300">Auto: 5 mnt</option>
+            <option value="0">Auto: Jeda</option>
+          </select>
+          <div class="ewsSeg" role="group" aria-label="Cakupan wilayah">
+            <button type="button" data-ews-scope="indo" class="on">Indonesia</button>
+            <button type="button" data-ews-scope="global">Global</button>
+          </div>
+          <button type="button" class="ewsBtn" id="ewsQuickTest" title="Uji bunyi & tampilan alarm simulasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+            <span>Uji Alarm</span>
+          </button>
+          <button type="button" class="ewsBtn" id="ewsAskAi" title="Tanya Asisten AI tentang gempa & bencana terkini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M9 12h6"/></svg>
+            <span>Tanya AI</span>
+          </button>
+        </div>
+        <div class="ewsMetaBar">
+          <span class="ewsSrcPill" id="srcBmkg"><i></i>BMKG Live</span>
+          <span class="ewsSrcPill" id="srcUsgs"><i></i>USGS Feed</span>
+          <span class="ewsSrcPill" id="srcEonet"><i></i>NASA EONET</span>
+          <span id="ewsSyncTxt">Menyiapkan koneksi data live&hellip;</span>
+          <div class="ewsCountWrap">
+            <span id="ewsCountLbl">Sinkron otomatis</span>
+            <span class="ewsProgress"><i id="ewsCountBar"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-MENU NAVIGATION -->
+      <nav class="ewsGlass ewsSubNav reveal" aria-label="Menu Radar Gempa dan EWS">
+        <button type="button" class="ewsSubBtn on" data-ews-view="radar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-4"/></svg>Ringkasan &amp; Radar
+        </button>
+        <button type="button" class="ewsSubBtn" data-ews-view="gempa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l2.5-7 4 14 3-9 2 2H22"/></svg>Gempa BMKG
+        </button>
+        <button type="button" class="ewsSubBtn" data-ews-view="tsunami">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0M4 7c3-2 6-2 9 0"/></svg>EWS Tsunami
+        </button>
+        <button type="button" class="ewsSubBtn" data-ews-view="bencana">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 16H3L12 3Z"/><path d="M12 9v4M12 16h.01"/></svg>Gunung &amp; Bencana
+        </button>
+        <button type="button" class="ewsSubBtn" data-ews-view="histori">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Histori &amp; Alarm
+        </button>
+        <button type="button" class="ewsSubBtn" data-ews-view="panduan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2.9-1.2 1.8M12 17h.01"/></svg>Panduan &amp; Penjelasan
+        </button>
+      </nav>
+
+      <!-- ================= VIEW 1: RINGKASAN & RADAR ================= -->
+      <div class="ewsView on" data-ews-panel="radar">
+        <div class="ewsIntro">
+          <span class="ic">i</span>
+          <div><b>Peta Radar Seismik &amp; Multi-Bencana Interaktif:</b> Menampilkan sapuan radar real-time di atas garis pantai Kepulauan Indonesia dan zona subduksi (Ring of Fire). Gelombang berdenyut menandakan episentrum gempa (ukuran &amp; warna sesuai magnitudo), segitiga api menandakan gunung erupsi aktif, dan ikon lain menampilkan badai/banjir/karhutla. <b>Geser peta, scroll/zoom, lalu klik titik mana saja</b> untuk melihat detail, jarak dari kota referensi Anda, dan analisis AI.</div>
+        </div>
+
+        <div class="ewsStatusStrip">
+          <div class="ewsGlass ewsSC ok" id="scTsunami" data-ews-jump="tsunami">
+            <div class="hd"><span>EWS Tsunami</span><span class="ewsBadge ok" id="scTsuBadge">NORMAL</span></div>
+            <div class="val" id="scTsuVal">AMAN</div>
+            <div class="desc" id="scTsuDesc">Memeriksa potensi tsunami BMKG &amp; sensor laut&hellip;</div>
+          </div>
+          <div class="ewsGlass ewsSC" id="scGempa" data-ews-jump="gempa">
+            <div class="hd"><span>Gempa Terbaru BMKG</span><span class="ewsBadge cyan" id="scEqBadge">LIVE</span></div>
+            <div class="val" id="scEqVal">&mdash;</div>
+            <div class="desc" id="scEqDesc">Memuat data autogempa BMKG&hellip;</div>
+          </div>
+          <div class="ewsGlass ewsSC warn" id="scVol" data-ews-jump="bencana">
+            <div class="hd"><span>Gunung Erupsi</span><span class="ewsBadge warn" id="scVolBadge">EONET</span></div>
+            <div class="val" id="scVolVal">0 Aktif</div>
+            <div class="desc" id="scVolDesc">Memindai deteksi erupsi satelit&hellip;</div>
+          </div>
+          <div class="ewsGlass ewsSC" id="scOther" data-ews-jump="bencana">
+            <div class="hd"><span>Bencana Lainnya</span><span class="ewsBadge" id="scOthBadge">MULTI</span></div>
+            <div class="val" id="scOthVal">0 Kejadian</div>
+            <div class="desc" id="scOthDesc">Badai, banjir, longsor, karhutla &amp; kekeringan&hellip;</div>
+          </div>
+        </div>
+
+        <div class="ewsRadarGrid">
+          <div class="ewsGlass ewsMapCard">
+            <div class="ewsMapTools">
+              <div class="ewsLayers" id="ewsLayers">
+                <button type="button" class="ewsLayBtn on" data-layer="bmkg">BMKG</button>
+                <button type="button" class="ewsLayBtn on" data-layer="usgs">USGS</button>
+                <button type="button" class="ewsLayBtn on tsu" data-layer="tsunami">Tsunami Risk</button>
+                <button type="button" class="ewsLayBtn on vol" data-layer="volcano">Gunung</button>
+                <button type="button" class="ewsLayBtn on haz" data-layer="hazard">Bencana Lain</button>
+                <button type="button" class="ewsLayBtn on" data-layer="trench">Lempeng</button>
+                <button type="button" class="ewsLayBtn on" data-layer="sweep">Sapuan Radar</button>
+              </div>
+              <div class="ewsZoom">
+                <button type="button" id="ewsZin" aria-label="Perbesar peta">+</button>
+                <button type="button" id="ewsZout" aria-label="Perkecil peta">&minus;</button>
+                <button type="button" id="ewsZrst" class="rst" title="Reset ke seluruh Indonesia">Reset</button>
+              </div>
+            </div>
+            <div class="ewsCanvasWrap" id="ewsCanvasWrap">
+              <canvas id="ewsRadarCanvas" aria-label="Peta Radar Gempa dan Bencana Indonesia"></canvas>
+              <div class="ewsTooltip" id="ewsTooltip"></div>
+            </div>
+            <div class="ewsMapLegend">
+              <div class="ewsLegItems">
+                <span><i style="background:#38e8ff"></i>M &lt; 4,0</span>
+                <span><i style="background:#7cf9b0"></i>M 4,0&ndash;4,9</span>
+                <span><i style="background:#ffce6b"></i>M 5,0&ndash;5,9</span>
+                <span><i style="background:#ff4b6e"></i>M &ge; 6,0 / Tsunami</span>
+                <span><i style="background:#ff7a3d;border-radius:2px;transform:rotate(45deg)"></i>Gunung Erupsi</span>
+                <span><i style="background:#a78bfa"></i>Bencana Lain</span>
+              </div>
+              <span id="ewsMapHint">Klik titik pada peta untuk inspeksi detail</span>
+            </div>
+          </div>
+
+          <aside class="ewsSide">
+            <div class="ewsGlass ewsInspect" id="ewsInspect">
+              <div class="ewsInspHead">
+                <div class="ewsMagBig" id="inspMag">&mdash;<small>MAG</small></div>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px">
+                    <span class="ewsBadge cyan" id="inspType">MENUNGGU</span>
+                    <span class="ewsBadge" id="inspAlert">NORMAL</span>
+                  </div>
+                  <h3 class="ewsInspTitle" id="inspTitle">Menyiapkan data radar BMKG&hellip;</h3>
+                  <div class="ewsInspSub" id="inspTime">&mdash;</div>
+                </div>
+              </div>
+              <div class="ewsKvGrid" id="inspKv">
+                <div class="ewsKv"><span>Koordinat</span><b>&mdash;</b></div>
+                <div class="ewsKv"><span>Kedalaman</span><b>&mdash;</b></div>
+                <div class="ewsKv"><span>Jarak Referensi</span><b>&mdash;</b></div>
+                <div class="ewsKv"><span>Sumber</span><b>&mdash;</b></div>
+              </div>
+              <div class="ewsMmiRow" id="inspMmi"></div>
+              <div id="inspNote" style="margin-top:9px;font-size:11.5px;color:#b8cde6;line-height:1.5">Data akan otomatis diperbarui sesuai interval pilihan Anda.</div>
+              <div class="ewsInspAct">
+                <button type="button" class="ewsBtn" id="inspCenterBtn">Pusatkan</button>
+                <button type="button" class="ewsBtn prim" id="inspAskBtn">Analisis AI</button>
+                <a class="ewsBtn" id="inspLink" href="https://www.bmkg.go.id/gempabumi/gempabumi-dirasakan" target="_blank" rel="noopener">Sumber &#8599;</a>
+              </div>
+            </div>
+
+            <div class="ewsGlass ewsSeismoCard">
+              <div class="ewsSeismoHead">
+                <b>Seismograf Simulasi Live</b>
+                <span id="ewsSeismoStat">Gelombang P/S &middot; Siaga</span>
+              </div>
+              <canvas id="ewsSeismo"></canvas>
+              <div style="font-size:10px;color:#8aa4c2;margin-top:6px;line-height:1.45">Visualisasi gelombang seismik yang merespons amplitudo gempa terpilih (dan melonjak saat alarm aktif). Bukan pembacaan akselerograf lokal.</div>
+            </div>
+          </aside>
+        </div>
+
+        <div style="margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <b style="font:700 11.5px var(--display);letter-spacing:.12em;color:var(--cyan);text-transform:uppercase">Kejadian Terbaru (Lintas Bencana)</b>
+          <span style="font-size:11px;color:#8fa8c8">Klik kartu untuk memfokuskan peta radar</span>
+        </div>
+        <div class="ewsQuickFeed" id="ewsQuickFeed"></div>
+      </div>
+
+      <!-- ================= VIEW 2: GEMPA BMKG ================= -->
+      <div class="ewsView" data-ews-panel="gempa">
+        <div class="ewsIntro">
+          <span class="ic">i</span>
+          <div><b>Data Resmi Gempa Bumi BMKG:</b> Diambil langsung dari endpoint publik BMKG (<code>autogempa</code>, <code>15 M 5.0+</code>, dan <code>15 Dirasakan</code>) serta cadangan <b>USGS</b>. Kedalaman <b>&lt;70 km</b> disebut dangkal (umumnya lebih terasa di permukaan), <b>70&ndash;300 km</b> menengah, dan <b>&gt;300 km</b> dalam. Klik baris tabel untuk menyorot episentrum di Radar.</div>
+        </div>
+
+        <div class="ewsGlass ewsSpotlight">
+          <div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="ewsBadge cyan">AUTOGEMPA BMKG</span>
+              <span class="ewsBadge ok" id="spotTsuBadge">Memeriksa tsunami&hellip;</span>
+            </div>
+            <h3 id="spotTitle" style="font:800 clamp(20px,2.4vw,26px)/1.2 var(--display);color:#fff;margin:0 0 6px">&mdash;</h3>
+            <p id="spotSub" style="font-size:12.5px;color:#b8cde6;margin:0 0 12px">&mdash;</p>
+            <div class="ewsKvGrid" id="spotKv"></div>
+            <div class="ewsMmiRow" id="spotMmi"></div>
+          </div>
+          <div class="ewsShakeBox" id="ewsShakeBox">
+            <img id="ewsShakeImg" alt="Shakemap BMKG" style="display:none" referrerpolicy="no-referrer" />
+            <canvas id="ewsShakeCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="ewsGlass ewsFilterBar">
+          <input type="search" id="eqSearch" class="ewsInput" placeholder="Cari wilayah, provinsi, atau skala MMI&hellip;" autocomplete="off" />
+          <select id="eqFeedSel" class="ewsSelect" aria-label="Pilih daftar gempa">
+            <option value="m5">BMKG 15 Gempa M 5.0+</option>
+            <option value="dirasakan">BMKG 15 Gempa Dirasakan (MMI)</option>
+            <option value="usgs">USGS Ring of Fire (7 Hari)</option>
+            <option value="all">Gabungan Semua</option>
+          </select>
+          <select id="eqMagSel" class="ewsSelect" aria-label="Filter magnitudo">
+            <option value="0">Semua Magnitudo</option>
+            <option value="4">M &ge; 4,0</option>
+            <option value="5">M &ge; 5,0</option>
+            <option value="6">M &ge; 6,0</option>
+          </select>
+          <select id="eqDepthSel" class="ewsSelect" aria-label="Filter kedalaman">
+            <option value="all">Semua Kedalaman</option>
+            <option value="shallow">Dangkal (&lt;70 km)</option>
+            <option value="mid">Menengah (70&ndash;300 km)</option>
+            <option value="deep">Dalam (&gt;300 km)</option>
+          </select>
+        </div>
+
+        <div class="ewsGlass ewsTableWrap">
+          <table class="ewsTable">
+            <thead>
+              <tr>
+                <th>Mag</th>
+                <th>Waktu (WIB)</th>
+                <th>Wilayah / Episenter</th>
+                <th>Kedalaman</th>
+                <th>Koordinat</th>
+                <th>Potensi / Dirasakan (MMI)</th>
+                <th>Sumber</th>
+              </tr>
+            </thead>
+            <tbody id="eqTableBody">
+              <tr><td colspan="7" style="text-align:center;color:#8fa8c8;padding:24px">Memuat data gempa BMKG&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 3: EWS TSUNAMI ================= -->
+      <div class="ewsView" data-ews-panel="tsunami">
+        <div class="ewsIntro">
+          <span class="ic">i</span>
+          <div><b>Early Warning System (EWS) Tsunami:</b> Menganalisis status resmi <b>Potensi Tsunami</b> dari setiap rilis BMKG serta flag tsunami <b>USGS</b>, dilengkapi penyaringan otomatis kriteria fisik (gempa laut dangkal &le;70 km &amp; M&ge;6,5). <b>Peringatan resmi tetap mengacu penuh kepada BMKG InaTEWS.</b></div>
+        </div>
+
+        <div class="ewsGlass ewsTsuHero ok" id="ewsTsuHero">
+          <div style="position:relative;z-index:2;max-width:74ch">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+              <span class="ewsBadge ok" id="tsuHeroBadge">STATUS NORMAL</span>
+              <span class="ewsBadge cyan">InaTEWS MONITOR</span>
+            </div>
+            <h3 id="tsuHeroTitle" style="font:800 clamp(22px,3vw,32px)/1.12 var(--display);color:#fff;margin:0 0 8px">Tidak Ada Ancaman Tsunami Aktif</h3>
+            <p id="tsuHeroDesc" style="font-size:13px;color:#cde1f7;line-height:1.6;margin:0 0 12px">Seluruh rilis gempa terbaru BMKG saat ini tidak menunjukkan potensi tsunami. Sistem terus memindai secara otomatis.</p>
+            <div class="ewsLinks">
+              <a href="https://inatews.bmkg.go.id/" target="_blank" rel="noopener">InaTEWS BMKG &#8599;</a>
+              <a href="https://www.bmkg.go.id/tsunami" target="_blank" rel="noopener">Info Tsunami BMKG &#8599;</a>
+              <a href="https://www.tsunami.gov/" target="_blank" rel="noopener">NOAA / PTWC &#8599;</a>
+              <button type="button" class="ewsBtn danger" id="tsuTestBtn" style="padding:6px 11px">Uji Sirine Tsunami</button>
+            </div>
+          </div>
+          <div class="ewsWaveBg" aria-hidden="true">
+            <svg class="ewsWaveTrack" viewBox="0 0 1200 70" preserveAspectRatio="none"><path id="tsuWavePath1" d="M0 36 Q75 6 150 36 T300 36 T450 36 T600 36 T750 36 T900 36 T1050 36 T1200 36 V70 H0 Z" fill="rgba(56,232,255,.32)"/></svg>
+            <svg class="ewsWaveTrack slow" style="position:absolute;inset:0" viewBox="0 0 1200 70" preserveAspectRatio="none"><path id="tsuWavePath2" d="M0 44 Q100 16 200 44 T400 44 T600 44 T800 44 T1000 44 T1200 44 V70 H0 Z" fill="rgba(124,249,176,.22)"/></svg>
+          </div>
+        </div>
+
+        <div class="ewsTsuGrid">
+          <div class="ewsGlass ewsLvlCard" style="border-color:rgba(124,249,176,.35)">
+            <b style="color:#7cf9b0">HIJAU &middot; AMAN</b><span>Tidak Ada Peringatan</span>
+            <p>Gempa tidak berpotensi menimbulkan gelombang tsunami destruktif di pesisir Indonesia.</p>
+          </div>
+          <div class="ewsGlass ewsLvlCard" style="border-color:rgba(255,206,107,.45)">
+            <b style="color:#ffce6b">KUNING &middot; WASPADA</b><span>Estimasi &lt; 0,5 m</span>
+            <p>Masyarakat pesisir diminta menjauhi pantai/tepian sungai dan memantau pembaruan resmi BMKG.</p>
+          </div>
+          <div class="ewsGlass ewsLvlCard" style="border-color:rgba(255,140,66,.52)">
+            <b style="color:#ff9d5c">ORANYE &middot; SIAGA</b><span>Estimasi 0,5 &ndash; 3,0 m</span>
+            <p>Pemerintah daerah mengarahkan evakuasi segera menuju tempat tinggi atau shelter tsunami.</p>
+          </div>
+          <div class="ewsGlass ewsLvlCard" style="border-color:rgba(255,75,110,.6)">
+            <b style="color:#ff5d8f">MERAH &middot; AWAS</b><span>Estimasi &gt; 3,0 m</span>
+            <p>Evakuasi menyeluruh segera! Terapkan prinsip <b>20&ndash;20&ndash;20</b> (guncangan &ge;20 dtk &rarr; 20 mnt menuju elevasi &ge;20 m).</p>
+          </div>
+        </div>
+
+        <div class="ewsGlass ewsTableWrap">
+          <div style="padding:12px 14px;border-bottom:1px solid rgba(182,222,255,.12)">
+            <b style="font:700 12px var(--display);letter-spacing:.08em;color:var(--cyan);text-transform:uppercase">Evaluasi Risiko Tsunami dari Gempa Signifikan Terbaru</b>
+          </div>
+          <table class="ewsTable">
+            <thead>
+              <tr><th>Mag</th><th>Waktu</th><th>Lokasi</th><th>Kedalaman</th><th>Status BMKG / USGS</th><th>Screening Teknis</th></tr>
+            </thead>
+            <tbody id="tsuTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 4: GUNUNG & BENCANA ================= -->
+      <div class="ewsView" data-ews-panel="bencana">
+        <div class="ewsIntro">
+          <span class="ic">i</span>
+          <div><b>Gunung Api Erupsi &amp; Multi-Bencana Live:</b> Data ditarik langsung dari <b>NASA EONET v3</b> per kategori (gunung erupsi, badai/siklon, banjir, longsor, karhutla, kekeringan, debu/asap). Label <i>EONET Live</i> menunjukkan anomali satelit &amp; laporan Smithsonian GVP; untuk <b>level aktivitas resmi PVMBG (I&ndash;IV)</b> selalu rujuk tautan MAGMA Indonesia di bawah.</div>
+        </div>
+
+        <div class="ewsGlass ewsFilterBar">
+          <div class="ewsLayers" id="hazCatBar">
+            <button type="button" class="ewsLayBtn on" data-hcat="all">Semua</button>
+            <button type="button" class="ewsLayBtn vol" data-hcat="volcanoes">Gunung Erupsi</button>
+            <button type="button" class="ewsLayBtn" data-hcat="severeStorms">Badai / Siklon</button>
+            <button type="button" class="ewsLayBtn" data-hcat="floods">Banjir</button>
+            <button type="button" class="ewsLayBtn" data-hcat="landslides">Longsor</button>
+            <button type="button" class="ewsLayBtn haz" data-hcat="wildfires">Karhutla</button>
+            <button type="button" class="ewsLayBtn" data-hcat="drought">Kekeringan</button>
+          </div>
+          <input type="search" id="hazSearch" class="ewsInput" placeholder="Cari nama gunung, wilayah, atau jenis bencana&hellip;" />
+        </div>
+
+        <div class="ewsHazGrid" id="ewsHazGrid"></div>
+
+        <div class="ewsGlass" style="padding:15px;margin-bottom:13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <b style="font:700 12.5px var(--display);letter-spacing:.08em;color:#ffb480;text-transform:uppercase">4 Tingkat Aktivitas Gunung Api (PVMBG / MAGMA Indonesia)</b>
+            <div class="ewsLinks" style="margin:0">
+              <a href="https://magma.esdm.go.id/" target="_blank" rel="noopener">MAGMA Indonesia &#8599;</a>
+              <a href="https://geologi.esdm.go.id/pvmbg" target="_blank" rel="noopener">PVMBG &#8599;</a>
+              <a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener">InaRISK BNPB &#8599;</a>
+              <a href="https://www.gdacs.org/" target="_blank" rel="noopener">GDACS &#8599;</a>
+            </div>
+          </div>
+          <div class="ewsTsuGrid" style="margin-bottom:0">
+            <div class="ewsGlass ewsLvlCard"><b style="color:#7cf9b0">Level I &middot; Normal</b><span>Aktivitas Dasar</span><p>Tidak ada gejala peningkatan aktivitas magma maupun erupsi.</p></div>
+            <div class="ewsGlass ewsLvlCard"><b style="color:#ffce6b">Level II &middot; Waspada</b><span>Peningkatan Visual/Seismik</span><p>Aktivitas di atas normal; ikuti batas radius aman dari kawah.</p></div>
+            <div class="ewsGlass ewsLvlCard"><b style="color:#ff9d5c">Level III &middot; Siaga</b><span>Potensi Erupsi Meningkat</span><p>Siapkan masker, tas siaga, dan jalur evakuasi; dilarang masuk zona KRB.</p></div>
+            <div class="ewsGlass ewsLvlCard"><b style="color:#ff5d8f">Level IV &middot; Awas</b><span>Erupsi Utama / Segera</span><p>Evakuasi warga terdampak segera; waspadai awan panas, abu, dan lahar hujan.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 5: HISTORI & ALARM ================= -->
+      <div class="ewsView" data-ews-panel="histori">
+        <div class="ewsIntro">
+          <span class="ic">i</span>
+          <div><b>Kontrol Alarm &amp; Histori Pencatatan Otomatis:</b> Setiap gempa BMKG/USGS, erupsi gunung, bencana lain, maupun pemicu alarm (live &amp; simulasi) otomatis disimpan di perangkat Anda (<code>localStorage</code>) agar tetap aman saat halaman ditutup. Anda bisa menyalakan/mematikan alarm per jenis bencana, mengatur batas magnitudo, menguji sirine, serta mengekspor histori ke CSV/JSON.</div>
+        </div>
+
+        <div class="ewsHistLayout">
+          <div class="ewsGlass ewsCfgCard">
+            <h3>Pengaturan Alarm &amp; Suara</h3>
+            <div class="ewsToggleRow"><span><b>Alarm Utama (Master)</b></span><button type="button" class="ewsSwitch on" id="cfgMaster" aria-label="Alarm utama"></button></div>
+            <div class="ewsToggleRow"><span>Alarm Gempa Bumi</span><button type="button" class="ewsSwitch on" id="cfgEq" aria-label="Alarm gempa"></button></div>
+            <div class="ewsToggleRow"><span>Alarm Dirasakan (MMI) meski &lt; ambang</span><button type="button" class="ewsSwitch" id="cfgFelt" aria-label="Alarm dirasakan"></button></div>
+            <div class="ewsToggleRow"><span>Sirine Tsunami EWS</span><button type="button" class="ewsSwitch on" id="cfgTsu" aria-label="Alarm tsunami"></button></div>
+            <div class="ewsToggleRow"><span>Alarm Gunung Erupsi Baru</span><button type="button" class="ewsSwitch on" id="cfgVol" aria-label="Alarm gunung"></button></div>
+            <div class="ewsToggleRow"><span>Alarm Bencana Lainnya (EONET)</span><button type="button" class="ewsSwitch" id="cfgOth" aria-label="Alarm bencana lain"></button></div>
+            <div class="ewsToggleRow"><span>Bacakan Suara Indonesia (TTS/SIRI)</span><button type="button" class="ewsSwitch" id="cfgVoice" aria-label="Bacakan suara"></button></div>
+            <div class="ewsToggleRow"><span>Notifikasi Browser (Desktop/HP)</span><button type="button" class="ewsSwitch" id="cfgNotif" aria-label="Notifikasi browser"></button></div>
+
+            <div class="ewsSliderRow">
+              <div style="display:flex;justify-content:space-between"><span>Ambang Magnitudo Alarm</span><b id="cfgMinMagVal" style="color:var(--cyan)">M 5,0</b></div>
+              <input type="range" id="cfgMinMag" min="3.0" max="7.0" step="0.1" value="5.0" />
+            </div>
+            <div class="ewsSliderRow">
+              <div style="display:flex;justify-content:space-between"><span>Volume Alarm</span><b id="cfgVolAudioVal" style="color:var(--cyan)">75%</b></div>
+              <input type="range" id="cfgVolAudio" min="0" max="100" step="5" value="75" />
+            </div>
+            <div class="ewsToggleRow">
+              <span>Profil Nada</span>
+              <select id="cfgTone" class="ewsSelect">
+                <option value="radar">Radar Ping</option>
+                <option value="siren">Sirine EWS</option>
+                <option value="soft">Chime Lembut</option>
+              </select>
+            </div>
+
+            <div class="ewsTestRow">
+              <button type="button" class="ewsBtn" id="testEqBtn">Uji Gempa M6,4</button>
+              <button type="button" class="ewsBtn danger" id="testTsuBtn">Uji Tsunami</button>
+              <button type="button" class="ewsBtn" id="testVolBtn">Uji Erupsi</button>
+              <button type="button" class="ewsBtn" id="stopAlarmBtn">Senyapkan</button>
+            </div>
+          </div>
+
+          <div class="ewsGlass ewsChartCard">
+            <h3>Statistik &amp; Distribusi Histori</h3>
+            <p>Ringkasan seluruh kejadian gempa &amp; bencana yang tercatat otomatis di perangkat ini (maks. 500 entri terbaru).</p>
+            <canvas id="ewsTrendChart"></canvas>
+            <div class="ewsKvGrid" id="histStats" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:11px"></div>
+          </div>
+        </div>
+
+        <div class="ewsGlass ewsFilterBar">
+          <input type="search" id="histSearch" class="ewsInput" placeholder="Cari histori (wilayah, gunung, SIMULASI, MMI)&hellip;" />
+          <select id="histCatSel" class="ewsSelect" aria-label="Filter kategori histori">
+            <option value="all">Semua Kategori</option>
+            <option value="gempa">Gempa Bumi</option>
+            <option value="tsunami">Tsunami EWS</option>
+            <option value="gunung">Gunung Erupsi</option>
+            <option value="bencana">Bencana Lain</option>
+            <option value="alarm">Log Alarm</option>
+          </select>
+          <button type="button" class="ewsBtn" id="histCsvBtn">Ekspor CSV</button>
+          <button type="button" class="ewsBtn" id="histJsonBtn">Ekspor JSON</button>
+          <button type="button" class="ewsBtn danger" id="histClearBtn">Hapus Histori</button>
+        </div>
+
+        <div class="ewsGlass ewsTableWrap">
+          <table class="ewsTable">
+            <thead>
+              <tr><th>Waktu Tercatat</th><th>Kategori</th><th>Judul / Peristiwa</th><th>Detail</th><th>Status / Alarm</th></tr>
+            </thead>
+            <tbody id="histTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 6: PANDUAN & PENJELASAN ================= -->
+      <div class="ewsView" data-ews-panel="panduan">
+        <div class="ewsIntro">
+          <span class="ic">?</span>
+          <div><b>Panduan Lengkap Antarmuka Radar Gempa, EWS Bencana, Chatbot &amp; Play Music:</b> Seluruh penjelasan fitur, menu, sumber data live, skala ilmiah, serta cara penggunaan tersedia langsung di layar ini agar mudah dipahami siapa saja.</div>
+        </div>
+
+        <div class="ewsGuideGrid">
+          <div class="ewsGlass ewsGuideCard">
+            <h3>1. Menu &amp; Fitur Radar Gempa &amp; EWS</h3>
+            <ul>
+              <li><b>Ringkasan &amp; Radar:</b> Peta Kepulauan Indonesia interaktif dengan sapuan radar, gelombang episentrum P/S, penanda gunung erupsi &amp; multi-bencana, inspektor detail, dan seismograf live.</li>
+              <li><b>Gempa BMKG:</b> Menampilkan rilis terbaru <i>autogempa</i>, gambar Shakemap (dengan fallback visual isoseismal), 15 gempa M5,0+, 15 gempa dirasakan (MMI), serta filter USGS Ring of Fire.</li>
+              <li><b>EWS Tsunami:</b> Memantau status potensi tsunami dari BMKG &amp; flag USGS, simulasi gelombang laut reaktif, evaluasi risiko teknis, dan panduan 20&ndash;20&ndash;20.</li>
+              <li><b>Gunung &amp; Bencana:</b> Deteksi live gunung erupsi, badai, banjir, longsor, karhutla, dan kekeringan dari NASA EONET v3 dengan filter kategori &amp; tautan MAGMA/BNPB.</li>
+              <li><b>Histori &amp; Alarm:</b> Kontrol suara ON/OFF, ambang magnitudo, nada sirine, pembacaan suara Indonesia, uji simulasi, grafik distribusi, serta ekspor CSV/JSON.</li>
+            </ul>
+          </div>
+
+          <div class="ewsGlass ewsGuideCard">
+            <h3>2. Sumber Live API &amp; Mekanisme Update</h3>
+            <ul>
+              <li><b>BMKG Live JSON (CORS Terbuka):</b> <code>bmkg.go.id/publik/gempa</code>, <code>/gempa/m5</code>, dan <code>/gempa/dirasakan</code> untuk gempa terbaru, M5+, MMI, dan potensi tsunami.</li>
+              <li><b>USGS Earthquake GeoJSON:</b> Feed 7 hari <code>2.5_week.geojson</code> sebagai pembanding seismik dan cadangan otomatis saat BMKG sibuk/offline.</li>
+              <li><b>NASA EONET v3:</b> API satelit terbuka per kategori (gunung api, siklon, banjir, longsor, karhutla, kekeringan).</li>
+              <li><b>Auto-Update &amp; Cache Lokal:</b> Sistem melakukan polling tiap 15/30/60/300 detik dan menyimpan cache + histori di <code>localStorage</code> peramban Anda.</li>
+            </ul>
+          </div>
+
+          <div class="ewsGlass ewsGuideCard">
+            <h3>3. Skala Magnitudo &amp; Intensitas MMI BMKG</h3>
+            <p><b>Magnitudo</b> mengukur energi gempa di sumber, sedangkan <b>MMI</b> mengukur kuat guncangan yang dirasakan manusia di suatu lokasi:</p>
+            <div class="ewsMmiGrid">
+              <div class="ewsMmiBox"><b style="color:#7cf9b0">I&ndash;II MMI</b>Tidak terasa / dirasakan orang diam</div>
+              <div class="ewsMmiBox"><b style="color:#a7f3d0">III&ndash;IV MMI</b>Getaran seperti truk lewat, jendela berbunyi</div>
+              <div class="ewsMmiBox"><b style="color:#ffce6b">V MMI</b>Dirasakan hampir semua orang, benda kecil jatuh</div>
+              <div class="ewsMmiBox"><b style="color:#ff9d5c">VI MMI</b>Plaster dinding retak, susah berjalan lurus</div>
+              <div class="ewsMmiBox"><b style="color:#ff6b8b">VII&ndash;VIII MMI</b>Kerusakan ringan&ndash;sedang pada bangunan</div>
+              <div class="ewsMmiBox"><b style="color:#ff3b5c">IX&ndash;XII MMI</b>Kerusakan berat hingga hancur total</div>
+            </div>
+          </div>
+
+          <div class="ewsGlass ewsGuideCard">
+            <h3>4. Cara Kerja Alarm &amp; Tombol Uji</h3>
+            <ul>
+              <li>Audio alarm dibangkitkan langsung memakai <b>Web Audio API</b> (tanpa file MP3 eksternal), sehingga cepat &amp; bekerja offline.</li>
+              <li>Alarm berbunyi saat terdeteksi <b>kejadian baru</b> yang melampaui ambang magnitudo (default <b>M &ge; 5,0</b>), potensi tsunami, atau erupsi baru sesuai sakelar aktif.</li>
+              <li>Klik tombol <b>Uji Alarm</b> untuk mendengar suara &amp; mengizinkan audio di peramban (sebagian browser mewajibkan interaksi klik pertama).</li>
+              <li>Semua pengujian ditandai jelas sebagai <b>SIMULASI</b> di banner &amp; histori log.</li>
+            </ul>
+          </div>
+
+          <div class="ewsGlass ewsGuideCard">
+            <h3>5. Mitigasi Cepat (Sebelum &ndash; Saat &ndash; Sesudah)</h3>
+            <ul>
+              <li><b>Saat Gempa:</b> <i>Merunduk, Berlindung, Bertahan</i> di bawah meja kokoh; jauhi kaca/rak; jangan pakai lift.</li>
+              <li><b>Potensi Tsunami:</b> Jika guncangan pesisir kuat &ge;20 detik, segera menuju elevasi &ge;20 m dalam 20 menit pertama tanpa menunggu surutnya laut.</li>
+              <li><b>Erupsi Gunung:</b> Ikuti zona aman PVMBG, pakai masker/kacamata pelindung abu, waspadai lahar hujan di aliran sungai.</li>
+              <li><b>Banjir &amp; Longsor:</b> Pantau Radar Cuaca (tab sebelah), matikan listrik bila air naik, dan hindari lereng curam saat hujan ekstrem.</li>
+            </ul>
+          </div>
+
+          <div class="ewsGlass ewsGuideCard">
+            <h3>6. Integrasi Chatbot AI &amp; Play Music</h3>
+            <p>Chatbot pintar kini terhubung langsung dengan data live radar bencana dan daftar putar <b>MH Play Music</b> (6 playlist mix YouTube siap putar). Coba klik contoh pertanyaan di bawah:</p>
+            <div class="ewsPromptChips">
+              <button type="button" data-ews-prompt="Gempa terbaru BMKG?">Gempa terbaru BMKG?</button>
+              <button type="button" data-ews-prompt="Bagaimana status tsunami saat ini?">Status tsunami saat ini?</button>
+              <button type="button" data-ews-prompt="Gunung api apa yang sedang erupsi?">Gunung api erupsi?</button>
+              <button type="button" data-ews-prompt="Status alarm dan histori gempa">Status alarm &amp; histori</button>
+              <button type="button" data-ews-prompt="Apa saja isi playlist musik?">Isi playlist musik</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
 
     <!-- NAMA -->
     <article class="panel on" data-panel="nama">
@@ -1744,6 +2262,7 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
 <!-- ============ DOCK KONTROL ============ -->
 <div id="dock">
   <div class="dkMenu" id="dkMenu">
+    <button class="dk" id="dkGempa" title="Radar Gempa, Tsunami EWS &amp; Gunung Erupsi (BMKG Live)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-7 4 14 3-9 2 2H22"/></svg><span class="lbl">Radar Gempa</span></button>
     <button class="dk" id="dkMusic" title="Play Music - player YouTube &amp; berkas lokal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="lbl">Play Music</span></button>
     <button class="dk" id="dkSs" title="Screensaver doa, motivasi &amp; kata bijak">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg><span class="lbl">Screensaver</span></button>
@@ -1965,6 +2484,25 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
   </div>
 </div>
 
+<div id="ewsBanner" role="alertdialog" aria-live="assertive" aria-label="Peringatan Dini Bencana">
+  <div class="ewsBanRow">
+    <div class="ewsBanIc" id="ewsBanIc">&#128225;</div>
+    <div class="ewsBanBody">
+      <div class="ewsBanMeta">
+        <span class="ewsBanTag" id="ewsBanTag">GEMPA BMKG</span>
+        <span class="ewsBanTag sim" id="ewsBanSim" style="display:none">SIMULASI</span>
+      </div>
+      <h4 class="ewsBanTitle" id="ewsBanTitle">Peringatan Dini Bencana</h4>
+      <div class="ewsBanDesc" id="ewsBanDesc">Memantau aktivitas seismik dan bencana secara otomatis.</div>
+      <div class="ewsBanAct">
+        <button type="button" id="ewsBanView">Lihat di Radar</button>
+        <button type="button" id="ewsBanAsk">Tanya AI</button>
+        <button type="button" class="stop" id="ewsBanStop">Matikan / Tutup Alarm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2147,11 +2685,12 @@ const chatInput = $('#chatInput');
 let chatStarted = false;
 
 const CHIPS = [
+  'Gempa terbaru BMKG?',
+  'Status Tsunami &amp; Gunung Erupsi',
+  'Status Alarm &amp; Histori',
+  'Isi playlist musik?',
   'Siapa Mohamad Hartadi?',
   'Apa itu geoteknik?',
-  'Layanan apa saja?',
-  'Bagaimana cara kerja 3D bumi ini?',
-  'Kontak &amp; kolaborasi',
   'Apa itu SNI 1726?'
 ];
 
@@ -2204,6 +2743,9 @@ function openChat(){
         '<ul><li>Siapa Mohamad Hartadi dan apa fokus kerjanya?</li>' +
         '<li>Jelaskan faktor keamanan lereng dan cara menilainya</li>' +
         '<li>Apa perbedaan SNI 1726 dan SNI 1727?</li>' +
+        '<li>Gempa terbaru BMKG, status Tsunami, atau gunung erupsi hari ini?</li>' +
+        '<li>Bagaimana cara menyalakan alarm EWS &amp; melihat histori gempa?</li>' +
+        '<li>Apa saja lagu di playlist MH Play Music?</li>' +
         '<li>Bagaimana cara memesan kajian geoteknik?</li></ul>' +
         'Silakan tulis pertanyaan Anda, saya jawab dengan detail, warna-warni, dan setiap jawaban diberi ' +
         '<b>tautan sumber</b> (Wikipedia, Google, Google Scholar, ChatGPT, Gemini, Claude, Perplexity).' +
@@ -2321,6 +2863,33 @@ const KB = [
       'dan beban tambahan dari timbunan di puncak lereng. Ketiganya jauh lebih berbahaya daripada perubahan geometri kecil.'
   },
   {
+    k: /(alarm|uji alarm|matikan alarm|nyalakan alarm|notifikasi gempa|histori gempa|riwayat gempa|log gempa|catatan gempa)/i,
+    a: () => window.MH_DISASTER ? window.MH_DISASTER.summaryAlarmHTML() : 'Modul alarm Radar Gempa sedang dimuat.'
+  },
+  {
+    k: /(tsunami|inatews|early warning|\bews\b|peringatan dini|sirine)/i,
+    a: () => window.MH_DISASTER ? window.MH_DISASTER.summaryTsunamiHTML() : 'Modul EWS Tsunami sedang dimuat.'
+  },
+  {
+    k: /(gunung|erupsi|vulkanik|lava|merapi|semeru|krakatau|bromo|tengger|karangetang|pvmbg|magma|bencana|banjir bandang|siklon|badai|karhutla|kekeringan)/i,
+    a: () => window.MH_DISASTER ? window.MH_DISASTER.summaryHazardHTML() : 'Modul Gunung &amp; Bencana sedang dimuat.'
+  },
+  {
+    k: /(bmkg|radar gempa|info gempa|gempa terbaru|gempa terkini|gempa hari ini|gempa sekarang|ada gempa|gempa dirasakan|autogempa|shakemap|\bmmi\b|cek gempa|magnitudo)/i,
+    a: () => window.MH_DISASTER ? window.MH_DISASTER.summaryEqHTML() : 'Data BMKG sedang dimuat, silakan coba sebentar lagi.'
+  },
+  {
+    k: /(playlist|musik|music|lagu|youtube|play music)/i,
+    a: () => '<b>Playlist Default MH Play Music (6 Mix YouTube)</b><ol>' +
+      '<li>Lagu Santai Akustik &mdash; Teh Hijau, Amnesia, Terbelah Jadi Dua <i>(mulai 06:25)</i></li>' +
+      '<li>Kumpulan Lagu Indonesia Terpopuler 2026 Untuk Kerja &amp; Bersantai</li>' +
+      '<li>RITMERASA MIX VOL.1 &mdash; Acoustic Groove Cover Collection</li>' +
+      '<li>Lagu Pop Santai Viral Tiktok 2026 | Lagu Buat Kerja</li>' +
+      '<li>Playlist Cafe: Repvblik, Armada, D&apos;Masiv, Kangen Band, Noah</li>' +
+      '<li>KERONCONG MODERN MILENIAL TERBARU 2022 | Full Album</li></ol>' +
+      '<div class="ewsChatAct"><button type="button" onclick="if(window.openMusic)window.openMusic()">Buka Play Music</button></div>'
+  },
+  {
     k: /(struktur|sni 1729|sni 2847|sni 1726|sni 1727|beton|baja|balok|kolom|jembatan|gempa|beban|momen|geser|lendutan|drift)/i,
     a: () => '<b>Struktur &amp; standar yang dipakai</b>' +
       '<h5>Peta SNI</h5><ul>' +
@@ -2387,7 +2956,8 @@ const KB = [
     a: () => '<b>Panduan singkat memakai halaman ini</b>' +
       '<h5>Tab</h5><b>Nama</b> berisi profil dan cara kerja, <b>Karir</b> berisi bidang yang ditekuni, ' +
       '<b>Skill</b> memperlihatkan keahlian teknis, <b>Karya</b> daftar aplikasi, <b>Produk</b> paket layanan, ' +
-      'dan <b>Kontak</b> kanal komunikasi.' +
+      '<b>Kontak</b> kanal komunikasi, <b>Radar Cuaca</b> Windy, serta <b>Radar Gempa &amp; EWS</b> (live BMKG, Tsunami, Gunung Erupsi, multi-bencana, alarm ON/OFF &amp; histori). ' +
+      'Tombol <b>Play Music</b> di kanan bawah juga sudah berisi 6 playlist mix YouTube siap putar.' +
       '<h5>Layar pembuka</h5>Animasi bumi dimuat lebih dulu. Tombol <b>Masuk ke Profil</b> muncul setelah ' +
       'seluruh aset siap; kalau koneksi lambat, halaman tetap terbuka sendiri supaya Anda tidak tertahan.' +
       '<h5>Asisten AI</h5>Tekan tombol bulat di kanan bawah. Pilih salah satu contoh pertanyaan bila bingung, ' +
@@ -2506,6 +3076,10 @@ function sendMessage(raw){
     addMsg('ai', offlineAnswer(text));
   });
 }
+
+window.openChat = openChat;
+window.sendMessage = sendMessage;
+window.addMsg = addMsg;
 
 $('#chatForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -4826,6 +5400,464 @@ footer{border-top-color:rgba(140,175,230,.14)}
   .advGrid{grid-template-columns:1fr}
 }
 @media(max-width:520px){.wxFcGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== v40 — RADAR GEMPA & EWS BENCANA (GLASSMORPHISM UI) ===== */
+.tab-ews{position:relative}
+.tabGempaDot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#7cf9b0;margin-left:5px;vertical-align:middle;
+  box-shadow:0 0 10px #7cf9b0;transition:background .3s,box-shadow .3s
+}
+.tabGempaDot.warn{background:#ffce6b;box-shadow:0 0 12px #ffce6b;animation:ewsPulse 1.6s infinite}
+.tabGempaDot.alert{background:#ff4b6e;box-shadow:0 0 16px #ff4b6e;animation:ewsPulse .85s infinite}
+
+/* Top bar compact EWS status chip */
+#ewsChip{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:12px;
+  border:1px solid rgba(124,249,176,.35);
+  background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(10,20,38,.7));
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  color:#d9fff0;font:700 10.5px var(--display);letter-spacing:.08em;cursor:pointer;
+  box-shadow:0 10px 26px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:.25s;white-space:nowrap
+}
+#ewsChip:hover{transform:translateY(-1px);border-color:rgba(56,232,255,.65);color:#fff}
+#ewsChip .dot{width:7px;height:7px;border-radius:50%;background:#7cf9b0;box-shadow:0 0 10px #7cf9b0}
+#ewsChip.warn{border-color:rgba(255,206,107,.5);color:#ffe9be}
+#ewsChip.warn .dot{background:#ffce6b;box-shadow:0 0 12px #ffce6b;animation:ewsPulse 1.5s infinite}
+#ewsChip.alert{border-color:rgba(255,75,110,.7);color:#ffd6df;background:linear-gradient(150deg,rgba(255,75,110,.26),rgba(30,8,18,.82))}
+#ewsChip.alert .dot{background:#ff4b6e;box-shadow:0 0 14px #ff4b6e;animation:ewsPulse .75s infinite}
+#ewsChip .mag{color:var(--cyan);font-variant-numeric:tabular-nums}
+@media(max-width:900px){#ewsChip .lbl{display:none}#ewsChip{padding:0 9px}}
+
+/* Floating EWS Alarm Banner */
+#ewsBanner{
+  position:fixed;top:clamp(68px,9vh,82px);left:50%;transform:translate(-50%,-18px) scale(.97);
+  width:min(760px,calc(100vw - 24px));z-index:260;opacity:0;pointer-events:none;
+  border-radius:20px;padding:14px 16px;
+  border:1px solid rgba(255,93,143,.58);
+  background:linear-gradient(145deg,rgba(44,10,24,.9),rgba(10,14,28,.92));
+  backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:0 28px 80px -20px rgba(0,0,0,.95),0 0 40px -12px rgba(255,75,110,.55),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:opacity .32s ease,transform .35s cubic-bezier(.22,1,.36,1);overflow:hidden
+}
+#ewsBanner::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#ff4b6e,#ffce6b,#38e8ff,#ff4b6e);
+  background-size:200% 100%;animation:ewsShift 2s linear infinite
+}
+#ewsBanner.on{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+#ewsBanner.lvl-warn{
+  border-color:rgba(255,206,107,.58);
+  background:linear-gradient(145deg,rgba(46,32,8,.9),rgba(10,15,28,.92));
+  box-shadow:0 28px 80px -20px rgba(0,0,0,.95),0 0 36px -12px rgba(255,206,107,.45),inset 0 1px 0 rgba(255,255,255,.22)
+}
+#ewsBanner.lvl-info{
+  border-color:rgba(56,232,255,.5);
+  background:linear-gradient(145deg,rgba(8,32,48,.9),rgba(8,14,28,.92));
+  box-shadow:0 28px 80px -20px rgba(0,0,0,.95),0 0 32px -12px rgba(56,232,255,.4),inset 0 1px 0 rgba(255,255,255,.22)
+}
+.ewsBanRow{display:flex;align-items:flex-start;gap:12px}
+.ewsBanIc{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(255,75,110,.2);border:1px solid rgba(255,93,143,.5);color:#ffd5df;font-size:20px;
+  animation:ewsBeat 1s ease-in-out infinite
+}
+.ewsBanBody{flex:1;min-width:0}
+.ewsBanMeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.ewsBanTag{
+  font:800 9.5px var(--display);letter-spacing:.14em;text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;background:rgba(255,75,110,.24);border:1px solid rgba(255,93,143,.5);color:#ffd9e3
+}
+.ewsBanTag.sim{background:rgba(255,206,107,.2);border-color:rgba(255,206,107,.55);color:#ffe7b5}
+.ewsBanTitle{font:700 15px/1.25 var(--display);color:#fff;margin:0}
+.ewsBanDesc{font-size:12px;color:#d6e4f7;margin-top:3px;line-height:1.45}
+.ewsBanAct{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.ewsBanAct button{
+  padding:7px 12px;border-radius:10px;font:700 10.5px var(--display);letter-spacing:.06em;cursor:pointer;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#eef6ff;transition:.2s
+}
+.ewsBanAct button:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.ewsBanAct button.stop{background:rgba(255,75,110,.26);border-color:rgba(255,93,143,.6);color:#fff}
+
+@keyframes ewsPulse{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 11px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes ewsShift{0%{background-position:0 0}100%{background-position:200% 0}}
+@keyframes ewsBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ewsSpin{to{transform:rotate(360deg)}}
+@keyframes ewsWaveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes ewsWaveMove2{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+
+/* Glass surface system */
+.ewsGlass{
+  position:relative;border-radius:20px;
+  border:1px solid rgba(182,222,255,.17);
+  background:linear-gradient(155deg,rgba(255,255,255,.075) 0%,rgba(14,26,48,.52) 48%,rgba(6,12,24,.7) 100%);
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 24px 58px -28px rgba(0,0,0,.88),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(56,232,255,.07);
+  overflow:hidden
+}
+.ewsGlass::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.08) 0%,transparent 28%,transparent 75%,rgba(56,232,255,.04) 100%)
+}
+.ewsGlass > *{position:relative;z-index:1}
+
+/* Hero & KPI tiles */
+.ewsHero{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;margin-bottom:13px}
+.ewsKick{display:inline-flex;align-items:center;gap:8px;font:700 10.5px var(--display);letter-spacing:.15em;color:var(--cyan);text-transform:uppercase}
+.ewsTitle{font:700 clamp(24px,3.2vw,38px)/1.08 var(--display);margin:7px 0 6px;letter-spacing:-.025em;color:#f5fbff}
+.ewsTitle em{font-style:normal;color:#7fe6ff}
+.ewsSub{color:#b6cbe6;font-size:13px;max-width:62ch;line-height:1.6;margin:0}
+.ewsKpis{display:grid;grid-template-columns:repeat(4,minmax(92px,1fr));gap:9px;min-width:min(100%,420px)}
+.ewsKpi{
+  padding:10px 12px;border-radius:15px;text-align:center;
+  border:1px solid rgba(182,222,255,.16);
+  background:rgba(6,13,26,.46);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:.22s
+}
+.ewsKpi:hover{transform:translateY(-2px);border-color:rgba(56,232,255,.45)}
+.ewsKpi b{display:block;font:800 17px/1.15 var(--display);color:#7fe6ff;font-variant-numeric:tabular-nums}
+.ewsKpi b.ok{color:#7cf9b0}
+.ewsKpi b.warn{color:#ffce6b}
+.ewsKpi b.alert{color:#ff5d8f}
+.ewsKpi span{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8fa8c8;margin-top:3px}
+
+/* Toolbar */
+.ewsCtrl{padding:12px 14px;margin-bottom:13px;display:flex;flex-direction:column;gap:10px}
+.ewsCtrlRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ewsBtn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(182,222,255,.22);
+  background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(10,20,38,.55));
+  color:#e4f2ff;font:700 11px var(--display);letter-spacing:.06em;white-space:nowrap;
+  backdrop-filter:blur(12px);transition:.22s
+}
+.ewsBtn:hover{transform:translateY(-1px);border-color:rgba(56,232,255,.55);color:#fff}
+.ewsBtn svg{width:14px;height:14px;flex:0 0 auto}
+.ewsBtn.prim{
+  border-color:rgba(56,232,255,.55);color:#041520;
+  background:linear-gradient(120deg,#5ce9ff,#7cf9b0)
+}
+.ewsBtn.prim:hover{filter:brightness(1.06)}
+.ewsBtn.alarmOn{
+  border-color:rgba(124,249,176,.6);color:#d7ffe9;
+  background:linear-gradient(145deg,rgba(32,140,95,.42),rgba(10,36,28,.65));
+  box-shadow:0 0 22px -10px rgba(124,249,176,.7)
+}
+.ewsBtn.alarmOff{
+  border-color:rgba(255,140,160,.45);color:#ffc6d4;
+  background:linear-gradient(145deg,rgba(90,26,42,.38),rgba(20,12,24,.65))
+}
+.ewsBtn.danger{border-color:rgba(255,93,143,.5);color:#ffd5e2;background:rgba(255,75,110,.16)}
+.ewsBtn.spin svg{animation:ewsSpin .8s linear infinite}
+.ewsSelect{
+  padding:8px 11px;border-radius:11px;border:1px solid rgba(182,222,255,.22);
+  background:rgba(6,13,26,.72);color:#e4f2ff;font:600 11.5px var(--font);outline:none;cursor:pointer
+}
+.ewsSeg{display:inline-flex;border-radius:12px;border:1px solid rgba(182,222,255,.18);background:rgba(4,9,18,.55);padding:3px;gap:2px}
+.ewsSeg button{
+  padding:6px 11px;border-radius:9px;font:700 10.5px var(--display);letter-spacing:.05em;color:#8fa8c8;cursor:pointer;transition:.2s
+}
+.ewsSeg button.on{background:rgba(56,232,255,.2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.ewsMetaBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:#9eb7d4}
+.ewsSrcPill{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font:700 9.5px var(--display);letter-spacing:.08em;border:1px solid rgba(182,222,255,.18);background:rgba(6,13,26,.55);color:#c4d8f0
+}
+.ewsSrcPill i{width:6px;height:6px;border-radius:50%;background:#6b7f9f}
+.ewsSrcPill.ok i{background:#7cf9b0;box-shadow:0 0 8px #7cf9b0}
+.ewsSrcPill.warn i{background:#ffce6b;box-shadow:0 0 8px #ffce6b}
+.ewsSrcPill.err i{background:#ff5d8f;box-shadow:0 0 8px #ff5d8f}
+.ewsCountWrap{margin-left:auto;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.ewsProgress{width:76px;height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.ewsProgress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#38e8ff,#7cf9b0);transition:width .5s linear}
+
+/* Sub-navigation menu */
+.ewsSubNav{
+  display:flex;gap:6px;overflow-x:auto;padding:6px;margin-bottom:13px;scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch
+}
+.ewsSubNav::-webkit-scrollbar{height:4px}
+.ewsSubNav::-webkit-scrollbar-thumb{background:rgba(140,190,235,.3);border-radius:99px}
+.ewsSubBtn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:13px;
+  font:700 11.5px var(--display);letter-spacing:.04em;color:#a2b9d6;cursor:pointer;white-space:nowrap;
+  border:1px solid transparent;transition:.22s
+}
+.ewsSubBtn svg{width:14px;height:14px;opacity:.85}
+.ewsSubBtn:hover{color:#fff;background:rgba(255,255,255,.07)}
+.ewsSubBtn.on{
+  color:#041520;background:linear-gradient(115deg,#5ce9ff,#89f5c1);
+  border-color:rgba(255,255,255,.35);box-shadow:0 10px 24px -12px rgba(56,232,255,.85)
+}
+.ewsSubBtn.on svg{opacity:1}
+
+/* Sub-views & inline explanation strip */
+.ewsView{display:none;animation:ewsFade .3s ease}
+.ewsView.on{display:block}
+@keyframes ewsFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ewsIntro{
+  display:flex;align-items:flex-start;gap:10px;padding:11px 14px;margin-bottom:13px;border-radius:15px;
+  border:1px solid rgba(127,230,255,.2);
+  background:linear-gradient(120deg,rgba(56,232,255,.09),rgba(14,26,48,.48));
+  backdrop-filter:blur(14px);font-size:12px;color:#d6e9fb;line-height:1.55
+}
+.ewsIntro .ic{
+  width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(56,232,255,.16);color:var(--cyan);font:800 12px var(--display)
+}
+
+/* Status cards strip */
+.ewsStatusStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:13px}
+.ewsSC{padding:13px 14px;display:flex;flex-direction:column;gap:5px;transition:.25s;cursor:pointer}
+.ewsSC:hover{transform:translateY(-2px);border-color:rgba(56,232,255,.45)}
+.ewsSC .hd{display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 9.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#93adc9}
+.ewsSC .val{font:800 19px/1.15 var(--display);color:#eef8ff;font-variant-numeric:tabular-nums}
+.ewsSC .desc{font-size:11.5px;color:#b2c8e2;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ewsSC.ok .val{color:#7cf9b0}
+.ewsSC.warn{border-color:rgba(255,206,107,.42)}
+.ewsSC.warn .val{color:#ffce6b}
+.ewsSC.alert{border-color:rgba(255,93,143,.6);box-shadow:0 18px 44px -22px rgba(255,75,110,.65),inset 0 1px 0 rgba(255,255,255,.18)}
+.ewsSC.alert .val{color:#ff7192}
+.ewsBadge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+  font:700 9px var(--display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  border:1px solid rgba(182,222,255,.22);background:rgba(255,255,255,.06);color:#cfe4fa
+}
+.ewsBadge.ok{border-color:rgba(124,249,176,.48);background:rgba(124,249,176,.14);color:#caffdf}
+.ewsBadge.warn{border-color:rgba(255,206,107,.5);background:rgba(255,206,107,.15);color:#ffeab8}
+.ewsBadge.alert{border-color:rgba(255,93,143,.6);background:rgba(255,75,110,.2);color:#ffd4df}
+.ewsBadge.cyan{border-color:rgba(56,232,255,.45);background:rgba(56,232,255,.14);color:#c9f6ff}
+
+/* Main Radar Grid */
+.ewsRadarGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.95fr);gap:13px;align-items:start}
+.ewsMapCard{padding:0}
+.ewsMapTools{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;border-bottom:1px solid rgba(182,222,255,.14);background:rgba(5,11,22,.56)
+}
+.ewsLayers{display:flex;gap:5px;flex-wrap:wrap}
+.ewsLayBtn{
+  padding:5px 9px;border-radius:9px;font:700 9.5px var(--display);letter-spacing:.06em;cursor:pointer;
+  border:1px solid rgba(182,222,255,.16);background:rgba(255,255,255,.04);color:#8fa8c8;transition:.2s
+}
+.ewsLayBtn:hover{color:#fff;border-color:rgba(56,232,255,.4)}
+.ewsLayBtn.on{background:rgba(56,232,255,.18);border-color:rgba(56,232,255,.55);color:#e9fbff}
+.ewsLayBtn.on.vol{background:rgba(255,140,66,.22);border-color:rgba(255,140,66,.6);color:#ffe4cf}
+.ewsLayBtn.on.tsu{background:rgba(255,93,143,.22);border-color:rgba(255,93,143,.6);color:#ffd8e2}
+.ewsLayBtn.on.haz{background:rgba(255,206,107,.2);border-color:rgba(255,206,107,.55);color:#fff0cb}
+.ewsZoom{display:flex;gap:5px}
+.ewsZoom button{
+  width:29px;height:28px;border-radius:9px;border:1px solid rgba(182,222,255,.2);
+  background:rgba(8,16,32,.75);color:#eaf6ff;font:700 13px var(--display);cursor:pointer;transition:.2s
+}
+.ewsZoom button:hover{border-color:var(--cyan);color:var(--cyan)}
+.ewsZoom button.rst{width:auto;padding:0 9px;font-size:10px;letter-spacing:.06em}
+.ewsCanvasWrap{position:relative;height:clamp(360px,52vh,520px);background:#030915;touch-action:none;cursor:grab}
+.ewsCanvasWrap.dragging{cursor:grabbing}
+.ewsCanvasWrap canvas{display:block;width:100%;height:100%}
+.ewsTooltip{
+  position:absolute;pointer-events:none;z-index:10;max-width:250px;padding:9px 11px;border-radius:12px;
+  border:1px solid rgba(182,222,255,.32);background:rgba(6,13,26,.92);
+  backdrop-filter:blur(14px);color:#eef6ff;font-size:11.5px;line-height:1.4;
+  box-shadow:0 16px 36px -14px rgba(0,0,0,.9);opacity:0;transition:opacity .15s
+}
+.ewsTooltip.on{opacity:1}
+.ewsMapLegend{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 12px;border-top:1px solid rgba(182,222,255,.12);background:rgba(4,9,18,.52);font-size:10px;color:#9eb7d4
+}
+.ewsLegItems{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.ewsLegItems span{display:inline-flex;align-items:center;gap:5px}
+.ewsLegItems i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* Event inspector & seismograph */
+.ewsSide{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ewsInspect{padding:15px}
+.ewsInspHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ewsMagBig{
+  min-width:64px;padding:10px 8px;border-radius:14px;text-align:center;font:800 22px/1 var(--display);
+  border:1px solid rgba(56,232,255,.42);background:rgba(56,232,255,.14);color:#d7f8ff;font-variant-numeric:tabular-nums
+}
+.ewsMagBig small{display:block;font-size:9px;letter-spacing:.12em;font-weight:700;opacity:.8;margin-top:4px;text-transform:uppercase}
+.ewsMagBig.m5{border-color:rgba(255,206,107,.55);background:rgba(255,206,107,.16);color:#ffe9b8}
+.ewsMagBig.m6{border-color:rgba(255,93,143,.65);background:rgba(255,75,110,.22);color:#ffd7e2}
+.ewsMagBig.vol{border-color:rgba(255,140,66,.6);background:rgba(255,140,66,.18);color:#ffe0c7;font-size:20px}
+.ewsInspTitle{font:700 14px/1.35 var(--display);color:#fff;margin:0}
+.ewsInspSub{font-size:11.5px;color:#9eb7d4;margin-top:3px}
+.ewsKvGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.ewsKv{padding:8px 10px;border-radius:11px;border:1px solid rgba(182,222,255,.14);background:rgba(4,10,20,.5)}
+.ewsKv span{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#829cb9}
+.ewsKv b{display:block;font:700 12px var(--display);color:#edf6ff;margin-top:2px;font-variant-numeric:tabular-nums}
+.ewsMmiRow{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.ewsMmiChip{padding:3px 8px;border-radius:8px;font-size:10.5px;font-weight:600;background:rgba(255,206,107,.12);border:1px solid rgba(255,206,107,.3);color:#ffe9bf}
+.ewsInspAct{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.ewsInspAct a,.ewsInspAct button{flex:1 1 auto;justify-content:center}
+
+/* Seismograph panel */
+.ewsSeismoCard{padding:12px 14px}
+.ewsSeismoHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.ewsSeismoHead b{font:700 10.5px var(--display);letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
+.ewsSeismoHead span{font-size:10px;color:#8fa8c8;font-variant-numeric:tabular-nums}
+#ewsSeismo{display:block;width:100%;height:94px;border-radius:12px;border:1px solid rgba(182,222,255,.14);background:rgba(2,7,16,.78)}
+
+/* Quick live feed strip */
+.ewsQuickFeed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.ewsMiniCard{
+  padding:11px 13px;cursor:pointer;transition:.22s;display:flex;flex-direction:column;gap:5px
+}
+.ewsMiniCard:hover{transform:translateY(-2px);border-color:rgba(56,232,255,.45)}
+.ewsMiniCard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ewsMiniCard b{font:700 12.5px/1.3 var(--display);color:#f3f9ff}
+.ewsMiniCard p{font-size:11px;color:#9eb7d4;line-height:1.4;margin:0}
+
+/* Gempa BMKG Sub-view */
+.ewsSpotlight{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.85fr);gap:14px;padding:16px;margin-bottom:13px;align-items:center}
+.ewsShakeBox{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(182,222,255,.18);
+  background:rgba(3,8,18,.76);min-height:240px;display:grid;place-items:center
+}
+.ewsShakeBox img{width:100%;height:100%;max-height:300px;object-fit:contain;display:block}
+.ewsShakeBox canvas{width:100%;height:240px;display:block}
+.ewsFilterBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:11px 13px;margin-bottom:13px}
+.ewsInput{
+  flex:1 1 200px;min-width:0;padding:9px 13px;border-radius:11px;
+  border:1px solid rgba(182,222,255,.2);background:rgba(4,9,18,.72);color:#eef6ff;
+  font:500 12.5px var(--font);outline:none;transition:.2s
+}
+.ewsInput:focus{border-color:rgba(56,232,255,.6);box-shadow:0 0 0 3px rgba(56,232,255,.12)}
+.ewsTableWrap{overflow-x:auto;border-radius:16px}
+.ewsTable{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}
+.ewsTable th{
+  text-align:left;padding:10px 12px;font:700 9.5px var(--display);letter-spacing:.12em;text-transform:uppercase;
+  color:#8fb0d4;border-bottom:1px solid rgba(182,222,255,.15);background:rgba(5,11,22,.56);white-space:nowrap
+}
+.ewsTable td{padding:10px 12px;border-bottom:1px solid rgba(182,222,255,.09);color:#e4f0ff;vertical-align:middle}
+.ewsTable tr{transition:background .18s;cursor:pointer}
+.ewsTable tbody tr:hover{background:rgba(56,232,255,.09)}
+.ewsMagPill{
+  display:inline-block;min-width:48px;text-align:center;padding:4px 8px;border-radius:9px;
+  font:800 11.5px var(--display);font-variant-numeric:tabular-nums;
+  background:rgba(56,232,255,.16);color:#9ceeff;border:1px solid rgba(56,232,255,.38)
+}
+.ewsMagPill.m5{background:rgba(255,206,107,.18);color:#ffe9b5;border-color:rgba(255,206,107,.45)}
+.ewsMagPill.m6{background:rgba(255,75,110,.24);color:#ffd5df;border-color:rgba(255,93,143,.58)}
+
+/* Tsunami EWS hero wave animation */
+.ewsTsuHero{position:relative;padding:20px;margin-bottom:13px;min-height:170px}
+.ewsTsuHero.ok{border-color:rgba(124,249,176,.35)}
+.ewsTsuHero.warn{border-color:rgba(255,206,107,.5)}
+.ewsTsuHero.alert{border-color:rgba(255,93,143,.68);box-shadow:0 24px 60px -22px rgba(255,75,110,.65),inset 0 1px 0 rgba(255,255,255,.2)}
+.ewsWaveBg{position:absolute;left:0;right:0;bottom:0;height:68px;overflow:hidden;pointer-events:none;opacity:.55;z-index:0}
+.ewsWaveTrack{display:flex;width:200%;height:100%;animation:ewsWaveMove 9s linear infinite}
+.ewsWaveTrack.slow{animation:ewsWaveMove2 14s linear infinite;opacity:.6}
+.ewsTsuHero.alert .ewsWaveTrack{animation-duration:3.5s;opacity:.9}
+.ewsTsuHero.warn .ewsWaveTrack{animation-duration:6s;opacity:.75}
+.ewsTsuGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:13px}
+.ewsLvlCard{padding:13px}
+.ewsLvlCard b{display:block;font:800 13px var(--display);margin-bottom:4px}
+.ewsLvlCard span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.ewsLvlCard p{font-size:11.5px;color:#c2d6ee;line-height:1.5;margin:0}
+
+/* Volcano & multi-hazard grid */
+.ewsHazGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px;margin-bottom:13px}
+.ewsHazCard{padding:14px;display:flex;flex-direction:column;gap:8px;transition:.25s}
+.ewsHazCard:hover{transform:translateY(-3px);border-color:rgba(56,232,255,.45)}
+.ewsHazTop{display:flex;align-items:flex-start;gap:10px}
+.ewsHazIc{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+  border:1px solid rgba(182,222,255,.22);background:rgba(255,255,255,.06)
+}
+.ewsHazIc.vol{background:rgba(255,112,56,.2);border-color:rgba(255,130,66,.5)}
+.ewsHazIc.sto{background:rgba(56,232,255,.16);border-color:rgba(56,232,255,.45)}
+.ewsHazIc.flo{background:rgba(70,150,255,.18);border-color:rgba(100,175,255,.45)}
+.ewsHazIc.fir{background:rgba(255,93,75,.18);border-color:rgba(255,110,90,.45)}
+.ewsHazIc.dro{background:rgba(255,206,107,.16);border-color:rgba(255,206,107,.45)}
+.ewsHazCard h4{font:700 13.5px/1.3 var(--display);color:#fff;margin:0}
+.ewsHazMeta{font-size:11px;color:#9eb7d4;line-height:1.45}
+.ewsHazFoot{display:flex;gap:7px;margin-top:auto;padding-top:4px}
+
+/* Alarm settings & History */
+.ewsHistLayout{display:grid;grid-template-columns:minmax(290px,.95fr) minmax(0,1.4fr);gap:13px;margin-bottom:13px;align-items:start}
+.ewsCfgCard{padding:15px}
+.ewsCfgCard h3{font:700 14px var(--display);margin:0 0 10px;color:#f3f9ff}
+.ewsToggleRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(182,222,255,.09);font-size:12px;color:#d6e6f8}
+.ewsToggleRow:last-of-type{border-bottom:0}
+.ewsSwitch{
+  position:relative;width:40px;height:22px;flex:0 0 40px;border-radius:99px;cursor:pointer;
+  background:rgba(255,255,255,.12);border:1px solid rgba(182,222,255,.22);transition:.22s
+}
+.ewsSwitch::after{
+  content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;
+  background:#cfdced;transition:.22s
+}
+.ewsSwitch.on{background:rgba(124,249,176,.32);border-color:rgba(124,249,176,.7)}
+.ewsSwitch.on::after{transform:translateX(18px);background:#7cf9b0;box-shadow:0 0 10px rgba(124,249,176,.9)}
+.ewsSliderRow{display:flex;flex-direction:column;gap:5px;padding:9px 0;border-bottom:1px solid rgba(182,222,255,.09);font-size:12px;color:#d6e6f8}
+.ewsSliderRow input[type=range]{width:100%;accent-color:#38e8ff;cursor:pointer}
+.ewsTestRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.ewsChartCard{padding:15px}
+.ewsChartCard h3{font:700 14px var(--display);margin:0 0 4px;color:#f3f9ff}
+.ewsChartCard p{font-size:11.5px;color:#9eb7d4;margin:0 0 10px}
+#ewsTrendChart{display:block;width:100%;height:195px;border-radius:12px;background:rgba(3,9,20,.6);border:1px solid rgba(182,222,255,.12)}
+
+/* Guide & Documentation cards */
+.ewsGuideGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ewsGuideCard{padding:16px}
+.ewsGuideCard h3{font:700 15px var(--display);color:#86eaff;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.ewsGuideCard p,.ewsGuideCard li{font-size:12px;color:#c9dcf2;line-height:1.6}
+.ewsGuideCard ul{margin:6px 0 0;padding-left:17px}
+.ewsGuideCard code{padding:2px 6px;border-radius:6px;background:rgba(56,232,255,.12);color:#9eeeff;font-size:11px}
+.ewsMmiGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.ewsMmiBox{padding:7px 9px;border-radius:10px;border:1px solid rgba(182,222,255,.14);background:rgba(4,10,20,.55);font-size:10.5px;line-height:1.35}
+.ewsMmiBox b{display:block;font:800 11px var(--display);margin-bottom:2px}
+.ewsPromptChips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.ewsPromptChips button{
+  padding:7px 11px;border-radius:999px;font-size:11px;font-weight:600;cursor:pointer;
+  border:1px solid rgba(56,232,255,.35);background:rgba(56,232,255,.1);color:#d7f6ff;transition:.2s
+}
+.ewsPromptChips button:hover{background:rgba(56,232,255,.22);transform:translateY(-1px)}
+
+/* Chatbot quick action buttons inside bubbles */
+.ewsChatAct{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ewsChatAct button{
+  padding:6px 10px;border-radius:9px;font:700 10.5px var(--display);letter-spacing:.04em;cursor:pointer;
+  border:1px solid rgba(56,232,255,.45);background:rgba(56,232,255,.14);color:#dff8ff;transition:.2s
+}
+.ewsChatAct button:hover{background:rgba(56,232,255,.28)}
+.ewsChatAct button.alt{border-color:rgba(255,206,107,.5);background:rgba(255,206,107,.14);color:#ffe9b8}
+
+/* Music Player start-time badge */
+.mpStartTag{
+  font:700 9px var(--display);letter-spacing:.05em;padding:2px 6px;border-radius:6px;
+  background:rgba(255,206,107,.16);border:1px solid rgba(255,206,107,.38);color:#ffe6b0;margin-left:4px;white-space:nowrap
+}
+
+/* Official links row */
+.ewsLinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ewsLinks a{
+  display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;font-size:11px;font-weight:700;
+  border:1px solid rgba(182,222,255,.22);background:rgba(255,255,255,.06);color:#d7eeff;transition:.2s
+}
+.ewsLinks a:hover{border-color:var(--cyan);color:#fff;transform:translateY(-1px)}
+
+/* Responsive breakpoints */
+@media(max-width:1020px){
+  .ewsRadarGrid,.ewsHistLayout,.ewsSpotlight{grid-template-columns:1fr}
+  .ewsStatusStrip,.ewsTsuGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ewsGuideGrid{grid-template-columns:1fr}
+  .ewsQuickFeed{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .ewsHero{padding:14px}
+  .ewsKpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:100%}
+  .ewsStatusStrip,.ewsTsuGrid,.ewsQuickFeed,.ewsMmiGrid{grid-template-columns:1fr}
+  .ewsCanvasWrap{height:320px}
+  .ewsCountWrap{margin-left:0;width:100%}
+  .ewsProgress{flex:1}
+  .ewsSubBtn{padding:8px 11px;font-size:11px}
+}
+
 </style>
 <script id="v15js">
 
@@ -5858,7 +6890,31 @@ var BUILD = {
   }
 };
 
+BUILD.ews = function(){
+  var d = window.MH_DISASTER && window.MH_DISASTER.state;
+  var eq = d && d.latestEq;
+  var tsu = (d && d.tsunamiStatus) || { label:'AMAN', level:'ok' };
+  var volN = d ? d.volcanoes.filter(function(v){ return d.cfg.scope==='global' || (v.lat>=-14.5&&v.lat<=11.5&&v.lon>=88.5&&v.lon<=146); }).length : 0;
+  var hN = d ? d.history.length : 0;
+  var mag = eq ? eq.mag : 0;
+  return stats([
+    [eq ? ('M ' + mag.toFixed(1).replace('.',',')) : '—', 'Gempa Live', mag >= 6 ? C.ro : (mag >= 5 ? C.go : C.cy)],
+    [tsu.label, 'Tsunami EWS', tsu.level==='alert' ? C.ro : (tsu.level==='warn' ? C.go : C.li)],
+    [volN + ' aktif', 'Gunung Erupsi', '#ff7a3d'],
+    [hN, 'Log Histori', C.bl]
+  ]) + bars([
+    { l:'Status Alarm', v: (d && d.cfg.master ? 'ON' : 'OFF'), w: (d && d.cfg.master ? 96 : 26), c: (d && d.cfg.master ? C.li : C.ro), c2: C.cy },
+    { l:'Energi Magnitudo', v: eq ? ('M ' + mag.toFixed(1).replace('.',',')) : '—', w: Math.min(100, Math.round((mag / 8.5) * 100)), c: C.go, c2: C.ro }
+  ]) + note('Sumber: BMKG Live API, USGS GeoJSON, &amp; NASA EONET v3.');
+};
+BUILD.playlist = function(){
+  return stats([['6 Mix','Playlist YT',C.cy],['06:25','Start Track 1',C.go],['Siap','Play Music',C.li]]) +
+    note('Tekan M atau klik tombol Play Music di kanan bawah untuk membuka pemutar.');
+};
+
 var TOPICS = [
+  { id:"ews", re:/(bmkg|radar gempa|gempa terbaru|gempa terkini|gempa hari ini|gempa dirasakan|autogempa|shakemap|\bmmi\b|tsunami|inatews|\bews\b|early warning|peringatan dini|gunung|erupsi|vulkanik|pvmbg|magma|bencana|karhutla|siklon|alarm|histori gempa|riwayat gempa)/i, label:"Radar Gempa & EWS Live" },
+  { id:"playlist", re:/(playlist|musik|music|lagu|youtube|play music)/i, label:"MH Play Music" },
   { id:"geoteknik", re:/(geoteknik|tanah|lereng|longsor|slope|stabilitas|bishop|faktor keamanan|rembesan|seepage|tailing|tsf|fondasi|pondasi|bendungan|\bdam\b|instrumentasi)/i, label:"Geoteknik & keamanan lereng" },
   { id:"struktur", re:/(struktur|sni|beton|baja|balok|kolom|jembatan|gempa|beban|momen|geser|lendutan|drift|rab)/i, label:"Struktur & standar" },
   { id:"hidrologi", re:/(hidrologi|hidrolika|banjir|debit|curah hujan|usle|\bsdr\b|sedimen|erosi|pasang surut|pasut|gelombang|pantai|abrasi|drainase|pelimpah)/i, label:"Hidrologi & sedimen" },
@@ -5933,7 +6989,7 @@ try {
     window.SIRI.speak = function(html){
       var d = document.createElement("div");
       d.innerHTML = String(html);
-      d.querySelectorAll(".vz,.srcBox,.vzThumb").forEach(function(n){ n.parentNode.removeChild(n); });
+      d.querySelectorAll(".vz,.srcBox,.vzThumb,.ewsChatAct").forEach(function(n){ n.parentNode.removeChild(n); });
       return _speak(d.innerHTML);
     };
   }
@@ -5948,7 +7004,27 @@ window.vizFor = vizFor;
 (function(){
 "use strict";
 var q=function(s,r){return (r||document).querySelector(s)};
-var LS_LIST='mh_music_list', LS_SAVED='mh_music_saved';
+var LS_LIST='mh_music_list', LS_SAVED='mh_music_saved', LS_SEED='mh_music_seed_v1';
+var DEFAULT_YT_PLAYLIST=[
+  {type:'yt',vid:'IUr1kbRuEQk',start:385,url:'https://www.youtube.com/watch?v=IUr1kbRuEQk&t=385s',title:'Lagu Santai Akustik \u2615 Playlist Music Hits Spotify \ud83c\udf3f\ud83c\udfa7 Teh Hijau, Amnesia, Terbelah Jadi Dua #tophits'},
+  {type:'yt',vid:'FtvfbPCdcCU',start:0,url:'https://www.youtube.com/watch?v=FtvfbPCdcCU',title:'Kumpulan Lagu Indonesia Terpopuler 2026 Untuk Kerja dan Bersantai || Terbelah Jadi Dua'},
+  {type:'yt',vid:'Oyuc8Aqj3JE',start:0,url:'https://www.youtube.com/watch?v=Oyuc8Aqj3JE',title:'RITMERASA MIX VOL.1 - ACOUSTIC GROOVE COVER COLLECTION | LAGU ASIK BUAT SANTAI'},
+  {type:'yt',vid:'jHGuBgeaWGk',start:0,url:'https://www.youtube.com/watch?v=jHGuBgeaWGk',title:'Lagu Pop Santai Viral Tiktok 2026|Lagu Buat Kerja|Karena Wanita Ingin Dimengerti, Seluruh Nafas Ini'},
+  {type:'yt',vid:'E-AOjlV3T7o',start:0,url:'https://www.youtube.com/watch?v=E-AOjlV3T7o',title:"Playlist Cafe: Repvblik, Armada, D'Masiv, Kangen Band, Noah | Lagu Pilihan Terbaik buat di Kafe"},
+  {type:'yt',vid:'3WH-z1K4VBc',start:0,url:'https://www.youtube.com/watch?v=3WH-z1K4VBc',title:'KERONCONG MODERN MILENIAL TERBARU 2022 | REMEMBER ENTERTAINMENT FULL ALBUM'}
+];
+function ytStart(u){
+  u=String(u||'');
+  var m=u.match(/[?&](?:t|start)=([0-9hms]+)/i);
+  if(!m) return 0;
+  var raw=m[1];
+  if(/^\d+$/.test(raw)) return parseInt(raw,10)||0;
+  var sec=0, h=raw.match(/(\d+)h/i), mi=raw.match(/(\d+)m/i), s=raw.match(/(\d+)s/i);
+  if(h) sec+=parseInt(h[1],10)*3600;
+  if(mi) sec+=parseInt(mi[1],10)*60;
+  if(s) sec+=parseInt(s[1],10);
+  return sec;
+}
 
 var MP={tracks:[],idx:-1,playing:false,shuffle:false,repeat:0,vol:.85,muted:false,
   audio:new Audio(),ctx:null,analyser:null,freq:null,energy:0,raf:0,t0:0,phase:0,
@@ -5972,18 +7048,40 @@ function ytId(u){
 /* ---------- daftar ---------- */
 function saveList(){
   try{
-    var yt=MP.tracks.filter(function(t){return t.type==='yt'}).map(function(t){return {vid:t.vid,title:t.title}});
+    var yt=MP.tracks.filter(function(t){return t.type==='yt'}).map(function(t){return {vid:t.vid,title:t.title,start:t.start||0,url:t.url||''}});
     localStorage.setItem(LS_LIST, JSON.stringify(yt));
   }catch(e){}
 }
 function loadList(){
   try{
-    var raw=localStorage.getItem(LS_LIST); if(!raw) return;
-    JSON.parse(raw).forEach(function(x){
-      if(x&&x.vid&&!MP.tracks.some(function(t){return t.vid===x.vid}))
-        MP.tracks.push({type:'yt',vid:x.vid,title:x.title||('YouTube · '+x.vid)});
-    });
-  }catch(e){}
+    var raw=localStorage.getItem(LS_LIST);
+    if(raw){
+      JSON.parse(raw).forEach(function(x){
+        if(x&&x.vid&&!MP.tracks.some(function(t){return t.vid===x.vid})){
+          var st=parseInt(x.start,10)||ytStart(x.url);
+          MP.tracks.push({type:'yt',vid:x.vid,start:st,url:x.url||('https://www.youtube.com/watch?v='+x.vid+(st?'&t='+st+'s':'')),title:x.title||('YouTube · '+x.vid)});
+        }
+      });
+    }
+    if(!localStorage.getItem(LS_SEED)){
+      DEFAULT_YT_PLAYLIST.forEach(function(x){
+        if(!MP.tracks.some(function(t){return t.vid===x.vid})){
+          MP.tracks.push({type:'yt',vid:x.vid,start:x.start||0,url:x.url,title:x.title});
+        }
+      });
+      var sm=savedMap();
+      if(!sm['Playlist Pilihan (6 Mix)']){
+        sm['Playlist Pilihan (6 Mix)']=DEFAULT_YT_PLAYLIST.map(function(x){ return {type:'yt',vid:x.vid,start:x.start||0,url:x.url,title:x.title}; });
+        saveSaved(sm);
+      }
+      localStorage.setItem(LS_SEED,'1');
+      saveList();
+    }
+  }catch(e){
+    if(!MP.tracks.length){
+      DEFAULT_YT_PLAYLIST.forEach(function(x){ MP.tracks.push({type:'yt',vid:x.vid,start:x.start||0,url:x.url,title:x.title}); });
+    }
+  }
 }
 function savedMap(){ try{ return JSON.parse(localStorage.getItem(LS_SAVED)||'{}') }catch(e){ return {} } }
 function saveSaved(m){ try{ localStorage.setItem(LS_SAVED, JSON.stringify(m)) }catch(e){} }
@@ -6002,7 +7100,7 @@ function renderList(){
         ? '<img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+t.vid+'/default.jpg">'
         : '<span class="th local">&#9835;</span>';
       row.innerHTML='<span class="n">'+(i+1)+'</span>'+ thumb +
-        '<span class="t">'+String(t.title||'').replace(/[<>]/g,'')+'</span>'+
+        '<span class="t">'+String(t.title||'').replace(/[<>]/g,'')+(t.start>0?'<span class="mpStartTag" title="Mulai di detik ke-'+t.start+'">@'+fmt(t.start)+'</span>':'')+'</span>'+
         '<span class="b '+(t.type==='yt'?'yt':'')+'">'+(t.type==='yt'?'YT':'LOKAL')+'</span>'+
         '<button class="x" type="button" aria-label="Hapus">&#10005;</button>';
       row.addEventListener('click',function(ev){
@@ -6333,7 +7431,7 @@ function savePlaylistNow(){
   if(!nm){ toastM('Isi nama daftar lagu dulu'); var i=el('mpSaveName'); if(i) i.focus(); return }
   var items=MP.tracks.map(function(t){
     return (t.type==='yt')
-      ? {type:'yt', vid:t.vid, title:t.title||('YouTube \u00b7 '+t.vid)}
+      ? {type:'yt', vid:t.vid, start:t.start||0, url:t.url||'', title:t.title||('YouTube \u00b7 '+t.vid)}
       : {type:'file', title:t.title||'Berkas lokal'};
   });
   var yt=items.filter(function(x){ return x.type==='yt' }).length;
@@ -6503,25 +7601,26 @@ function ytPoster(vid, title, url){
 }
 function ytPosterPopup(){
   var t = MP.tracks[MP.idx];
-  var url = (t && t.url) || ('https://www.youtube.com/watch?v='+MP.pending);
+  var url = (t && t.url) || ('https://www.youtube.com/watch?v='+MP.pending+((t&&t.start)?'&t='+t.start+'s':''));
   var w = window.open(url, 'mh_yt_player', 'width=1000,height=640,menubar=no,toolbar=no,location=yes,status=no,resizable=yes,scrollbars=yes');
   if(!w){ window.open(url, '_blank'); }
   MP.playing = true; syncPlayBtn(); startLoop();
   try{ toastMp('Video dibuka di jendela YouTube'); }catch(e){}
 }
 function ytHidePoster(){ var p=el('mpPoster'); if(p) p.classList.remove('on') }
-function ytIframe(vid, url){
+function ytIframe(vid, url, start){
   ytHidePoster();
   var bx = el('mpVideo'); if(bx) bx.classList.remove('posterMode');
   if(YT_STATE.player){ try{ YT_STATE.player.destroy() }catch(e){} YT_STATE.player = null; YT_STATE.ready = false }
   var h = dockHost(); if(!h) return;
+  var stSec = parseInt(start,10)||ytStart(url)||0;
   h.innerHTML = '<iframe src="https://www.youtube.com/embed/'+vid+
-    '?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'+
+    '?autoplay=1&rel=0&playsinline=1&modestbranding=1'+(stSec>0?'&start='+stSec:'')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'+
     ' allowfullscreen title="Pemutar YouTube"></iframe>';
   MP.ytMode = 'iframe'; MP.ytActive = true; YT_STATE.mode = 'iframe';
   ytSpin(false); dockSync();
 }
-function ytCreate(vid, url){
+function ytCreate(vid, url, start){
   ytHidePoster();
   var bx = el('mpVideo'); if(bx) bx.classList.remove('posterMode');
   var h = dockHost(); if(!h) return;
@@ -6533,6 +7632,8 @@ function ytCreate(vid, url){
       width: '100%', height: '100%',
       playerVars: (function(){
         var pv = { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1, enablejsapi: 1 };
+        var stSec = parseInt(start,10)||ytStart(url)||0;
+        if(stSec>0) pv.start = stSec;
         try{ if(location.origin && location.origin !== 'null') pv.origin = location.origin }catch(e){}
         return pv;
       })(),
@@ -6555,17 +7656,17 @@ function ytCreate(vid, url){
             MP.triedIframe = true;
             try{ YT_STATE.player.destroy() }catch(e){}
             YT_STATE.player = null; YT_STATE.ready = false;
-            ytIframe(vid, url);
+            ytIframe(vid, url, start);
             return;
           }
           MP.ytActive = false; dockShow('hide'); ytShowError(code);
         }
       }
     });
-  }catch(e){ ytIframe(vid, url) }
+  }catch(e){ ytIframe(vid, url, start) }
   dockSync();
 }
-function ytPlay(vid, title, url){
+function ytPlay(vid, title, url, start){
   MP.pending = vid; MP.triedIframe = false;
   var box=el('mpVideo'); if(box) box.classList.add('on');
   var st=el('mpStage'); if(st) st.classList.add('vidMode');
@@ -6575,17 +7676,18 @@ function ytPlay(vid, title, url){
   // file:// (origin null): YouTube menolak embed (Error 153) -> tampilkan kartu poster
   if(location.protocol === 'file:'){ ytPoster(vid, title, url); return }
 
-  if(ytApiReady()){ ytCreate(vid, url); return }
+  var stSec = parseInt(start,10)||ytStart(url)||0;
+  if(ytApiReady()){ ytCreate(vid, url, stSec); return }
 
   // API belum siap: tampilkan iframe langsung supaya video pasti terlihat
-  ytIframe(vid, url);
+  ytIframe(vid, url, stSec);
   ytLoadApi();
 
   clearTimeout(YT_STATE.timer);
   YT_STATE.timer = setTimeout(function(){
     if(ytApiReady() && YT_STATE.mode!=='api' && MP.idx>=0){
       var t=MP.tracks[MP.idx];
-      if(t && t.type==='yt' && t.vid===vid){ ytCreate(vid, url) }
+      if(t && t.type==='yt' && t.vid===vid){ ytCreate(vid, url, stSec) }
     }
   }, 3600);
 }
@@ -6638,7 +7740,7 @@ function playIndex(i){
     MP.audio.play().then(function(){ MP.playing=true; syncPlayBtn() }).catch(function(){ MP.playing=false; syncPlayBtn() });
   } else {
     MP.audio.pause();
-    ytPlay(t.vid, t.title, t.url);
+    ytPlay(t.vid, t.title, t.url, t.start);
     setView('video');
   }
   startLoop(); syncPlayBtn();
@@ -7015,7 +8117,7 @@ function initMusic(){
   var pv=el('mpPosterVisual'); if(pv) pv.addEventListener('click', function(){ setView('visual') });
   var pp=el('mpPosterPlay'); if(pp) pp.addEventListener('click', ytPosterPopup);
   var pp2=el('mpPosterPopup'); if(pp2) pp2.addEventListener('click', ytPosterPopup);
-  var pe=el('mpPosterEmbed'); if(pe) pe.addEventListener('click', function(){ ytHidePoster(); ytIframe(MP.pending, (MP.tracks[MP.idx]||{}).url) });
+  var pe=el('mpPosterEmbed'); if(pe) pe.addEventListener('click', function(){ ytHidePoster(); ytIframe(MP.pending, (MP.tracks[MP.idx]||{}).url, (MP.tracks[MP.idx]||{}).start) });
   var vf=el('mpVidFull'); if(vf) vf.addEventListener('click',function(){
     var dk=el('mpDock');
     var t=(dk && !dk.classList.contains('hidden')) ? dk : (el('mpVidInner')||el('mpVidFrame'));
@@ -7105,7 +8207,7 @@ function renderSaved(){
       var arr=(m[k]||[]), yt=arr.filter(function(x){ return x && x.vid });
       var skip=arr.length-yt.length;
       if(!yt.length){ toastM('Daftar ini hanya berisi berkas lokal, tidak bisa dipulihkan'); return }
-      MP.tracks=yt.map(function(x){ return {type:'yt',vid:x.vid,title:x.title||('YouTube \u00b7 '+x.vid)} });
+      MP.tracks=yt.map(function(x){ var st=parseInt(x.start,10)||ytStart(x.url); return {type:'yt',vid:x.vid,start:st,url:x.url||('https://www.youtube.com/watch?v='+x.vid+(st?'&t='+st+'s':'')),title:x.title||('YouTube \u00b7 '+x.vid)} });
       MP.idx=-1; renderList();
       toastM('Daftar "'+k+'" dimuat'+(skip?' \u00b7 '+skip+' berkas lokal dilewati':''));
       if(MP.tracks.length) playIndex(0);
@@ -7121,7 +8223,8 @@ function addYT(link){
   var id=ytId(link);
   if(!id) return toastM('Link YouTube tidak dikenali');
   if(MP.tracks.some(function(t){return t.vid===id})) return toastM('Lagu itu sudah ada di daftar');
-  var t={type:'yt',vid:id,title:'YouTube · '+id};
+  var stSec=ytStart(link);
+  var t={type:'yt',vid:id,start:stSec,url:'https://www.youtube.com/watch?v='+id+(stSec?'&t='+stSec+'s':''),title:'YouTube · '+id};
   MP.tracks.push(t); renderList();
   fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id)
     .then(function(r){return r.json()})
@@ -7471,5 +8574,1732 @@ if(document.readyState!=='loading') initMusic();
   else setTimeout(boot,600);
 })();
 </script>
+<script id="ewsjs">
+/* =====================================================================
+   V40 · RADAR GEMPA, EWS TSUNAMI, GUNUNG ERUPSI & MULTI-BENCANA ENGINE
+   Sumber: BMKG Live API (/publik/gempa*), USGS GeoJSON, NASA EONET v3
+   ===================================================================== */
+(function(){
+  'use strict';
+
+  var LS_HIST = 'mh_gempa_history_v1';
+  var LS_CFG  = 'mh_gempa_cfg_v1';
+  var LS_CACHE = 'mh_gempa_cache_v1';
+  var COAST = [[143.18,-11.95,143.11,-12.3,143.4,-12.64,143.76,-14.35,143.96,-14.46,144.47,-14.23,145.29,-14.94,145.43,-16.41,145.91,-16.91,146.07,-18,122.24,-17.97,122.16,-17.31,122.92,-16.43,123.56,-17.52,123.59,-17.03,123.83,-17.12,123.87,-16.92,123.49,-16.49,123.65,-16.18,123.86,-16.38,124.77,-16.4,124.4,-16.3,124.65,-15.87,124.5,-15.97,124.38,-15.76,124.44,-15.49,124.69,-15.27,125.06,-15.44,124.84,-15.16,125.04,-15.0,125.36,-15.12,125.18,-14.71,125.63,-14.26,125.66,-14.53,126.02,-14.49,126.05,-13.98,126.57,-14.16,126.9,-13.74,127.46,-14.03,128.2,-14.75,128.07,-15.33,128.58,-14.77,129.06,-14.88,129.22,-15.16,129.27,-14.87,129.63,-15.14,129.64,-14.85,129.85,-14.83,129.38,-14.39,129.84,-13.57,130.26,-13.3,130.17,-12.96,130.62,-12.65,130.62,-12.43,130.87,-12.56,131.29,-12.07,131.44,-12.28,132.41,-12.3,132.71,-12.12,132.67,-11.65,131.82,-11.3,131.96,-11.18,135.03,-12.19,135.92,-11.83,135.7,-12.21,136.01,-12.19,136.08,-12.42,136.26,-12.43,136.27,-12.13,136.54,-11.96,136.95,-12.35,136.54,-12.78,136.46,-13.23,135.93,-13.3,135.95,-13.93,135.45,-14.92,138.25,-16.72,139.01,-16.9,139.25,-17.33,140.04,-17.7,140.51,-17.62,140.83,-17.41,141.41,-16.07,141.63,-15.06,141.47,-13.8,141.61,-12.94,141.93,-12.74,141.69,-12.35,141.96,-12.05,142.17,-10.95,142.46,-10.71,142.78,-11.12,142.87,-11.82],[127.73,0.85,128.22,1.4,128.69,1.57,128.7,1.11,128.26,0.73,128.9,0.22,127.98,0.47,127.89,0.3,127.98,-0.25,128.43,-0.89,127.69,-0.24,127.43,1.14,127.63,1.84,128.04,2.2,127.89,1.83,128.01,1.33,127.65,1.01],[117.31,8.44,117.35,8.71,119.22,10.48,119.55,11.31,119.69,10.5,118.78,9.92,118.43,9.26],[122.5,11.62,123.16,11.54,123.12,11.29,122.77,10.82,121.95,10.44,122.1,11.64,121.92,11.85],[123.13,9.06,122.4,9.82,122.86,10.09,122.98,10.89,123.26,10.99,123.57,10.78,123.16,9.86,123.32,9.27],[124.57,11.34,125.03,11.21,125.27,10.31,125.14,10.19,124.99,10.37,125.03,10.03,124.78,10.17,124.79,10.78,124.45,10.92,124.33,11.54],[125.24,12.53,125.54,12.19,125.49,11.59,125.74,11.05,125.03,11.34,125.0,11.76,124.45,12.15,124.29,12.57],[138.54,-8.27,137.65,-8.39,138.08,-7.57,138.77,-7.39,138.99,-7.7],[129.75,-2.87,130.57,-3.13,130.86,-3.57,130.81,-3.86,129.84,-3.33,129.47,-3.45,128.86,-3.23,128.52,-3.45,128.13,-3.16,127.9,-3.5,127.88,-3.22,128.2,-2.87],[126.86,-3.09,127.23,-3.39,127.23,-3.63,126.69,-3.82,126.06,-3.42,126.09,-3.11],[122.78,-8.61,121.04,-8.94,119.91,-8.86,119.81,-8.7,119.87,-8.42,120.61,-8.24,121.44,-8.58,121.97,-8.46,122.32,-8.63,122.92,-8.11,123.01,-8.33],[120.01,-9.37,120.8,-10.11,120.26,-10.24,118.96,-9.52],[118.24,-8.32,118.93,-8.3,119.13,-8.67,118.48,-8.86,118.38,-8.67,117.06,-9.1,116.79,-9.01,116.84,-8.53,117.16,-8.37,117.97,-8.73,118.23,-8.59,117.76,-8.15,118.12,-8.12],[116.64,-8.61,116.59,-8.89,115.86,-8.79,116.08,-8.74,116.06,-8.44,116.4,-8.2,116.72,-8.34],[115.45,-8.16,115.7,-8.41,115.14,-8.85,115.06,-8.57,114.47,-8.17],[106.05,-1.67,106.37,-2.46,106.82,-2.57,106.67,-3.07,106.0,-2.82,105.79,-2.18,105.13,-2.04,105.46,-1.57,105.7,-1.73,105.91,-1.5],[127.3,-8.42,125.41,-9.28,124.43,-10.15,123.6,-10.27,123.71,-9.61,125.18,-8.65,126.97,-8.32],[126.01,9.32,126.3,8.95,126.14,8.6,126.46,8.2,126.58,7.25,126.19,6.85,126.19,6.31,125.82,7.33,125.69,7.26,125.38,6.69,125.67,5.98,125.35,5.6,125.23,6.07,124.93,5.88,124.08,6.4,123.99,6.99,124.21,7.4,123.67,7.82,123.49,7.81,123.39,7.41,123.1,7.7,122.84,7.53,122.62,7.76,122.14,6.95,121.96,6.97,122.24,7.95,122.91,8.16,123.43,8.7,123.85,8.43,123.8,8.05,124.2,8.23,124.4,8.6,124.73,8.56,124.87,8.97,125.5,9.01,125.47,9.76],[133.47,-0.73,134.11,-0.85,134.19,-2.31,134.46,-2.83,134.63,-2.54,134.7,-2.93,135.09,-3.35,135.49,-3.35,136.39,-2.27,137.07,-2.11,137.12,-1.84,137.91,-1.48,139.79,-2.35,140.62,-2.45,144.48,-3.83,145.77,-4.82,145.75,-5.4,147.42,-5.97,147.8,-6.32,147.81,-6.7,147.12,-6.72,146.96,-6.93,147.26,-7.46,148.13,-8.1,148.58,-9.05,149.2,-9.03,149.26,-9.5,150.01,-9.69,149.76,-9.81,149.87,-10.01,150.85,-10.24,150.45,-10.31,150.65,-10.52,150.32,-10.65,149.75,-10.35,147.77,-10.07,146.03,-8.08,144.51,-7.57,144.14,-7.76,143.65,-7.46,143.94,-7.94,143.52,-8.0,143.61,-8.2,142.21,-8.2,143.11,-8.47,143.38,-8.76,143.37,-8.96,142.65,-9.33,141.13,-9.22,140.0,-8.2,140.12,-7.92,139.39,-8.19,139.25,-7.98,138.93,-8.26,139.09,-7.59,138.75,-7.25,139.18,-7.19,138.6,-6.94,138.86,-6.86,138.2,-5.81,138.34,-5.68,138.09,-5.71,138.06,-5.47,137.28,-4.95,135.2,-4.45,134.68,-4.08,134.89,-3.94,133.97,-3.82,133.68,-3.48,133.84,-3.05,133.4,-3.9,132.97,-4.09,132.75,-3.29,131.97,-2.79,132.72,-2.79,133.19,-2.44,133.7,-2.62,133.92,-2.1,132.31,-2.24,131.93,-1.56,131.0,-1.42,131.26,-0.86,132.39,-0.36],[124.89,1.0,124.43,0.47,123.75,0.31,123.0,0.49,120.58,0.53,120.19,0.27,120.06,-0.56,120.67,-1.37,121.15,-1.34,121.58,-0.83,121.97,-0.93,123.17,-0.57,123.43,-0.78,123.38,-1.0,122.9,-0.9,122.25,-1.56,121.36,-1.88,122.29,-2.91,122.25,-3.62,122.85,-4.06,122.87,-4.39,122.11,-4.54,122.04,-4.83,121.59,-4.76,121.62,-4.09,120.89,-3.52,121.05,-2.75,120.65,-2.67,120.26,-2.95,120.43,-5.59,119.56,-5.61,119.36,-5.31,119.62,-4.03,119.47,-3.51,118.87,-3.4,118.78,-2.72,119.32,-1.93,119.51,-0.91,119.71,-0.68,119.84,-0.86,119.72,-0.09,120.27,0.97,120.6,0.85,121.08,1.33,122.84,0.85,123.93,0.85,125.11,1.69,125.23,1.5],[107.37,-6.01,108.33,-6.29,108.68,-6.79,110.43,-6.95,110.83,-6.42,111.18,-6.69,112.54,-6.93,113.01,-7.66,114.41,-7.79,114.58,-8.77,113.25,-8.29,111.51,-8.31,109.28,-7.7,107.92,-7.72,106.46,-7.37,106.52,-7.05,106.2,-6.93,105.26,-6.84,105.79,-6.46,106.08,-5.91],[96.49,5.23,97.55,5.21,98.25,4.41,98.31,4.09,99.73,3.18,100.52,2.19,100.89,1.95,100.83,2.24,101.05,2.26,101.48,1.69,102.02,1.44,102.39,0.84,103.03,0.58,102.55,0.22,103.34,0.51,103.67,0.29,103.79,0.05,103.43,-0.19,103.44,-0.58,103.72,-0.89,104.36,-1.04,104.52,-1.82,104.85,-2.09,104.65,-2.6,105.4,-2.38,106.04,-3.11,105.84,-3.61,105.75,-5.82,105.35,-5.55,105.08,-5.75,104.64,-5.52,104.6,-5.9,101.58,-3.17,100.89,-2.25,100.31,-0.83,99.67,0.05,99.16,0.35,98.6,1.86,97.7,2.36,97.59,2.85,96.97,3.58,96.44,3.82,95.58,4.66,95.23,5.56,95.63,5.61],[116.81,6.69,117.23,6.94,117.69,6.35,117.5,5.88,118.0,6.05,117.97,5.71,118.35,5.81,119.26,5.37,119.13,5.1,118.26,4.99,118.19,4.83,118.55,4.38,117.7,4.34,117.5,4.13,117.78,3.69,117.06,3.62,118.07,2.32,117.79,2.03,118.98,0.98,118.53,0.81,117.91,1.1,117.96,0.89,117.52,0.24,117.56,-0.77,116.91,-1.22,116.74,-1.04,116.75,-1.33,116.28,-1.78,116.42,-1.78,116.31,-2.14,116.55,-2.41,116.32,-2.55,116.26,-3.13,115.96,-3.6,114.69,-4.17,114.34,-3.24,113.71,-3.46,113.61,-3.2,113.34,-3.25,113.03,-2.93,112.76,-3.32,111.86,-3.55,111.69,-2.89,110.93,-3.07,110.9,-2.91,110.26,-2.97,109.98,-1.27,109.29,-0.85,109.37,-0.64,109.13,-0.45,109.26,0.03,108.94,0.36,108.91,0.79,109.08,1.5,109.63,2.03,109.86,1.76,111.22,1.4,111.03,1.56,111.21,2.38,111.44,2.38,111.51,2.74,112.99,3.16,114.01,4.58,115.0,5.02,115.43,4.97,115.58,5.19,115.42,5.41,115.88,5.61,116.78,6.99],[121.16,6.08,121.41,5.94,120.88,5.95],[113.84,-7.11,113.13,-7.22,112.73,-7.07,113.07,-6.88,114.07,-6.96],[136.71,-13.8,136.89,-13.79,136.75,-14.07,136.89,-14.29,136.34,-14.21,136.42,-13.86,136.66,-13.68],[130.46,-11.68,130.61,-11.82,130.04,-11.79,130.29,-11.34],[130.62,-11.38,131.27,-11.19,131.54,-11.44,130.95,-11.93,130.51,-11.62,130.38,-11.19],[120.1,12.17,120.31,12.01,120.01,12.01,119.89,12.3],[122.65,10.47,122.54,10.61,122.7,10.74],[123.37,9.45,123.39,9.97,124.04,11.27,124.0,10.4],[124.59,9.79,124.12,9.6,123.82,9.82,124.34,10.16],[122.09,6.43,121.83,6.66,122.32,6.6],[125.69,9.91,125.49,10.12,125.67,10.44],[123.72,12.29,124.05,11.75,123.47,12.22,123.16,11.93,123.24,12.58],[148.03,-5.83,147.79,-5.49,148.05,-5.61],[147.07,-1.96,147.44,-2.06,146.55,-2.21,146.66,-1.97],[135.38,-0.65,135.89,-0.73,136.38,-1.09,135.92,-1.18,135.75,-0.82],[135.47,-1.59,136.89,-1.8,136.23,-1.89],[138.9,-8.39,138.56,-8.31,138.8,-8.17],[130.35,-1.69,130.42,-1.97,130.25,-2.05,129.74,-1.87],[131.0,-1.32,130.67,-0.96,131.03,-0.92],[130.81,-0.0,131.34,-0.29,131.01,-0.36,130.62,-0.09,130.9,-0.34,130.75,-0.44,130.24,-0.21],[128.45,2.05,128.22,2.3,128.6,2.6],[127.57,-0.32,127.88,-0.81,127.76,-0.88,127.46,-0.81,127.3,-0.5],[128.15,-1.66,127.4,-1.59,127.65,-1.33],[134.75,-5.71,134.71,-6.3,134.44,-6.33,134.15,-6.06,134.34,-5.83,134.21,-5.71,134.57,-5.43],[134.54,-6.44,134.32,-6.85,134.09,-6.83,134.11,-6.19],[132.81,-5.85,132.68,-5.91,132.63,-5.61],[128.28,-3.67,127.92,-3.7,128.33,-3.52],[123.18,-4.55,122.97,-5.14,123.19,-5.33,122.65,-5.66,122.85,-4.62,123.07,-4.39],[122.65,-5.27,122.28,-5.32,122.37,-4.77,122.7,-4.62],[122.04,-5.44,121.81,-5.26,121.91,-5.07],[126.02,-1.79,126.33,-1.82,125.39,-1.84],[124.97,-1.71,125.31,-1.88,124.42,-2.01,124.33,-1.86,124.42,-1.66],[123.21,-1.17,123.24,-1.39,123.43,-1.24,123.51,-1.45,123.17,-1.62,123.15,-1.3,122.89,-1.59,122.91,-1.18],[126.82,4.03,126.76,4.55,126.92,4.29],[120.53,-6.3,120.49,-6.46,120.48,-5.78],[131.33,-8.0,131.11,-8.0,131.14,-7.68,131.64,-7.11,131.62,-7.63],[126.8,-7.67,126.47,-7.95,125.8,-7.98,125.98,-7.66],[122.95,-10.91,122.85,-10.76,123.37,-10.47,123.42,-10.65],[124.58,-8.14,125.13,-8.33,124.38,-8.42],[124.29,-8.33,124.15,-8.53,123.93,-8.45,124.24,-8.2],[123.92,-8.27,123.55,-8.57,123.23,-8.53,123.39,-8.28],[123.32,-8.35,123.03,-8.4,123.22,-8.24],[115.38,-6.97,115.24,-6.86,115.55,-6.94],[116.3,-3.87,116.06,-4.01,116.06,-3.46,116.27,-3.25],[109.71,-1.18,109.46,-1.28,109.48,-0.99],[108.32,3.69,108.1,3.7,108.24,3.81,108.0,3.98,108.25,4.22],[101.71,2.08,101.72,1.79,101.5,1.73,101.41,2.02],[103.03,0.75,102.49,0.86,102.51,1.09],[104.59,1.22,104.58,0.83,104.25,1.01],[104.78,-0.18,105.01,-0.28,104.45,-0.19,104.54,0.02],[104.47,-0.33,104.59,-0.47,104.36,-0.66,104.26,-0.46],[108.21,-3.0,108.06,-3.23,107.86,-3.09,107.61,-3.21,107.67,-2.57,108.22,-2.7],[97.48,1.47,97.93,0.97,97.82,0.56,97.08,1.43],[100.43,-3.18,100.47,-3.33,100.2,-2.79],[100.2,-2.74,100.01,-2.82,99.99,-2.53],[99.16,-1.78,98.83,-1.61,98.68,-0.97,98.93,-0.95,99.27,-1.63],[98.46,-0.53,98.31,-0.53,98.32,-0.0,98.54,-0.26],[96.46,2.36,95.72,2.83,95.9,2.89],[104.06,10.39,104.02,10.03,103.85,10.37],[98.41,7.9,98.3,7.78,98.32,8.17],[93.89,6.83,93.66,7.02,93.82,7.24],[92.5,10.55,92.35,10.75,92.51,10.9],[92.72,11.54,92.53,11.87,92.79,12.23,92.86,13.36,93.06,13.55],[108.28,16,108.82,15.38,109.3,13.86,109.44,12.6,109.22,12.65,109.17,11.66,108.99,11.34,108.0,10.72,107.26,10.4,107.01,10.66,106.95,10.4,106.61,10.46,106.76,10.3,106.46,10.3,106.79,10.12,106.6,9.86,106.14,10.22,106.56,9.72,106.48,9.56,105.83,10.0,106.17,9.4,105.5,9.09,105.11,8.63,104.77,8.6,105.03,10.07,104.26,10.54,103.59,10.55,103.72,10.89,103.53,11.15,103.15,10.91,103.13,11.46,102.59,12.2,101.72,12.69,100.9,12.65,100.96,13.43,100.6,13.57,100.02,13.35,99.99,12.17,99.17,10.32,99.25,9.27,99.84,9.29,99.99,8.59,100.28,8.27,100.55,7.23,100.26,7.77,100.16,7.6,100.42,7.19,101.02,6.86,101.5,6.87,103.2,5.26,103.45,4.67,103.44,2.93,103.81,2.58,104.29,1.48,104.18,1.36,103.98,1.62,103.99,1.45,103.48,1.33,101.3,2.89,101.3,3.25,100.72,3.97,100.12,6.44,99.7,6.88,99.6,7.36,99.36,7.37,98.7,8.26,98.31,8.23,98.24,8.77,98.7,10.19,98.56,10.03,98.46,10.68,98.88,11.72,98.64,11.74,98.58,13.16,98.2,13.98,98.11,13.71,97.71,15.88,95.69,16,95.39,15.72,95.36,16,94.94,15.82,94.66,16]];
+
+  /* Zona subduksi utama Indonesia (Ring of Fire) [lon, lat] */
+  var TRENCHES = [
+    { name:'Palung Sunda', pts:[[91.5,9.5],[93.5,5.5],[96.2,1.8],[99.5,-2.0],[102.5,-5.8],[105.5,-7.6],[109.5,-9.3],[114.0,-10.2],[118.5,-10.8],[122.0,-10.4]] },
+    { name:'Busur Banda', pts:[[122.0,-10.4],[126.5,-9.0],[130.5,-7.6],[132.5,-5.4],[131.0,-3.2],[127.8,-2.8]] },
+    { name:'Subduksi Sulawesi–Maluku', pts:[[120.0,1.6],[123.5,2.2],[126.2,3.4],[127.0,0.4],[126.4,-2.4]] },
+    { name:'Palung Filipina', pts:[[128.0,2.5],[127.8,6.5],[127.0,10.5],[126.2,14.0]] },
+    { name:'Palung Papua', pts:[[131.5,-0.5],[135.5,0.2],[139.5,-0.8],[143.5,-2.0],[147.0,-4.0]] }
+  ];
+
+  /* Kota referensi di peta */
+  var CITIES = [
+    ['Banda Aceh',95.32,5.55],['Medan',98.67,3.60],['Padang',100.35,-0.95],
+    ['Palembang',104.78,-2.98],['Jakarta',106.85,-6.21],['Kudus',110.84,-6.81],
+    ['Surabaya',112.75,-7.26],['Tujuh Bukit',114.15,-8.48],['Denpasar',115.22,-8.65],
+    ['Pontianak',109.34,-0.03],['Balikpapan',116.83,-1.27],['Makassar',119.43,-5.15],
+    ['Manado',124.84,1.47],['Kupang',123.61,-10.18],['Ambon',128.18,-3.70],
+    ['Ternate',127.38,0.79],['Jayapura',140.72,-2.53]
+  ];
+
+  var CAT_INFO = {
+    volcanoes:    { label:'Gunung Erupsi', ic:'🌋', cls:'vol', color:'#ff7a3d' },
+    severeStorms: { label:'Badai / Siklon', ic:'🌀', cls:'sto', color:'#38e8ff' },
+    floods:       { label:'Banjir', ic:'🌊', cls:'flo', color:'#60a5fa' },
+    landslides:   { label:'Tanah Longsor', ic:'⛰️', cls:'dro', color:'#f59e0b' },
+    wildfires:    { label:'Karhutla', ic:'🔥', cls:'fir', color:'#ff5b4a' },
+    drought:      { label:'Kekeringan', ic:'☀️', cls:'dro', color:'#ffce6b' },
+    dustHaze:     { label:'Debu / Asap', ic:'🌫️', cls:'dro', color:'#cbd5e1' },
+    tempExtremes: { label:'Suhu Ekstrem', ic:'🌡️', cls:'fir', color:'#fb7185' }
+  };
+
+  var DEFAULT_CFG = {
+    master: true, eq: true, felt: false, tsu: true, vol: true, oth: false,
+    voice: false, notif: false, minMag: 5.0, volume: 0.75, tone: 'radar',
+    intervalSec: 30, scope: 'indo'
+  };
+
+  var STATE = {
+    cfg: loadCfg(),
+    history: loadHistory(),
+    latestEq: null,
+    bmkgM5: [],
+    bmkgFelt: [],
+    usgsEq: [],
+    volcanoes: [],
+    hazards: [],
+    sources: { bmkg:'idle', usgs:'idle', eonet:'idle' },
+    lastSync: null,
+    tsunamiStatus: { level:'ok', label:'AMAN', title:'Tidak Ada Ancaman Tsunami Aktif', desc:'Menunggu pemindaian data terbaru BMKG.' },
+    selected: null,
+    seenIds: {},
+    booted: false,
+    countdown: 30,
+    syncTimer: 0,
+    tickTimer: 0,
+    syncing: false,
+    hazCat: 'all',
+    layers: { bmkg:true, usgs:true, tsunami:true, volcano:true, hazard:true, trench:true, sweep:true },
+    map: { cLon:118.0, cLat:-2.4, zoom:1.0, drag:false, sx:0, sy:0, slon:0, slat:0, hover:null, hits:[] },
+    seismoBuf: [],
+    seismoSpike: 0,
+    sweepAngle: 0,
+    alarmLoop: 0,
+    alarmActive: false,
+    audioCtx: null,
+    clearArmed: false,
+    refPlace: { name:'Tujuh Bukit / Banyuwangi', lat:-8.483, lon:114.150 }
+  };
+
+  /* ---------------- Utilitas ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function qs(s, r){ return (r || document).querySelector(s); }
+  function qsa(s, r){ return Array.from((r || document).querySelectorAll(s)); }
+  function esc(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmtN(v, d){ return (v == null || !isFinite(v)) ? '—' : Number(v).toFixed(d).replace('.', ','); }
+  function toastE(msg){
+    var t = $('toast');
+    if (t){ t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+  }
+  function inIndoBox(lat, lon){
+    return isFinite(lat) && isFinite(lon) && lat >= -14.5 && lat <= 11.5 && lon >= 88.5 && lon <= 146.0;
+  }
+  function distKm(lat1, lon1, lat2, lon2){
+    if (![lat1,lon1,lat2,lon2].every(isFinite)) return null;
+    var R = 6371, r = Math.PI/180;
+    var dLat = (lat2-lat1)*r, dLon = (lon2-lon1)*r;
+    var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+  function relTime(iso){
+    var ts = typeof iso === 'number' ? iso : Date.parse(iso);
+    if (!isFinite(ts)) return '';
+    var d = Math.floor((Date.now() - ts) / 1000);
+    if (d < 0) return 'baru saja';
+    if (d < 60) return d + ' dtk lalu';
+    if (d < 3600) return Math.floor(d/60) + ' mnt lalu';
+    if (d < 86400) return Math.floor(d/3600) + ' jam lalu';
+    return Math.floor(d/86400) + ' hr lalu';
+  }
+  function fmtWib(iso){
+    var ts = typeof iso === 'number' ? iso : Date.parse(iso);
+    if (!isFinite(ts)) return String(iso || '—');
+    try {
+      return new Intl.DateTimeFormat('id-ID', {
+        timeZone:'Asia/Jakarta', day:'2-digit', month:'short', year:'numeric',
+        hour:'2-digit', minute:'2-digit', second:'2-digit'
+      }).format(new Date(ts)) + ' WIB';
+    } catch(e){ return new Date(ts).toLocaleString('id-ID'); }
+  }
+  function magColor(m, isTsu){
+    if (isTsu || m >= 6.0) return '#ff4b6e';
+    if (m >= 5.0) return '#ffce6b';
+    if (m >= 4.0) return '#7cf9b0';
+    return '#38e8ff';
+  }
+  function depthCat(km){
+    if (!isFinite(km)) return '—';
+    if (km < 70) return 'Dangkal';
+    if (km <= 300) return 'Menengah';
+    return 'Dalam';
+  }
+  function parseDepth(s){
+    var m = String(s || '').match(/[\d.,]+/);
+    return m ? parseFloat(m[0].replace(',','.')) : NaN;
+  }
+  function parseCoords(s){
+    var p = String(s || '').split(',');
+    if (p.length >= 2){
+      var la = parseFloat(p[0]), lo = parseFloat(p[1]);
+      if (isFinite(la) && isFinite(lo)) return { lat:la, lon:lo };
+    }
+    return { lat:NaN, lon:NaN };
+  }
+  function isBmkgTsunamiPot(pot){
+    var s = String(pot || '').toLowerCase();
+    if (!s) return false;
+    if (/tidak\s+berpotensi\s+tsunami/.test(s)) return false;
+    if (/berpotensi\s+tsunami|peringatan\s+dini\s+tsunami|status\s+(awas|siaga|waspada)\s+tsunami/.test(s)) return true;
+    return false;
+  }
+  function fetchJsonTimeout(url, ms){
+    return new Promise(function(resolve, reject){
+      var ctl = ('AbortController' in window) ? new AbortController() : null;
+      var to = setTimeout(function(){ if (ctl) try{ ctl.abort(); }catch(e){} reject(new Error('timeout')); }, ms || 11000);
+      fetch(url, ctl ? { signal:ctl.signal, mode:'cors' } : { mode:'cors' })
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(j){ clearTimeout(to); resolve(j); })
+        .catch(function(e){ clearTimeout(to); reject(e); });
+    });
+  }
+
+  /* ---------------- Persistensi ---------------- */
+  function loadCfg(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(LS_CFG) || '{}');
+      return Object.assign({}, DEFAULT_CFG, raw);
+    } catch(e){ return Object.assign({}, DEFAULT_CFG); }
+  }
+  function saveCfg(){
+    try { localStorage.setItem(LS_CFG, JSON.stringify(STATE.cfg)); } catch(e){}
+  }
+  function loadHistory(){
+    try {
+      var arr = JSON.parse(localStorage.getItem(LS_HIST) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+  function saveHistory(){
+    try {
+      if (STATE.history.length > 500) STATE.history.length = 500;
+      localStorage.setItem(LS_HIST, JSON.stringify(STATE.history));
+    } catch(e){}
+  }
+  function logHist(rec){
+    if (!rec || !rec.uid) return false;
+    if (rec.kind !== 'alarm' && STATE.history.some(function(h){ return h.uid === rec.uid; })) return false;
+    STATE.history.unshift({
+      uid: rec.uid,
+      recordedAt: new Date().toISOString(),
+      eventTime: rec.eventTime || new Date().toISOString(),
+      kind: rec.kind || 'gempa',
+      title: rec.title || '',
+      detail: rec.detail || '',
+      mag: isFinite(rec.mag) ? rec.mag : null,
+      depth: isFinite(rec.depth) ? rec.depth : null,
+      lat: isFinite(rec.lat) ? rec.lat : null,
+      lon: isFinite(rec.lon) ? rec.lon : null,
+      source: rec.source || '',
+      status: rec.status || 'TERCATAT',
+      mode: rec.mode || 'LIVE'
+    });
+    STATE.history.sort(function(a, b){ return Date.parse(b.recordedAt) - Date.parse(a.recordedAt); });
+    saveHistory();
+    return true;
+  }
+  function saveCache(){
+    try {
+      localStorage.setItem(LS_CACHE, JSON.stringify({
+        ts: Date.now(), latestEq: STATE.latestEq, bmkgM5: STATE.bmkgM5,
+        bmkgFelt: STATE.bmkgFelt, usgsEq: STATE.usgsEq.slice(0, 60),
+        volcanoes: STATE.volcanoes, hazards: STATE.hazards
+      }));
+    } catch(e){}
+  }
+  function loadCache(){
+    try {
+      var c = JSON.parse(localStorage.getItem(LS_CACHE) || 'null');
+      if (!c) return false;
+      STATE.latestEq = c.latestEq || null;
+      STATE.bmkgM5 = c.bmkgM5 || [];
+      STATE.bmkgFelt = c.bmkgFelt || [];
+      STATE.usgsEq = c.usgsEq || [];
+      STATE.volcanoes = c.volcanoes || [];
+      STATE.hazards = c.hazards || [];
+      STATE.lastSync = c.ts || null;
+      return true;
+    } catch(e){ return false; }
+  }
+
+  /* ---------------- Audio Alarm & Voice Engine ---------------- */
+  function getAudioCtx(){
+    if (!STATE.audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) try { STATE.audioCtx = new AC(); } catch(e){}
+    }
+    if (STATE.audioCtx && STATE.audioCtx.state === 'suspended'){
+      try { STATE.audioCtx.resume(); } catch(e){}
+    }
+    return STATE.audioCtx;
+  }
+  function playToneBurst(profile, vol){
+    var ctx = getAudioCtx();
+    if (!ctx || vol <= 0.001) return;
+    var now = ctx.currentTime;
+    try {
+      if (profile === 'siren'){
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.linearRampToValueAtTime(980, now + 0.45);
+        osc.frequency.linearRampToValueAtTime(520, now + 0.9);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.01, vol * 0.28), now + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+        var filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 1800;
+        osc.connect(filt); filt.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.95);
+      } else if (profile === 'soft'){
+        [659.25, 880, 1046.5].forEach(function(freq, i){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = freq;
+          var t0 = now + i * 0.16;
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.01, vol * 0.25), t0 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.45);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t0); o.stop(t0 + 0.48);
+        });
+      } else {
+        // Radar dual ping
+        [0, 0.28].forEach(function(off, i){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          var t0 = now + off;
+          o.frequency.setValueAtTime(i ? 1120 : 880, t0);
+          o.frequency.exponentialRampToValueAtTime(i ? 740 : 620, t0 + 0.22);
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.01, vol * 0.32), t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.24);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t0); o.stop(t0 + 0.26);
+        });
+      }
+    } catch(e){}
+  }
+  function speakAlert(txt){
+    if (!STATE.cfg.voice || !('speechSynthesis' in window)) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'id-ID'; u.rate = 1.0; u.pitch = 1.0; u.volume = Math.max(0.2, STATE.cfg.volume);
+      if (window.SIRI && window.SIRI.voice) u.voice = window.SIRI.voice;
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }
+  function notifyBrowser(title, body){
+    if (!STATE.cfg.notif || !('Notification' in window)) return;
+    if (Notification.permission === 'granted'){
+      try { new Notification(title, { body: body, tag: 'mh-ews-alert' }); } catch(e){}
+    }
+  }
+  function stopAlarm(){
+    clearInterval(STATE.alarmLoop); STATE.alarmLoop = 0;
+    STATE.alarmActive = false;
+    STATE.seismoSpike = 0;
+    var b = $('ewsBanner'); if (b) b.classList.remove('on');
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
+  }
+  function triggerAlarm(opts){
+    // opts: { kind, level:'alert'|'warn'|'info', tag, title, desc, sim:bool, event:obj|null, sound:bool }
+    var isSim = !!opts.sim;
+    var b = $('ewsBanner');
+    if (b){
+      b.className = 'on' + (opts.level === 'warn' ? ' lvl-warn' : (opts.level === 'info' ? ' lvl-info' : ''));
+      $('ewsBanTag').textContent = opts.tag || (opts.kind || 'PERINGATAN').toUpperCase();
+      var simTag = $('ewsBanSim'); if (simTag) simTag.style.display = isSim ? 'inline-flex' : 'none';
+      $('ewsBanIc').textContent = opts.kind === 'tsunami' ? '🌊' : (opts.kind === 'gunung' ? '🌋' : (opts.kind === 'bencana' ? '⚠️' : '📡'));
+      $('ewsBanTitle').textContent = opts.title || 'Peringatan Dini Bencana';
+      $('ewsBanDesc').textContent = opts.desc || '';
+      b._event = opts.event || null;
+      b._kind = opts.kind || 'gempa';
+    }
+    STATE.alarmActive = true;
+    STATE.seismoSpike = opts.kind === 'tsunami' ? 1.0 : (opts.level === 'alert' ? 0.9 : 0.6);
+
+    logHist({
+      uid: 'alm-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),
+      eventTime: new Date().toISOString(),
+      kind: 'alarm',
+      title: (isSim ? '[SIMULASI] ' : '') + (opts.title || 'Alarm EWS'),
+      detail: opts.desc || '',
+      mag: opts.event && isFinite(opts.event.mag) ? opts.event.mag : null,
+      source: isSim ? 'Simulasi Lokal' : (opts.event && opts.event.source) || 'EWS Engine',
+      status: opts.level === 'alert' ? 'ALARM KRITIS' : 'ALARM AKTIF',
+      mode: isSim ? 'SIMULASI' : 'LIVE'
+    });
+    renderHistory();
+
+    var canSound = opts.sound !== false && (isSim ? STATE.cfg.volume > 0 : STATE.cfg.master);
+    if (canSound){
+      var profile = opts.kind === 'tsunami' ? 'siren' : STATE.cfg.tone;
+      playToneBurst(profile, STATE.cfg.volume);
+      clearInterval(STATE.alarmLoop);
+      var rounds = 0, maxRounds = opts.kind === 'tsunami' ? 5 : 3;
+      STATE.alarmLoop = setInterval(function(){
+        rounds++;
+        if (rounds >= maxRounds || !STATE.alarmActive){ clearInterval(STATE.alarmLoop); STATE.alarmLoop = 0; return; }
+        playToneBurst(profile, STATE.cfg.volume);
+      }, profile === 'siren' ? 1200 : 1050);
+    }
+    if (!isSim && STATE.cfg.voice){ speakAlert((opts.title || '') + '. ' + (opts.desc || '')); }
+    else if (isSim && STATE.cfg.voice){ speakAlert('Simulasi alarm. ' + (opts.title || '') + '. ' + (opts.desc || '')); }
+    if (!isSim){ notifyBrowser(opts.title, opts.desc); }
+  }
+  function testAlarm(kind){
+    getAudioCtx();
+    if (kind === 'tsunami'){
+      triggerAlarm({
+        kind:'tsunami', level:'alert', tag:'EWS TSUNAMI', sim:true,
+        title:'SIMULASI: Peringatan Dini Tsunami — Status AWAS',
+        desc:'Contoh skenario gempa M 7,6 kedalaman 15 km di Samudra Hindia. Evakuasi prinsip 20-20-20. Ini hanya uji coba suara & tampilan.'
+      });
+    } else if (kind === 'gunung'){
+      triggerAlarm({
+        kind:'gunung', level:'warn', tag:'ERUPSI GUNUNG', sim:true,
+        title:'SIMULASI: Aktivitas Erupsi Gunung Api Meningkat',
+        desc:'Contoh peringatan erupsi abu vulkanik. Periksa radius aman resmi PVMBG di MAGMA Indonesia. Ini hanya uji coba.'
+      });
+    } else {
+      triggerAlarm({
+        kind:'gempa', level:'alert', tag:'GEMPA BMKG', sim:true,
+        title:'SIMULASI: Gempa Signifikan M 6,4 — Kedalaman 18 km',
+        desc:'Contoh skenario guncangan IV–V MMI selatan Jawa Timur. Tidak berpotensi tsunami. Ini hanya uji coba sistem alarm.'
+      });
+    }
+    toastE('Uji alarm simulasi dijalankan');
+  }
+
+  /* ---------------- Fetch & Normalisasi Live APIs ---------------- */
+  function normBmkg(g, tag){
+    if (!g) return null;
+    var c = parseCoords(g.Coordinates);
+    var mag = parseFloat(String(g.Magnitude || '0').replace(',','.'));
+    var depth = parseDepth(g.Kedalaman);
+    var iso = g.DateTime || '';
+    var pot = g.Potensi || '';
+    var dir = g.Dirasakan || '';
+    var tsu = isBmkgTsunamiPot(pot);
+    var id = 'bmkg-' + (iso || (g.Tanggal + '_' + g.Jam)) + '-' + (g.Coordinates || '');
+    return {
+      uid: id, kind: tsu ? 'tsunami' : 'gempa', source: 'BMKG', subTag: tag,
+      mag: isFinite(mag) ? mag : 0, depth: depth, lat: c.lat, lon: c.lon,
+      time: iso, wib: (g.Tanggal ? g.Tanggal + ' · ' : '') + (g.Jam || ''),
+      place: g.Wilayah || 'Wilayah Indonesia',
+      potensi: pot, dirasakan: dir,
+      shakemap: g.Shakemap || '',
+      tsunami: tsu,
+      url: 'https://www.bmkg.go.id/gempabumi/gempabumi-dirasakan'
+    };
+  }
+
+  async function fetchBMKG(){
+    var ok = false;
+    var tryPair = async function(primary, legacy){
+      try { return await fetchJsonTimeout(primary, 9500); }
+      catch(e){ return await fetchJsonTimeout(legacy, 9500); }
+    };
+    try {
+      var res = await Promise.allSettled([
+        tryPair('https://www.bmkg.go.id/publik/gempa', 'https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json'),
+        tryPair('https://www.bmkg.go.id/publik/gempa/m5', 'https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json'),
+        tryPair('https://www.bmkg.go.id/publik/gempa/dirasakan', 'https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json')
+      ]);
+      if (res[0].status === 'fulfilled' && res[0].value && res[0].value.Infogempa){
+        var g = res[0].value.Infogempa.gempa;
+        STATE.latestEq = normBmkg(Array.isArray(g) ? g[0] : g, 'AUTO');
+        ok = true;
+      }
+      if (res[1].status === 'fulfilled' && res[1].value && res[1].value.Infogempa){
+        var m5 = res[1].value.Infogempa.gempa || [];
+        STATE.bmkgM5 = (Array.isArray(m5) ? m5 : [m5]).map(function(x){ return normBmkg(x, 'M5+'); }).filter(Boolean);
+        ok = true;
+      }
+      if (res[2].status === 'fulfilled' && res[2].value && res[2].value.Infogempa){
+        var dr = res[2].value.Infogempa.gempa || [];
+        STATE.bmkgFelt = (Array.isArray(dr) ? dr : [dr]).map(function(x){ return normBmkg(x, 'MMI'); }).filter(Boolean);
+        ok = true;
+      }
+    } catch(e){}
+    STATE.sources.bmkg = ok ? 'ok' : (STATE.latestEq || STATE.bmkgM5.length ? 'warn' : 'err');
+    return ok;
+  }
+
+  async function fetchUSGS(){
+    try {
+      var d = await fetchJsonTimeout('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson', 10000);
+      var feats = (d && d.features) || [];
+      STATE.usgsEq = feats.map(function(f){
+        var p = f.properties || {}, c = (f.geometry && f.geometry.coordinates) || [];
+        var tsu = p.tsunami === 1;
+        return {
+          uid: 'usgs-' + (f.id || p.time),
+          kind: tsu ? 'tsunami' : 'gempa',
+          source: 'USGS', subTag: 'RING',
+          mag: isFinite(p.mag) ? +p.mag : 0,
+          depth: isFinite(c[2]) ? +c[2] : NaN,
+          lat: +c[1], lon: +c[0],
+          time: p.time ? new Date(p.time).toISOString() : '',
+          wib: p.time ? fmtWib(p.time) : '',
+          place: p.place || 'Unknown region',
+          potensi: tsu ? 'Flag Peringatan Tsunami USGS aktif' : 'Tidak ada flag tsunami USGS',
+          dirasakan: p.mmi ? ('MMI ' + Number(p.mmi).toFixed(1)) : '',
+          tsunami: tsu,
+          url: p.url || 'https://earthquake.usgs.gov/earthquakes/map/'
+        };
+      });
+      STATE.sources.usgs = 'ok';
+      return true;
+    } catch(e){
+      STATE.sources.usgs = STATE.usgsEq.length ? 'warn' : 'err';
+      return false;
+    }
+  }
+
+  async function fetchEONET(){
+    try {
+      var res = await Promise.allSettled([
+        fetchJsonTimeout('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&category=volcanoes,severeStorms,floods,landslides,drought,dustHaze,tempExtremes&limit=90', 11000),
+        fetchJsonTimeout('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&category=wildfires&limit=45', 11000)
+      ]);
+      var raw = [];
+      res.forEach(function(r){
+        if (r.status === 'fulfilled' && r.value && Array.isArray(r.value.events)){
+          raw = raw.concat(r.value.events);
+        }
+      });
+      var seen = {}, vols = [], oth = [];
+      raw.forEach(function(ev){
+        if (!ev || seen[ev.id]) return;
+        seen[ev.id] = 1;
+        var cat = (ev.categories && ev.categories[0] && ev.categories[0].id) || 'wildfires';
+        var geoms = ev.geometry || [];
+        var g = geoms[geoms.length - 1];
+        if (!g || !g.coordinates) return;
+        var lon = NaN, lat = NaN;
+        if (typeof g.coordinates[0] === 'number'){ lon = g.coordinates[0]; lat = g.coordinates[1]; }
+        else if (Array.isArray(g.coordinates[0]) && Array.isArray(g.coordinates[0][0])){
+          lon = g.coordinates[0][0][0]; lat = g.coordinates[0][0][1];
+        }
+        if (!isFinite(lat) || !isFinite(lon)) return;
+        var ci = CAT_INFO[cat] || { label: cat, ic:'⚠️', cls:'dro', color:'#ffce6b' };
+        var obj = {
+          uid: 'eonet-' + ev.id,
+          kind: cat === 'volcanoes' ? 'gunung' : 'bencana',
+          cat: cat, catLabel: ci.label, ic: ci.ic, cls: ci.cls, color: ci.color,
+          title: ev.title || ci.label,
+          place: ev.title || ci.label,
+          lat: lat, lon: lon,
+          time: g.date || '',
+          wib: g.date ? fmtWib(g.date) : '',
+          source: 'NASA EONET',
+          sourceUrl: (ev.sources && ev.sources[0] && ev.sources[0].url) || ev.link || 'https://eonet.gsfc.nasa.gov/',
+          url: (ev.sources && ev.sources[0] && ev.sources[0].url) || ev.link || 'https://eonet.gsfc.nasa.gov/'
+        };
+        if (cat === 'volcanoes') vols.push(obj); else oth.push(obj);
+      });
+      STATE.volcanoes = vols;
+      STATE.hazards = oth;
+      STATE.sources.eonet = 'ok';
+      return true;
+    } catch(e){
+      STATE.sources.eonet = (STATE.volcanoes.length || STATE.hazards.length) ? 'warn' : 'err';
+      return false;
+    }
+  }
+
+  function scopedList(list){
+    if (STATE.cfg.scope === 'global') return list;
+    return list.filter(function(x){ return inIndoBox(x.lat, x.lon); });
+  }
+
+  function evaluateTsunami(){
+    var allEq = [];
+    if (STATE.latestEq) allEq.push(STATE.latestEq);
+    allEq = allEq.concat(STATE.bmkgM5).concat(scopedList(STATE.usgsEq));
+
+    var official = allEq.find(function(e){
+      return e.tsunami && (Date.now() - Date.parse(e.time || 0)) < 12 * 3600 * 1000;
+    });
+    if (official){
+      STATE.tsunamiStatus = {
+        level:'alert', label:'AWAS / POTENSI',
+        title:'Peringatan Potensi Tsunami Terdeteksi!',
+        desc: official.source + ': M ' + fmtN(official.mag,1) + ' — ' + official.place + ' (' + (official.potensi || 'Cek InaTEWS segera') + ').',
+        event: official
+      };
+      return;
+    }
+    var watch = allEq.find(function(e){
+      var ageH = (Date.now() - Date.parse(e.time || 0)) / 3600000;
+      return ageH < 24 && e.mag >= 6.5 && isFinite(e.depth) && e.depth <= 70;
+    });
+    if (watch){
+      STATE.tsunamiStatus = {
+        level:'warn', label:'WASPADA',
+        title:'Pemantauan Gempa Laut Dangkal Signifikan',
+        desc:'Screening teknis mendeteksi M ' + fmtN(watch.mag,1) + ' kedalaman ' + fmtN(watch.depth,0) + ' km (' + watch.place + '). Verifikasi status resmi di InaTEWS BMKG.',
+        event: watch
+      };
+      return;
+    }
+    STATE.tsunamiStatus = {
+      level:'ok', label:'AMAN',
+      title:'Tidak Ada Ancaman Tsunami Aktif',
+      desc:'Seluruh rilis gempa terbaru BMKG' + (STATE.sources.usgs === 'ok' ? ' & USGS' : '') + ' tidak menunjukkan potensi tsunami. Pemindaian berjalan otomatis.'
+    };
+  }
+
+  function processNewEventsAndHistory(isInitial){
+    var freshAlerts = [];
+    var eqs = [];
+    if (STATE.latestEq) eqs.push(STATE.latestEq);
+    eqs = eqs.concat(STATE.bmkgM5.slice(0,10)).concat(STATE.bmkgFelt.slice(0,10));
+
+    eqs.forEach(function(e){
+      var added = logHist({
+        uid: e.uid, eventTime: e.time, kind: e.tsunami ? 'tsunami' : 'gempa',
+        title: 'M ' + fmtN(e.mag,1) + ' — ' + e.place,
+        detail: 'Kedalaman ' + (isFinite(e.depth)?fmtN(e.depth,0)+' km':'—') + (e.dirasakan ? ' · ' + e.dirasakan : '') + (e.potensi ? ' · ' + e.potensi : ''),
+        mag: e.mag, depth: e.depth, lat: e.lat, lon: e.lon, source: e.source,
+        status: e.tsunami ? 'POTENSI TSUNAMI' : (e.subTag === 'MMI' ? 'DIRASAKAN' : 'INFO GEMPA')
+      });
+      if (!STATE.seenIds[e.uid]){
+        STATE.seenIds[e.uid] = 1;
+        if (!isInitial && added){
+          if (e.tsunami && STATE.cfg.tsu) freshAlerts.push({ kind:'tsunami', level:'alert', tag:'EWS TSUNAMI', title:'PERINGATAN POTENSI TSUNAMI: M ' + fmtN(e.mag,1), desc: e.place + ' · ' + (e.potensi || ''), event:e });
+          else if (STATE.cfg.eq && (e.mag >= STATE.cfg.minMag || (STATE.cfg.felt && e.dirasakan))) freshAlerts.push({ kind:'gempa', level: e.mag >= 6 ? 'alert' : 'warn', tag:'GEMPA BMKG', title:'Gempa Baru M ' + fmtN(e.mag,1) + ' — ' + e.place, desc:'Kedalaman ' + (isFinite(e.depth)?fmtN(e.depth,0)+' km':'—') + (e.dirasakan ? ' · ' + e.dirasakan : ''), event:e });
+        }
+      }
+    });
+
+    scopedList(STATE.volcanoes).forEach(function(v){
+      var added = logHist({
+        uid: v.uid, eventTime: v.time, kind: 'gunung',
+        title: v.title, detail: 'Deteksi erupsi satelit / GVP (cek PVMBG MAGMA)',
+        lat: v.lat, lon: v.lon, source: v.source, status: 'AKTIF EONET'
+      });
+      if (!STATE.seenIds[v.uid]){
+        STATE.seenIds[v.uid] = 1;
+        if (!isInitial && added && STATE.cfg.vol){
+          freshAlerts.push({ kind:'gunung', level:'warn', tag:'ERUPSI GUNUNG', title:'Erupsi Gunung Baru: ' + v.title, desc:'Koordinat ' + fmtN(v.lat,2) + ', ' + fmtN(v.lon,2) + ' · Rujuk MAGMA Indonesia untuk status PVMBG.', event:v });
+        }
+      }
+    });
+
+    scopedList(STATE.hazards).slice(0, 20).forEach(function(h){
+      var added = logHist({
+        uid: h.uid, eventTime: h.time, kind: 'bencana',
+        title: h.catLabel + ': ' + h.title, detail: 'Deteksi multi-bencana NASA EONET',
+        lat: h.lat, lon: h.lon, source: h.source, status: 'AKTIF'
+      });
+      if (!STATE.seenIds[h.uid]){
+        STATE.seenIds[h.uid] = 1;
+        if (!isInitial && added && STATE.cfg.oth){
+          freshAlerts.push({ kind:'bencana', level:'info', tag:h.catLabel.toUpperCase(), title: h.catLabel + ' Terdeteksi: ' + h.title, desc:'Sumber NASA EONET Live.', event:h });
+        }
+      }
+    });
+
+    if (isInitial && STATE.tsunamiStatus.level === 'alert' && STATE.cfg.tsu){
+      freshAlerts.push({
+        kind:'tsunami', level:'alert', tag:'EWS TSUNAMI',
+        title: STATE.tsunamiStatus.title, desc: STATE.tsunamiStatus.desc, event: STATE.tsunamiStatus.event
+      });
+    }
+
+    if (freshAlerts.length){
+      freshAlerts.sort(function(a,b){
+        var r = { alert:3, warn:2, info:1 };
+        return (r[b.level]||0) - (r[a.level]||0);
+      });
+      triggerAlarm(freshAlerts[0]);
+    }
+  }
+
+  async function refreshAll(manual){
+    if (STATE.syncing) return;
+    STATE.syncing = true;
+    var rb = $('ewsRefreshBtn'); if (rb) rb.classList.add('spin');
+    var firstLoad = !STATE.booted;
+    await Promise.allSettled([fetchBMKG(), fetchUSGS(), fetchEONET()]);
+    STATE.lastSync = Date.now();
+    evaluateTsunami();
+    processNewEventsAndHistory(firstLoad);
+    STATE.booted = true;
+    if (!STATE.selected){
+      STATE.selected = STATE.latestEq || STATE.bmkgM5[0] || scopedList(STATE.usgsEq)[0] || scopedList(STATE.volcanoes)[0] || null;
+    }
+    saveCache();
+    renderAll();
+    if (rb) rb.classList.remove('spin');
+    STATE.syncing = false;
+    STATE.countdown = STATE.cfg.intervalSec || 30;
+    if (manual) toastE('Data radar diperbarui · ' + (STATE.sources.bmkg === 'ok' ? 'BMKG Live OK' : 'Mode Cadangan/Cache'));
+  }
+
+  /* ---------------- Render UI ---------------- */
+  function renderStatusChrome(){
+    var s = STATE.sources;
+    function setPill(id, st){
+      var el = $(id); if (!el) return;
+      el.className = 'ewsSrcPill ' + (st === 'ok' ? 'ok' : (st === 'warn' ? 'warn' : (st === 'err' ? 'err' : '')));
+    }
+    setPill('srcBmkg', s.bmkg);
+    setPill('srcUsgs', s.usgs);
+    setPill('srcEonet', s.eonet);
+    var st = $('ewsSyncTxt');
+    if (st){
+      st.textContent = STATE.lastSync ? ('Pembaruan terakhir: ' + fmtWib(STATE.lastSync)) : 'Belum tersinkron';
+    }
+    var eq = STATE.latestEq || STATE.bmkgM5[0] || scopedList(STATE.usgsEq)[0];
+    var vols = scopedList(STATE.volcanoes);
+    var hzs = scopedList(STATE.hazards);
+
+    var km = $('ewsKpiMag'); if (km){ km.textContent = eq ? 'M ' + fmtN(eq.mag,1) : '—'; km.className = eq ? (eq.mag >= 6 ? 'alert' : (eq.mag >= 5 ? 'warn' : 'ok')) : ''; }
+    var kt = $('ewsKpiTsu'); if (kt){ kt.textContent = STATE.tsunamiStatus.level === 'alert' ? 'AWAS' : (STATE.tsunamiStatus.level === 'warn' ? 'WASPADA' : 'AMAN'); kt.className = STATE.tsunamiStatus.level; }
+    var kv = $('ewsKpiVol'); if (kv){ kv.textContent = vols.length + ' Aktif'; kv.className = vols.length ? 'warn' : 'ok'; }
+    var kh = $('ewsKpiHaz'); if (kh){ kh.textContent = hzs.length; kh.className = hzs.length ? '' : 'ok'; }
+
+    // Topbar & tab indicator
+    var dot = $('tabGempaDot'), chip = $('ewsChip'), cmag = $('ewsChipMag');
+    var lvl = STATE.tsunamiStatus.level === 'alert' || (eq && eq.mag >= 6.5) ? 'alert' : (STATE.tsunamiStatus.level === 'warn' || (eq && eq.mag >= 5.5) ? 'warn' : 'ok');
+    if (dot) dot.className = 'tabGempaDot' + (lvl === 'ok' ? '' : ' ' + lvl);
+    if (chip) chip.className = lvl === 'ok' ? '' : lvl;
+    if (cmag) cmag.textContent = eq ? 'M' + fmtN(eq.mag,1) : 'EWS';
+
+    // Status strip
+    var scT = $('scTsunami'); if (scT){ scT.className = 'ewsGlass ewsSC ' + STATE.tsunamiStatus.level; }
+    if ($('scTsuVal')) $('scTsuVal').textContent = STATE.tsunamiStatus.label;
+    if ($('scTsuBadge')){ $('scTsuBadge').textContent = STATE.tsunamiStatus.level === 'ok' ? 'NORMAL' : STATE.tsunamiStatus.level.toUpperCase(); $('scTsuBadge').className = 'ewsBadge ' + STATE.tsunamiStatus.level; }
+    if ($('scTsuDesc')) $('scTsuDesc').textContent = STATE.tsunamiStatus.desc;
+
+    var scE = $('scGempa');
+    if (eq){
+      if ($('scEqVal')) $('scEqVal').textContent = 'M ' + fmtN(eq.mag,1) + ' · ' + (isFinite(eq.depth)?fmtN(eq.depth,0)+' km':'—');
+      if ($('scEqDesc')) $('scEqDesc').textContent = eq.place + ' (' + relTime(eq.time) + ')';
+      if ($('scEqBadge')){ $('scEqBadge').textContent = eq.source; $('scEqBadge').className = 'ewsBadge ' + (eq.mag >= 6 ? 'alert' : (eq.mag >= 5 ? 'warn' : 'cyan')); }
+      if (scE) scE.className = 'ewsGlass ewsSC ' + (eq.mag >= 6 ? 'alert' : (eq.mag >= 5 ? 'warn' : ''));
+    }
+    if ($('scVolVal')) $('scVolVal').textContent = vols.length + ' Aktif';
+    if ($('scVolDesc')) $('scVolDesc').textContent = vols.length ? vols.slice(0,3).map(function(v){ return v.title.replace(/ Volcano.*$/i,''); }).join(', ') : 'Tidak ada deteksi erupsi terbuka di cakupan ini.';
+    if ($('scOthVal')) $('scOthVal').textContent = hzs.length + ' Kejadian';
+    if ($('scOthDesc')){
+      var counts = {}; hzs.forEach(function(h){ counts[h.catLabel] = (counts[h.catLabel]||0) + 1; });
+      var sum = Object.keys(counts).slice(0,3).map(function(k){ return k + ' (' + counts[k] + ')'; }).join(', ');
+      $('scOthDesc').textContent = sum || 'Tidak ada deteksi bencana hidrometeorologi terbuka.';
+    }
+
+    // Alarm button sync
+    var ab = $('ewsAlarmBtn'), al = $('ewsAlarmLbl');
+    if (ab){ ab.className = 'ewsBtn ' + (STATE.cfg.master ? 'alarmOn' : 'alarmOff'); ab.setAttribute('aria-pressed', String(!!STATE.cfg.master)); }
+    if (al) al.textContent = STATE.cfg.master ? 'Alarm: ON' : 'Alarm: OFF';
+  }
+
+  function renderInspector(){
+    var ev = STATE.selected || STATE.latestEq;
+    if (!ev) return;
+    var isEq = (ev.kind === 'gempa' || ev.kind === 'tsunami');
+    var mb = $('inspMag');
+    if (mb){
+      if (isEq){
+        mb.className = 'ewsMagBig ' + (ev.tsunami || ev.mag >= 6 ? 'm6' : (ev.mag >= 5 ? 'm5' : ''));
+        mb.innerHTML = fmtN(ev.mag,1) + '<small>MAG</small>';
+      } else {
+        mb.className = 'ewsMagBig vol';
+        mb.innerHTML = (ev.ic || '⚠️') + '<small>' + esc((ev.catLabel || 'EWS').slice(0,6)) + '</small>';
+      }
+    }
+    var tp = $('inspType'); if (tp){ tp.textContent = isEq ? (ev.tsunami ? 'TSUNAMI RISK' : ('GEMPA ' + ev.source)) : (ev.catLabel || 'BENCANA').toUpperCase(); tp.className = 'ewsBadge ' + (ev.tsunami ? 'alert' : (isEq ? 'cyan' : 'warn')); }
+    var al = $('inspAlert'); if (al){
+      if (isEq){ al.textContent = ev.tsunami ? 'POTENSI TSUNAMI' : (ev.mag >= 6 ? 'KUAT' : (ev.mag >= 5 ? 'SIGNIFIKAN' : 'TERPANTAU')); al.className = 'ewsBadge ' + (ev.tsunami || ev.mag >= 6 ? 'alert' : (ev.mag >= 5 ? 'warn' : 'ok')); }
+      else { al.textContent = 'AKTIF EONET'; al.className = 'ewsBadge warn'; }
+    }
+    if ($('inspTitle')) $('inspTitle').textContent = ev.place || ev.title || '—';
+    if ($('inspTime')) $('inspTime').textContent = (ev.wib || fmtWib(ev.time)) + (ev.time ? ' · ' + relTime(ev.time) : '');
+    var d = distKm(STATE.refPlace.lat, STATE.refPlace.lon, ev.lat, ev.lon);
+    var kv = $('inspKv');
+    if (kv){
+      kv.innerHTML =
+        '<div class="ewsKv"><span>Koordinat</span><b>' + fmtN(ev.lat,2) + ', ' + fmtN(ev.lon,2) + '</b></div>' +
+        '<div class="ewsKv"><span>' + (isEq ? 'Kedalaman' : 'Kategori') + '</span><b>' + (isEq ? (isFinite(ev.depth) ? fmtN(ev.depth,0) + ' km (' + depthCat(ev.depth) + ')' : '—') : esc(ev.catLabel || '—')) + '</b></div>' +
+        '<div class="ewsKv"><span>Jarak ke Ref.</span><b>' + (d != null ? Math.round(d).toLocaleString('id-ID') + ' km' : '—') + '</b></div>' +
+        '<div class="ewsKv"><span>Sumber</span><b>' + esc(ev.source || '—') + '</b></div>';
+    }
+    var mmi = $('inspMmi');
+    if (mmi){
+      if (ev.dirasakan){
+        mmi.innerHTML = String(ev.dirasakan).split(',').map(function(x){ return '<span class="ewsMmiChip">' + esc(x.trim()) + '</span>'; }).join('');
+      } else mmi.innerHTML = '';
+    }
+    var note = $('inspNote');
+    if (note){
+      note.textContent = isEq
+        ? (ev.potensi || 'Tidak ada keterangan potensi tsunami tambahan.')
+        : 'Deteksi anomali satelit / Smithsonian GVP via NASA EONET. Cek status resmi di MAGMA Indonesia / BNPB.';
+    }
+    var lk = $('inspLink'); if (lk) lk.href = ev.url || 'https://www.bmkg.go.id/';
+  }
+
+  function renderQuickFeed(){
+    var box = $('ewsQuickFeed'); if (!box) return;
+    var items = [];
+    if (STATE.latestEq) items.push(STATE.latestEq);
+    STATE.bmkgM5.slice(0,2).forEach(function(x){ if (!items.some(function(i){ return i.uid === x.uid; })) items.push(x); });
+    scopedList(STATE.volcanoes).slice(0,2).forEach(function(x){ items.push(x); });
+    scopedList(STATE.hazards).slice(0,2).forEach(function(x){ items.push(x); });
+    items = items.slice(0,6);
+    if (!items.length){
+      box.innerHTML = '<div class="ewsGlass ewsMiniCard" style="grid-column:1/-1;text-align:center;color:#9eb7d4">Menunggu data kejadian terbaru&hellip;</div>';
+      return;
+    }
+    box.innerHTML = items.map(function(it, i){
+      var isEq = it.kind === 'gempa' || it.kind === 'tsunami';
+      var bCls = it.tsunami || (isEq && it.mag >= 6) ? 'alert' : ((isEq && it.mag >= 5) || it.kind === 'gunung' ? 'warn' : 'cyan');
+      var tag = isEq ? ('M ' + fmtN(it.mag,1) + ' · ' + it.source) : (it.ic + ' ' + it.catLabel);
+      return '<div class="ewsGlass ewsMiniCard" data-qf-idx="' + i + '">' +
+        '<div class="top"><span class="ewsBadge ' + bCls + '">' + esc(tag) + '</span><span style="font-size:10px;color:#8fa8c8">' + esc(relTime(it.time)) + '</span></div>' +
+        '<b>' + esc(it.place || it.title) + '</b>' +
+        '<p>' + esc(isEq ? ('Kedalaman ' + (isFinite(it.depth)?fmtN(it.depth,0)+' km':'—') + (it.dirasakan ? ' · ' + it.dirasakan : '')) : (fmtN(it.lat,2) + ', ' + fmtN(it.lon,2) + ' · ' + it.source)) + '</p></div>';
+    }).join('');
+    qsa('[data-qf-idx]', box).forEach(function(el){
+      el.addEventListener('click', function(){
+        var it = items[+el.dataset.qfIdx];
+        if (it){ selectAndCenter(it); }
+      });
+    });
+  }
+
+  function renderBmkgTab(){
+    var eq = STATE.latestEq || STATE.bmkgM5[0];
+    if (eq){
+      if ($('spotTitle')) $('spotTitle').textContent = 'M ' + fmtN(eq.mag,1) + ' — ' + eq.place;
+      if ($('spotSub')) $('spotSub').textContent = (eq.wib || fmtWib(eq.time)) + ' (' + relTime(eq.time) + ')';
+      var sb = $('spotTsuBadge');
+      if (sb){ sb.textContent = eq.tsunami ? 'BERPOTENSI TSUNAMI' : (eq.potensi || 'Tidak berpotensi tsunami'); sb.className = 'ewsBadge ' + (eq.tsunami ? 'alert' : 'ok'); }
+      var sk = $('spotKv');
+      if (sk){
+        var d = distKm(STATE.refPlace.lat, STATE.refPlace.lon, eq.lat, eq.lon);
+        sk.innerHTML =
+          '<div class="ewsKv"><span>Koordinat</span><b>' + fmtN(eq.lat,2) + ', ' + fmtN(eq.lon,2) + '</b></div>' +
+          '<div class="ewsKv"><span>Kedalaman</span><b>' + (isFinite(eq.depth)?fmtN(eq.depth,0)+' km · '+depthCat(eq.depth):'—') + '</b></div>' +
+          '<div class="ewsKv"><span>Jarak ke ' + esc(STATE.refPlace.name.split('/')[0].trim()) + '</span><b>' + (d!=null?Math.round(d).toLocaleString('id-ID')+' km':'—') + '</b></div>' +
+          '<div class="ewsKv"><span>Sumber Resmi</span><b>' + esc(eq.source) + ' LIVE</b></div>';
+      }
+      var sm = $('spotMmi');
+      if (sm){
+        sm.innerHTML = eq.dirasakan
+          ? String(eq.dirasakan).split(',').map(function(x){ return '<span class="ewsMmiChip">' + esc(x.trim()) + '</span>'; }).join('')
+          : '<span class="ewsBadge">Belum ada laporan MMI</span>';
+      }
+      // Shakemap image with smooth canvas fallback
+      var img = $('ewsShakeImg'), cv = $('ewsShakeCanvas');
+      if (img && cv){
+        if (eq.shakemap){
+          var smUrl = 'https://static.bmkg.go.id/' + eq.shakemap;
+          if (img.dataset.src !== smUrl){
+            img.dataset.src = smUrl;
+            img.onload = function(){ img.style.display = 'block'; cv.style.display = 'none'; };
+            img.onerror = function(){ img.style.display = 'none'; cv.style.display = 'block'; drawShakeFallback(cv, eq); };
+            img.src = smUrl;
+          }
+        } else {
+          img.style.display = 'none'; cv.style.display = 'block'; drawShakeFallback(cv, eq);
+        }
+      }
+    }
+
+    var feed = ($('eqFeedSel') && $('eqFeedSel').value) || 'm5';
+    var minM = parseFloat(($('eqMagSel') && $('eqMagSel').value) || '0');
+    var dCat = ($('eqDepthSel') && $('eqDepthSel').value) || 'all';
+    var q = (($('eqSearch') && $('eqSearch').value) || '').toLowerCase().trim();
+
+    var list = [];
+    if (feed === 'm5') list = STATE.bmkgM5.slice();
+    else if (feed === 'dirasakan') list = STATE.bmkgFelt.slice();
+    else if (feed === 'usgs') list = scopedList(STATE.usgsEq).slice();
+    else {
+      list = (STATE.latestEq ? [STATE.latestEq] : []).concat(STATE.bmkgM5, STATE.bmkgFelt, scopedList(STATE.usgsEq));
+      var seen = {}; list = list.filter(function(x){ if (seen[x.uid]) return false; seen[x.uid] = 1; return true; });
+    }
+    list = list.filter(function(e){
+      if (e.mag < minM) return false;
+      if (dCat === 'shallow' && !(e.depth < 70)) return false;
+      if (dCat === 'mid' && !(e.depth >= 70 && e.depth <= 300)) return false;
+      if (dCat === 'deep' && !(e.depth > 300)) return false;
+      if (q && (e.place + ' ' + e.dirasakan + ' ' + e.potensi).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function(a,b){ return Date.parse(b.time||0) - Date.parse(a.time||0); });
+
+    var tb = $('eqTableBody'); if (!tb) return;
+    if (!list.length){
+      tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#9eb7d4;padding:22px">Tidak ada data gempa yang cocok dengan filter saat ini.</td></tr>';
+      return;
+    }
+    tb.innerHTML = list.map(function(e, i){
+      var cls = e.tsunami || e.mag >= 6 ? 'm6' : (e.mag >= 5 ? 'm5' : '');
+      var extra = e.dirasakan ? ('MMI: ' + e.dirasakan) : (e.potensi || '—');
+      return '<tr data-eq-idx="' + i + '">' +
+        '<td><span class="ewsMagPill ' + cls + '">M ' + fmtN(e.mag,1) + '</span></td>' +
+        '<td style="white-space:nowrap;font-size:11px">' + esc(e.wib || fmtWib(e.time)) + '<br><span style="color:#8fa8c8">' + esc(relTime(e.time)) + '</span></td>' +
+        '<td><b style="color:#f1f8ff">' + esc(e.place) + '</b></td>' +
+        '<td style="white-space:nowrap">' + (isFinite(e.depth)?fmtN(e.depth,0)+' km':'—') + '<br><span style="font-size:10px;color:#8fa8c8">' + depthCat(e.depth) + '</span></td>' +
+        '<td style="white-space:nowrap;font-variant-numeric:tabular-nums;font-size:11px">' + fmtN(e.lat,2) + ', ' + fmtN(e.lon,2) + '</td>' +
+        '<td style="max-width:240px;font-size:11px">' + (e.tsunami ? '<span class="ewsBadge alert">POTENSI TSUNAMI</span> ' : '') + esc(extra) + '</td>' +
+        '<td><span class="ewsBadge ' + (e.source==='BMKG'?'cyan':'') + '">' + esc(e.source) + '</span></td></tr>';
+    }).join('');
+    qsa('tr[data-eq-idx]', tb).forEach(function(tr){
+      tr.addEventListener('click', function(){
+        var e = list[+tr.dataset.eqIdx];
+        if (e){ switchSubView('radar'); selectAndCenter(e); }
+      });
+    });
+  }
+
+  function renderTsunamiTab(){
+    var st = STATE.tsunamiStatus;
+    var hero = $('ewsTsuHero');
+    if (hero) hero.className = 'ewsGlass ewsTsuHero ' + st.level;
+    var b = $('tsuHeroBadge');
+    if (b){ b.textContent = 'STATUS ' + st.label; b.className = 'ewsBadge ' + st.level; }
+    if ($('tsuHeroTitle')) $('tsuHeroTitle').textContent = st.title;
+    if ($('tsuHeroDesc')) $('tsuHeroDesc').textContent = st.desc;
+    var p1 = $('tsuWavePath1'), p2 = $('tsuWavePath2');
+    if (p1 && p2){
+      if (st.level === 'alert'){ p1.setAttribute('fill','rgba(255,75,110,.45)'); p2.setAttribute('fill','rgba(255,160,120,.28)'); }
+      else if (st.level === 'warn'){ p1.setAttribute('fill','rgba(255,206,107,.38)'); p2.setAttribute('fill','rgba(255,140,66,.22)'); }
+      else { p1.setAttribute('fill','rgba(56,232,255,.32)'); p2.setAttribute('fill','rgba(124,249,176,.22)'); }
+    }
+    var list = (STATE.latestEq ? [STATE.latestEq] : []).concat(STATE.bmkgM5, scopedList(STATE.usgsEq));
+    var seen = {};
+    list = list.filter(function(x){ if (seen[x.uid] || x.mag < 4.5) return false; seen[x.uid] = 1; return true; })
+      .sort(function(a,b){ return b.mag - a.mag || Date.parse(b.time||0) - Date.parse(a.time||0); }).slice(0, 15);
+    var tb = $('tsuTableBody'); if (!tb) return;
+    if (!list.length){
+      tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9eb7d4;padding:22px">Belum ada gempa M ≥ 4,5 pada umpan terbaru.</td></tr>';
+      return;
+    }
+    tb.innerHTML = list.map(function(e){
+      var shallow = isFinite(e.depth) && e.depth <= 70;
+      var risk = e.tsunami ? ['alert','TINGGI / RESMI'] : (e.mag >= 6.5 && shallow ? ['warn','PANTAU KETAT'] : (e.mag >= 5.5 && shallow ? ['cyan','RENDAH–SEDANG'] : ['ok','MINIMAL']));
+      return '<tr><td><span class="ewsMagPill ' + (e.mag>=6?'m6':(e.mag>=5?'m5':'')) + '">M ' + fmtN(e.mag,1) + '</span></td>' +
+        '<td style="white-space:nowrap;font-size:11px">' + esc(relTime(e.time)) + '</td>' +
+        '<td>' + esc(e.place) + '</td>' +
+        '<td>' + (isFinite(e.depth)?fmtN(e.depth,0)+' km':'—') + '</td>' +
+        '<td>' + esc(e.potensi || (e.tsunami?'Flag Tsunami Aktif':'Tidak berpotensi tsunami')) + '</td>' +
+        '<td><span class="ewsBadge ' + risk[0] + '">' + risk[1] + '</span></td></tr>';
+    }).join('');
+  }
+
+  function renderHazardsTab(){
+    var grid = $('ewsHazGrid'); if (!grid) return;
+    var cat = STATE.hazCat || 'all';
+    var q = (($('hazSearch') && $('hazSearch').value) || '').toLowerCase().trim();
+    var all = scopedList(STATE.volcanoes).concat(scopedList(STATE.hazards));
+    var list = all.filter(function(h){
+      if (cat !== 'all' && h.cat !== cat) return false;
+      if (q && (h.title + ' ' + h.catLabel).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function(a,b){
+      if (a.cat === 'volcanoes' && b.cat !== 'volcanoes') return -1;
+      if (b.cat === 'volcanoes' && a.cat !== 'volcanoes') return 1;
+      return Date.parse(b.time||0) - Date.parse(a.time||0);
+    }).slice(0, 36);
+
+    if (!list.length){
+      grid.innerHTML = '<div class="ewsGlass ewsHazCard" style="grid-column:1/-1;text-align:center;color:#b4cbe6;padding:22px">' +
+        'Tidak ada kejadian terbuka pada filter <b>' + esc(cat === 'all' ? 'Semua' : (CAT_INFO[cat]||{}).label || cat) + '</b> di cakupan <b>' + (STATE.cfg.scope === 'indo' ? 'Indonesia' : 'Global') + '</b>. Coba alihkan ke <b>Global</b> atau pilih kategori lain.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(h, i){
+      var d = distKm(STATE.refPlace.lat, STATE.refPlace.lon, h.lat, h.lon);
+      return '<div class="ewsGlass ewsHazCard">' +
+        '<div class="ewsHazTop"><div class="ewsHazIc ' + h.cls + '">' + h.ic + '</div>' +
+        '<div style="min-width:0;flex:1"><span class="ewsBadge ' + (h.cat==='volcanoes'?'warn':'cyan') + '">' + esc(h.catLabel) + '</span>' +
+        '<h4 style="margin-top:4px">' + esc(h.title) + '</h4></div></div>' +
+        '<div class="ewsHazMeta">Koordinat: <b>' + fmtN(h.lat,2) + ', ' + fmtN(h.lon,2) + '</b>' + (d!=null?' &middot; ~'+Math.round(d).toLocaleString('id-ID')+' km':'') +
+        '<br>Deteksi: ' + esc(h.wib || relTime(h.time)) + ' (' + esc(relTime(h.time)) + ')' +
+        '<br>Sumber: ' + esc(h.source) + (h.cat==='volcanoes' ? ' · Cek level resmi di MAGMA' : '') + '</div>' +
+        '<div class="ewsHazFoot">' +
+        '<button type="button" class="ewsBtn prim" style="padding:6px 10px;font-size:10px" data-hz-idx="' + i + '">Lihat di Radar</button>' +
+        '<a class="ewsBtn" style="padding:6px 10px;font-size:10px" href="' + esc(h.url) + '" target="_blank" rel="noopener">Sumber &#8599;</a>' +
+        '</div></div>';
+    }).join('');
+    qsa('[data-hz-idx]', grid).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var h = list[+btn.dataset.hzIdx];
+        if (h){ switchSubView('radar'); selectAndCenter(h); }
+      });
+    });
+  }
+
+  function renderHistory(){
+    var q = (($('histSearch') && $('histSearch').value) || '').toLowerCase().trim();
+    var cat = ($('histCatSel') && $('histCatSel').value) || 'all';
+    var filtered = STATE.history.filter(function(h){
+      if (cat !== 'all' && h.kind !== cat) return false;
+      if (q && (h.title + ' ' + h.detail + ' ' + h.status + ' ' + h.mode).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var tb = $('histTableBody');
+    if (tb){
+      if (!filtered.length){
+        tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#9eb7d4;padding:22px">Belum ada catatan histori yang cocok.</td></tr>';
+      } else {
+        tb.innerHTML = filtered.slice(0, 120).map(function(h){
+          var bc = h.kind==='tsunami' || h.status.indexOf('KRITIS')>=0 ? 'alert' : (h.kind==='gunung'||h.kind==='alarm'?'warn':'cyan');
+          return '<tr><td style="white-space:nowrap;font-size:11px">' + esc(fmtWib(h.recordedAt)) + '</td>' +
+            '<td><span class="ewsBadge ' + bc + '">' + esc(h.kind.toUpperCase()) + '</span></td>' +
+            '<td><b>' + esc(h.title) + '</b></td>' +
+            '<td style="font-size:11px;color:#b8cde6">' + esc(h.detail) + '</td>' +
+            '<td><span class="ewsBadge ' + (h.mode==='SIMULASI'?'warn':'') + '">' + esc(h.mode==='SIMULASI'?'SIMULASI':h.status) + '</span></td></tr>';
+        }).join('');
+      }
+    }
+    var st = $('histStats');
+    if (st){
+      var cEq = STATE.history.filter(function(h){ return h.kind==='gempa'; }).length;
+      var cVol = STATE.history.filter(function(h){ return h.kind==='gunung'; }).length;
+      var cTsu = STATE.history.filter(function(h){ return h.kind==='tsunami'; }).length;
+      var cAlm = STATE.history.filter(function(h){ return h.kind==='alarm'; }).length;
+      st.innerHTML =
+        '<div class="ewsKv"><span>Total Log</span><b>' + STATE.history.length + '</b></div>' +
+        '<div class="ewsKv"><span>Gempa</span><b>' + cEq + '</b></div>' +
+        '<div class="ewsKv"><span>Gunung / Tsunami</span><b>' + cVol + ' / ' + cTsu + '</b></div>' +
+        '<div class="ewsKv"><span>Alarm Terpicu</span><b>' + cAlm + '</b></div>';
+    }
+    drawTrendChart();
+  }
+
+  function syncCfgUI(){
+    var c = STATE.cfg;
+    var map = { cfgMaster:'master', cfgEq:'eq', cfgFelt:'felt', cfgTsu:'tsu', cfgVol:'vol', cfgOth:'oth', cfgVoice:'voice', cfgNotif:'notif' };
+    Object.keys(map).forEach(function(id){
+      var el = $(id); if (el) el.classList.toggle('on', !!c[map[id]]);
+    });
+    if ($('cfgMinMag')) $('cfgMinMag').value = c.minMag;
+    if ($('cfgMinMagVal')) $('cfgMinMagVal').textContent = 'M ' + fmtN(c.minMag, 1);
+    if ($('cfgVolAudio')) $('cfgVolAudio').value = Math.round(c.volume * 100);
+    if ($('cfgVolAudioVal')) $('cfgVolAudioVal').textContent = Math.round(c.volume * 100) + '%';
+    if ($('cfgTone')) $('cfgTone').value = c.tone;
+    if ($('ewsIntervalSel')) $('ewsIntervalSel').value = String(c.intervalSec);
+    qsa('[data-ews-scope]').forEach(function(b){ b.classList.toggle('on', b.dataset.ewsScope === c.scope); });
+  }
+
+  function renderAll(){
+    renderStatusChrome();
+    renderInspector();
+    renderQuickFeed();
+    renderBmkgTab();
+    renderTsunamiTab();
+    renderHazardsTab();
+    renderHistory();
+    syncCfgUI();
+  }
+
+  /* ---------------- Canvas: Shakemap Fallback ---------------- */
+  function drawShakeFallback(cv, eq){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = cv.clientWidth || 320, h = cv.clientHeight || 240;
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle = '#030a18'; ctx.fillRect(0,0,w,h);
+    var spanLon = 10, spanLat = 7;
+    var px = function(lo){ return ((lo - (eq.lon - spanLon/2)) / spanLon) * w; };
+    var py = function(la){ return (((eq.lat + spanLat/2) - la) / spanLat) * h; };
+    ctx.fillStyle = 'rgba(30,68,108,.65)'; ctx.strokeStyle = 'rgba(56,232,255,.4)'; ctx.lineWidth = 1;
+    COAST.forEach(function(poly){
+      ctx.beginPath();
+      for (var i=0;i<poly.length;i+=2){
+        var x = px(poly[i]), y = py(poly[i+1]);
+        if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    });
+    var cx = w/2, cy = h/2;
+    var rings = [[86,'rgba(56,232,255,.16)','II MMI'],[60,'rgba(124,249,176,.22)','III MMI'],[36,'rgba(255,206,107,.28)','IV+ MMI'],[16,'rgba(255,75,110,.5)','EPISENTER']];
+    rings.forEach(function(r){
+      ctx.beginPath(); ctx.arc(cx,cy,r[0],0,Math.PI*2); ctx.fillStyle = r[1]; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.stroke();
+    });
+    ctx.fillStyle = '#fff'; ctx.font = '700 10px Space Grotesk, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Estimasi Zona Guncangan (Fallback)', cx, 18);
+    ctx.fillStyle = '#ffce6b'; ctx.fillText('M ' + fmtN(eq.mag,1) + ' · ' + (isFinite(eq.depth)?fmtN(eq.depth,0)+' km':'—'), cx, h - 12);
+  }
+
+  /* ---------------- Canvas: Trend Chart ---------------- */
+  function drawTrendChart(){
+    var cv = $('ewsTrendChart'); if (!cv || cv.offsetParent === null) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = cv.clientWidth || 420, h = cv.clientHeight || 195;
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var eqs = STATE.history.filter(function(x){ return x.kind==='gempa' || x.kind==='tsunami'; });
+    var buckets = [
+      { l:'M < 4', n: eqs.filter(function(e){ return e.mag < 4; }).length, c:'#38e8ff' },
+      { l:'M 4–4,9', n: eqs.filter(function(e){ return e.mag >= 4 && e.mag < 5; }).length, c:'#7cf9b0' },
+      { l:'M 5–5,9', n: eqs.filter(function(e){ return e.mag >= 5 && e.mag < 6; }).length, c:'#ffce6b' },
+      { l:'M ≥ 6', n: eqs.filter(function(e){ return e.mag >= 6; }).length, c:'#ff4b6e' },
+      { l:'Gunung', n: STATE.history.filter(function(e){ return e.kind==='gunung'; }).length, c:'#ff7a3d' },
+      { l:'Lain', n: STATE.history.filter(function(e){ return e.kind==='bencana'; }).length, c:'#a78bfa' }
+    ];
+    var mx = Math.max.apply(null, buckets.map(function(b){ return b.n; }).concat([1]));
+    var padX = 24, padT = 26, padB = 34, gw = w - padX*2, gh = h - padT - padB;
+    var bw = gw / buckets.length;
+    // Grid lines
+    ctx.strokeStyle = 'rgba(182,222,255,.1)'; ctx.lineWidth = 1;
+    for (var gi=0; gi<=4; gi++){
+      var gy = padT + (gh * gi / 4);
+      ctx.beginPath(); ctx.moveTo(padX, gy); ctx.lineTo(w-padX, gy); ctx.stroke();
+    }
+    buckets.forEach(function(b, i){
+      var bh = (b.n / mx) * gh;
+      var x = padX + i*bw + bw*0.2, y = padT + gh - bh, barW = bw*0.6;
+      var g = ctx.createLinearGradient(0, y, 0, padT+gh);
+      g.addColorStop(0, b.c); g.addColorStop(1, 'rgba(14,26,48,.3)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, barW, Math.max(3,bh), [6,6,0,0]) : ctx.rect(x, y, barW, Math.max(3,bh));
+      ctx.fill();
+      ctx.fillStyle = '#edf6ff'; ctx.font = '700 11px Space Grotesk, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(String(b.n), x + barW/2, Math.max(15, y - 6));
+      ctx.fillStyle = '#9eb7d4'; ctx.font = '600 10px Plus Jakarta Sans, sans-serif';
+      ctx.fillText(b.l, x + barW/2, h - 12);
+    });
+  }
+
+  /* ---------------- Canvas: Live Indonesia Multi-Hazard Radar ---------------- */
+  var radarCv = null, radarCtx = null, radarW = 0, radarH = 0, radarDpr = 1;
+  var seismoCv = null, seismoCtx = null;
+
+  function resizeRadar(){
+    radarCv = $('ewsRadarCanvas');
+    if (!radarCv) return;
+    var wrap = $('ewsCanvasWrap');
+    var r = (wrap || radarCv).getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    radarDpr = Math.min(window.devicePixelRatio || 1, 2);
+    radarW = r.width; radarH = r.height;
+    radarCv.width = Math.round(radarW * radarDpr);
+    radarCv.height = Math.round(radarH * radarDpr);
+    radarCtx = radarCv.getContext('2d');
+    radarCtx.setTransform(radarDpr, 0, 0, radarDpr, 0, 0);
+  }
+  function proj(lon, lat){
+    var m = STATE.map;
+    var baseSpanLon = STATE.cfg.scope === 'global' ? 320 : 54;
+    var spanLon = baseSpanLon / m.zoom;
+    var pxPerDeg = radarW / spanLon;
+    var x = radarW/2 + (lon - m.cLon) * pxPerDeg;
+    var y = radarH/2 - (lat - m.cLat) * pxPerDeg;
+    return [x, y, pxPerDeg];
+  }
+  function unproj(dx, dy){
+    var m = STATE.map;
+    var baseSpanLon = STATE.cfg.scope === 'global' ? 320 : 54;
+    var pxPerDeg = radarW / (baseSpanLon / m.zoom);
+    return [dx / pxPerDeg, dy / pxPerDeg];
+  }
+  function selectAndCenter(ev){
+    STATE.selected = ev;
+    if (isFinite(ev.lat) && isFinite(ev.lon)){
+      STATE.map.cLon = ev.lon; STATE.map.cLat = ev.lat;
+      if (STATE.map.zoom < 1.8 && STATE.cfg.scope === 'indo') STATE.map.zoom = 1.9;
+    }
+    renderInspector();
+  }
+  function resetMapView(){
+    if (STATE.cfg.scope === 'global'){ STATE.map.cLon = 115; STATE.map.cLat = 0; STATE.map.zoom = 1.0; }
+    else { STATE.map.cLon = 118.0; STATE.map.cLat = -2.4; STATE.map.zoom = 1.0; }
+  }
+
+  function drawRadar(now){
+    if (!radarCtx || !radarCv || radarCv.offsetParent === null) return;
+    var w = radarW, h = radarH, ctx = radarCtx;
+    var t = now * 0.001;
+
+    // Ocean gradient backdrop
+    var bg = ctx.createRadialGradient(w*0.5, h*0.48, 20, w*0.5, h*0.5, Math.max(w,h)*0.72);
+    bg.addColorStop(0, '#09223e');
+    bg.addColorStop(0.55, '#041226');
+    bg.addColorStop(1, '#020812');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    // Subtle graticule
+    var step = STATE.cfg.scope === 'global' ? 30 : 5;
+    ctx.strokeStyle = 'rgba(110,185,245,.085)'; ctx.lineWidth = 1;
+    ctx.font = '600 9.5px Space Grotesk, sans-serif'; ctx.fillStyle = 'rgba(150,195,235,.42)';
+    for (var lo = -180; lo <= 180; lo += step){
+      var p = proj(lo, 0);
+      if (p[0] > -20 && p[0] < w+20){
+        ctx.beginPath(); ctx.moveTo(p[0], 0); ctx.lineTo(p[0], h); ctx.stroke();
+        ctx.fillText(lo + '°', p[0] + 3, h - 7);
+      }
+    }
+    for (var la = -60; la <= 70; la += step){
+      var p2 = proj(STATE.map.cLon, la);
+      if (p2[1] > -10 && p2[1] < h+10){
+        ctx.beginPath(); ctx.moveTo(0, p2[1]); ctx.lineTo(w, p2[1]); ctx.stroke();
+        ctx.fillText(la + '°', 6, p2[1] - 3);
+      }
+    }
+
+    // Coastlines (Natural Earth 50m accurate Indonesia archipelago)
+    ctx.fillStyle = 'rgba(20, 56, 92, 0.72)';
+    ctx.strokeStyle = 'rgba(72, 214, 255, 0.42)';
+    ctx.lineWidth = 1.1;
+    for (var ci = 0; ci < COAST.length; ci++){
+      var poly = COAST[ci];
+      ctx.beginPath();
+      for (var k = 0; k < poly.length; k += 2){
+        var cp = proj(poly[k], poly[k+1]);
+        if (k === 0) ctx.moveTo(cp[0], cp[1]); else ctx.lineTo(cp[0], cp[1]);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Tectonic subduction trenches
+    if (STATE.layers.trench){
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 96, 118, 0.55)';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([6, 5]);
+      TRENCHES.forEach(function(tr){
+        ctx.beginPath();
+        tr.pts.forEach(function(pt, idx){
+          var tp = proj(pt[0], pt[1]);
+          if (idx === 0) ctx.moveTo(tp[0], tp[1]); else ctx.lineTo(tp[0], tp[1]);
+        });
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // City pins
+    if (STATE.cfg.scope === 'indo' || STATE.map.zoom >= 2){
+      ctx.font = '600 9.5px Plus Jakarta Sans, sans-serif';
+      CITIES.forEach(function(c){
+        var cp = proj(c[1], c[2]);
+        if (cp[0] < 0 || cp[0] > w || cp[1] < 0 || cp[1] > h) return;
+        ctx.fillStyle = 'rgba(220,242,255,.55)';
+        ctx.beginPath(); ctx.arc(cp[0], cp[1], 1.7, 0, Math.PI*2); ctx.fill();
+        if (STATE.map.zoom >= 1.35 || ['Jakarta','Surabaya','Makassar','Medan','Jayapura','Balikpapan','Denpasar'].indexOf(c[0]) >= 0){
+          ctx.fillStyle = 'rgba(200,228,255,.52)';
+          ctx.fillText(c[0], cp[0] + 4, cp[1] + 3);
+        }
+      });
+    }
+
+    // Sweeping Radar Beam
+    if (STATE.layers.sweep){
+      STATE.sweepAngle = (STATE.sweepAngle + 0.016) % (Math.PI * 2);
+      var rcx = w/2, rcy = h/2, rad = Math.hypot(w, h) * 0.52;
+      // Radar range rings
+      ctx.strokeStyle = 'rgba(56,232,255,.11)'; ctx.lineWidth = 1;
+      [0.24, 0.48, 0.72].forEach(function(f){
+        ctx.beginPath(); ctx.arc(rcx, rcy, Math.min(w,h)*f, 0, Math.PI*2); ctx.stroke();
+      });
+      ctx.save(); ctx.translate(rcx, rcy); ctx.rotate(STATE.sweepAngle);
+      for (var sw = 0; sw < 14; sw++){
+        var a0 = -sw * 0.038, a1 = a0 - 0.042;
+        ctx.fillStyle = 'rgba(56,232,255,' + ((14-sw)/14 * 0.085).toFixed(4) + ')';
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,rad,a1,a0); ctx.closePath(); ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(92,240,255,.55)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(rad, 0); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Gather interactive markers
+    var hits = [];
+    var drawMarker = function(ev, x, y, r, color, type){
+      hits.push({ ev:ev, x:x, y:y, r:Math.max(11, r + 6) });
+      var sel = STATE.selected && STATE.selected.uid === ev.uid;
+      if (type === 'eq'){
+        var speed = 0.9 + Math.max(0, ev.mag - 3) * 0.25;
+        var pulse = (t * speed + (ev.lat * 0.7)) % 1;
+        var maxR = r * 2.8 + (ev.tsunami ? 24 : (ev.mag >= 6 ? 16 : 6));
+        ctx.beginPath(); ctx.arc(x, y, r + pulse * maxR, 0, Math.PI*2);
+        ctx.strokeStyle = color; ctx.globalAlpha = (1 - pulse) * 0.72;
+        ctx.lineWidth = ev.tsunami || sel ? 2.4 : 1.5; ctx.stroke();
+        if (ev.tsunami || ev.mag >= 5.5){
+          var p2 = (pulse + 0.5) % 1;
+          ctx.beginPath(); ctx.arc(x, y, r + p2 * maxR, 0, Math.PI*2);
+          ctx.globalAlpha = (1 - p2) * 0.55; ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color; ctx.shadowBlur = sel ? 20 : 10;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0;
+        if (sel){
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI*2); ctx.stroke();
+        }
+        if (ev.mag >= 5.0 || sel){
+          ctx.fillStyle = '#ffffff'; ctx.font = '800 9.5px Space Grotesk, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(fmtN(ev.mag,1), x, y - r - 5);
+          ctx.textAlign = 'left';
+        }
+      } else if (type === 'vol'){
+        var vp = (t * 0.9 + (ev.lon * 0.2)) % 1;
+        ctx.fillStyle = 'rgba(255,130,66,' + (0.65 * (1 - vp)).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x + Math.sin(t*3+ev.lat)*3, y - 8 - vp*14, 2.2 + (1-vp)*2.2, 0, Math.PI*2); ctx.fill();
+        ctx.save(); ctx.translate(x, y);
+        ctx.fillStyle = '#ff6d30'; ctx.strokeStyle = sel ? '#fff' : '#ffd8b0'; ctx.lineWidth = sel ? 2 : 1.1;
+        ctx.shadowColor = '#ff6d30'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(9, 7); ctx.lineTo(-9, 7); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.restore();
+      } else {
+        var hp = (t * 0.8 + ev.lat) % 1;
+        ctx.strokeStyle = ev.color || '#a78bfa'; ctx.globalAlpha = (1-hp)*0.6;
+        ctx.beginPath(); ctx.arc(x, y, 7 + hp*13, 0, Math.PI*2); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = ev.color || '#a78bfa';
+        ctx.strokeStyle = sel ? '#fff' : 'rgba(255,255,255,.6)'; ctx.lineWidth = sel ? 2 : 1;
+        ctx.beginPath(); ctx.arc(x, y, 6.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      }
+    };
+
+    // Draw USGS earthquakes
+    if (STATE.layers.usgs){
+      scopedList(STATE.usgsEq).forEach(function(e){
+        if (e.tsunami && !STATE.layers.tsunami) return;
+        var p = proj(e.lon, e.lat);
+        if (p[0] < -30 || p[0] > w+30 || p[1] < -30 || p[1] > h+30) return;
+        var r = Math.max(3.5, (e.mag - 1.6) * 2.1);
+        drawMarker(e, p[0], p[1], r, magColor(e.mag, e.tsunami), 'eq');
+      });
+    }
+    // Draw BMKG earthquakes on top
+    if (STATE.layers.bmkg){
+      var bmkgAll = (STATE.latestEq ? [STATE.latestEq] : []).concat(STATE.bmkgM5, STATE.bmkgFelt);
+      var bSeen = {};
+      bmkgAll.forEach(function(e){
+        if (!e || bSeen[e.uid]) return; bSeen[e.uid] = 1;
+        if (e.tsunami && !STATE.layers.tsunami) return;
+        var p = proj(e.lon, e.lat);
+        if (p[0] < -30 || p[0] > w+30 || p[1] < -30 || p[1] > h+30) return;
+        var r = Math.max(4.5, (e.mag - 1.2) * 2.5);
+        drawMarker(e, p[0], p[1], r, magColor(e.mag, e.tsunami), 'eq');
+      });
+    }
+    // Draw Volcanoes
+    if (STATE.layers.volcano){
+      scopedList(STATE.volcanoes).forEach(function(v){
+        var p = proj(v.lon, v.lat);
+        if (p[0] < -20 || p[0] > w+20 || p[1] < -20 || p[1] > h+20) return;
+        drawMarker(v, p[0], p[1], 9, '#ff7a3d', 'vol');
+      });
+    }
+    // Draw Other Hazards
+    if (STATE.layers.hazard){
+      scopedList(STATE.hazards).slice(0, 40).forEach(function(hz){
+        var p = proj(hz.lon, hz.lat);
+        if (p[0] < -20 || p[0] > w+20 || p[1] < -20 || p[1] > h+20) return;
+        drawMarker(hz, p[0], p[1], 6, hz.color, 'haz');
+      });
+    }
+
+    STATE.map.hits = hits;
+
+    // Corner HUD telemetry
+    ctx.fillStyle = 'rgba(200,235,255,.62)';
+    ctx.font = '700 9.5px Space Grotesk, sans-serif';
+    ctx.fillText('SCOPE: ' + (STATE.cfg.scope === 'global' ? 'GLOBAL' : 'INDONESIA') + ' · ZOOM ' + STATE.map.zoom.toFixed(1) + 'x · TITIK: ' + hits.length, 10, 18);
+  }
+
+  /* ---------------- Canvas: Live Seismograph Trace ---------------- */
+  function drawSeismo(now){
+    if (!seismoCv){ seismoCv = $('ewsSeismo'); if (!seismoCv) return; seismoCtx = seismoCv.getContext('2d'); }
+    if (seismoCv.offsetParent === null) return;
+    var r = seismoCv.getBoundingClientRect(); if (r.width < 10) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (seismoCv.width !== Math.round(r.width*dpr)){
+      seismoCv.width = Math.round(r.width*dpr); seismoCv.height = Math.round(r.height*dpr);
+    }
+    var ctx = seismoCtx, w = r.width, h = r.height;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle = 'rgba(2,7,16,.88)'; ctx.fillRect(0,0,w,h);
+    // grid
+    ctx.strokeStyle = 'rgba(56,232,255,.09)'; ctx.lineWidth = 1;
+    for (var gx=0; gx<w; gx+=30){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,h); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+
+    var eq = STATE.selected && isFinite(STATE.selected.mag) ? STATE.selected : STATE.latestEq;
+    var mag = eq ? eq.mag : 3.2;
+    var ampBase = Math.min(0.92, Math.max(0.08, (mag - 2.2) / 5.2));
+    var spike = STATE.seismoSpike;
+    STATE.seismoSpike = Math.max(0, STATE.seismoSpike - 0.0025);
+    var t = now * 0.008;
+    var wave = Math.sin(t * 2.7) * Math.sin(t * 0.43) * (ampBase * 0.65 + spike * 0.6)
+      + (Math.random() - 0.5) * (0.08 + spike * 0.35 + ampBase * 0.14);
+    STATE.seismoBuf.push(Math.max(-1, Math.min(1, wave)));
+    var maxPts = Math.floor(w / 2);
+    while (STATE.seismoBuf.length > maxPts) STATE.seismoBuf.shift();
+
+    var col = STATE.alarmActive ? '#ff4b6e' : (mag >= 6 ? '#ff5d8f' : (mag >= 5 ? '#ffce6b' : '#38e8ff'));
+    ctx.strokeStyle = col; ctx.lineWidth = 1.65;
+    ctx.shadowColor = col; ctx.shadowBlur = 7;
+    ctx.beginPath();
+    for (var i = 0; i < STATE.seismoBuf.length; i++){
+      var x = i * 2;
+      var y = h/2 + STATE.seismoBuf[i] * (h * 0.42);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke(); ctx.shadowBlur = 0;
+    var ss = $('ewsSeismoStat');
+    if (ss) ss.textContent = STATE.alarmActive ? 'ALERTA! Amplitudo Tinggi' : ('Ref: M ' + fmtN(mag,1) + ' · Live Trace');
+  }
+
+  function animLoop(now){
+    try { drawRadar(now); drawSeismo(now); } catch(e){}
+    requestAnimationFrame(animLoop);
+  }
+
+  /* ---------------- Export CSV / JSON ---------------- */
+  function downloadBlob(name, text, mime){
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+  }
+  function exportCSV(){
+    var escCsv = function(v){ return '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"'; };
+    var rows = [['Waktu Tercatat','Waktu Kejadian','Kategori','Judul','Detail','Magnitudo','Kedalaman (km)','Lat','Lon','Sumber','Status','Mode']];
+    STATE.history.forEach(function(h){
+      rows.push([h.recordedAt, h.eventTime, h.kind, h.title, h.detail, h.mag, h.depth, h.lat, h.lon, h.source, h.status, h.mode]);
+    });
+    downloadBlob('histori-radar-gempa-bmkg.csv', '\uFEFF' + rows.map(function(r){ return r.map(escCsv).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
+    toastE('Histori CSV diekspor (' + STATE.history.length + ' baris)');
+  }
+  function exportJSON(){
+    downloadBlob('histori-radar-gempa-bmkg.json', JSON.stringify(STATE.history, null, 2), 'application/json');
+    toastE('Histori JSON diekspor (' + STATE.history.length + ' entri)');
+  }
+
+  /* ---------------- Sub-view & Chatbot Helper ---------------- */
+  function switchSubView(view){
+    qsa('.ewsSubBtn').forEach(function(b){ b.classList.toggle('on', b.dataset.ewsView === view); });
+    qsa('.ewsView').forEach(function(v){ v.classList.toggle('on', v.dataset.ewsPanel === view); });
+    if (view === 'radar') setTimeout(resizeRadar, 40);
+    if (view === 'histori') setTimeout(drawTrendChart, 60);
+    if (view === 'gempa') setTimeout(renderBmkgTab, 40);
+  }
+  function openGempaTab(view){
+    if (typeof window.showTab === 'function') window.showTab('gempa');
+    if (view) switchSubView(view);
+    setTimeout(resizeRadar, 180);
+  }
+
+  function startAutoTimer(){
+    clearInterval(STATE.tickTimer);
+    STATE.countdown = STATE.cfg.intervalSec || 30;
+    STATE.tickTimer = setInterval(function(){
+      var iv = STATE.cfg.intervalSec;
+      var lbl = $('ewsCountLbl'), bar = $('ewsCountBar');
+      if (!iv){
+        if (lbl) lbl.textContent = 'Auto dijeda';
+        if (bar) bar.style.width = '0%';
+        return;
+      }
+      STATE.countdown--;
+      if (STATE.countdown <= 0){
+        STATE.countdown = iv;
+        refreshAll(false);
+      }
+      if (lbl) lbl.textContent = 'Update dlm ' + STATE.countdown + ' dtk';
+      if (bar) bar.style.width = Math.max(0, Math.min(100, (STATE.countdown / iv) * 100)) + '%';
+    }, 1000);
+  }
+
+  /* ---------------- Chatbot Summary Builders ---------------- */
+  function actionBarHtml(){
+    return '<div class="ewsChatAct">' +
+      '<button type="button" onclick="window.MH_DISASTER.openTab(\'radar\')">Buka Radar Gempa</button>' +
+      '<button type="button" onclick="window.MH_DISASTER.setAlarm(!window.MH_DISASTER.state.cfg.master)">' + (STATE.cfg.master ? 'Matikan Alarm' : 'Nyalakan Alarm') + '</button>' +
+      '<button type="button" class="alt" onclick="window.MH_DISASTER.testAlarm(\'gempa\')">Uji Alarm</button>' +
+      '</div>';
+  }
+  function summaryEqHTML(){
+    var eq = STATE.latestEq || STATE.bmkgM5[0];
+    var m5 = STATE.bmkgM5.slice(0, 3);
+    if (!eq) return '<b>Data gempa BMKG sedang dimuat.</b> Silakan buka tab <b>Radar Gempa &amp; EWS</b> lalu klik Update Sekarang.' + actionBarHtml();
+    return '<b>Info Gempa Terkini (' + esc(eq.source) + ' Live)</b>' +
+      '<ul>' +
+      '<li><b>Magnitudo:</b> <span class="kv">M ' + fmtN(eq.mag,1) + '</span> &middot; Kedalaman <span class="kv">' + (isFinite(eq.depth)?fmtN(eq.depth,0)+' km ('+depthCat(eq.depth)+')':'—') + '</span></li>' +
+      '<li><b>Lokasi:</b> ' + esc(eq.place) + ' (' + fmtN(eq.lat,2) + ', ' + fmtN(eq.lon,2) + ')</li>' +
+      '<li><b>Waktu:</b> ' + esc(eq.wib || fmtWib(eq.time)) + ' (' + esc(relTime(eq.time)) + ')</li>' +
+      '<li><b>Tsunami:</b> ' + (eq.tsunami ? '<b style="color:#ff5d8f">BERPOTENSI TSUNAMI</b>' : esc(eq.potensi || 'Tidak berpotensi tsunami')) + '</li>' +
+      (eq.dirasakan ? '<li><b>Dirasakan (MMI):</b> ' + esc(eq.dirasakan) + '</li>' : '') +
+      '</ul>' +
+      (m5.length ? '<h5>3 Gempa M 5,0+ Terakhir (BMKG)</h5><ul>' + m5.map(function(x){
+        return '<li><b>M ' + fmtN(x.mag,1) + '</b> — ' + esc(x.place) + ' (' + esc(relTime(x.time)) + ')</li>';
+      }).join('') + '</ul>' : '') +
+      '<h5>Status Alarm &amp; Histori</h5>Alarm: <b>' + (STATE.cfg.master ? 'ON (≥ M ' + fmtN(STATE.cfg.minMag,1) + ')' : 'OFF') + '</b> &middot; Tercatat: <b>' + STATE.history.length + ' entri</b>.' +
+      actionBarHtml();
+  }
+  function summaryTsunamiHTML(){
+    var st = STATE.tsunamiStatus;
+    return '<b>Status EWS Tsunami: ' + esc(st.label) + '</b><br>' + esc(st.desc) +
+      '<h5>4 Tingkatan Peringatan Dini InaTEWS BMKG</h5><ul>' +
+      '<li><b>Aman (Hijau):</b> Tidak ada potensi tsunami.</li>' +
+      '<li><b>Waspada (Kuning):</b> Gelombang &lt; 0,5 m — jauhi pantai.</li>' +
+      '<li><b>Siaga (Oranye):</b> Gelombang 0,5–3,0 m — evakuasi ke tempat tinggi.</li>' +
+      '<li><b>Awas (Merah):</b> Gelombang &gt; 3,0 m — evakuasi menyeluruh (prinsip 20–20–20).</li></ul>' +
+      '<div class="ewsChatAct"><button type="button" onclick="window.MH_DISASTER.openTab(\'tsunami\')">Buka EWS Tsunami</button>' +
+      '<button type="button" class="alt" onclick="window.MH_DISASTER.testAlarm(\'tsunami\')">Uji Sirine</button></div>';
+  }
+  function summaryHazardHTML(){
+    var vols = scopedList(STATE.volcanoes);
+    var hzs = scopedList(STATE.hazards);
+    return '<b>Monitor Gunung Erupsi &amp; Bencana Lain (NASA EONET Live)</b>' +
+      '<h5>Gunung Api Aktif (' + vols.length + ')</h5>' +
+      (vols.length ? '<ul>' + vols.slice(0,5).map(function(v){ return '<li>🌋 <b>' + esc(v.title) + '</b> (' + esc(relTime(v.time)) + ')</li>'; }).join('') + '</ul>' : '<p>Tidak ada anomali erupsi terbuka di cakupan Indonesia saat ini.</p>') +
+      '<h5>Bencana Hidrometeorologi / Lainnya (' + hzs.length + ')</h5>' +
+      (hzs.length ? '<ul>' + hzs.slice(0,4).map(function(h){ return '<li>' + h.ic + ' <b>' + esc(h.catLabel) + ':</b> ' + esc(h.title) + '</li>'; }).join('') + '</ul>' : '<p>Tidak ada kejadian terbuka di wilayah Indonesia saat ini (cek cakupan Global untuk pemantauan luas).</p>') +
+      '<h5>Catatan Resmi</h5>Untuk level resmi PVMBG (Normal / Waspada / Siaga / Awas), rujuk <a href="https://magma.esdm.go.id/" target="_blank" rel="noopener">MAGMA Indonesia</a>.' +
+      '<div class="ewsChatAct"><button type="button" onclick="window.MH_DISASTER.openTab(\'bencana\')">Buka Gunung &amp; Bencana</button></div>';
+  }
+  function summaryAlarmHTML(){
+    var c = STATE.cfg;
+    return '<b>Status Alarm &amp; Histori Radar EWS</b><ul>' +
+      '<li>Alarm Utama: <b>' + (c.master ? 'AKTIF (ON)' : 'MATI (OFF)') + '</b></li>' +
+      '<li>Ambang Gempa: <b>M ≥ ' + fmtN(c.minMag,1) + '</b> · Profil suara: <b>' + esc(c.tone) + '</b> · Volume <b>' + Math.round(c.volume*100) + '%</b></li>' +
+      '<li>Suara TTS Indonesia: <b>' + (c.voice ? 'ON' : 'OFF') + '</b> · Interval Update: <b>' + (c.intervalSec ? c.intervalSec + ' dtk' : 'Jeda') + '</b></li>' +
+      '<li>Histori Tersimpan: <b>' + STATE.history.length + ' catatan</b> di perangkat lokal (ekspor CSV/JSON tersedia).</li></ul>' +
+      actionBarHtml();
+  }
+
+  /* ---------------- Event Bindings ---------------- */
+  function bindEvents(){
+    var chip = $('ewsChip'); if (chip) chip.addEventListener('click', function(){ openGempaTab('radar'); });
+    var dkg = $('dkGempa'); if (dkg) dkg.addEventListener('click', function(){
+      openGempaTab('radar');
+      var d = $('dock'); if (d) d.classList.remove('open');
+    });
+
+    qsa('.ewsSubBtn').forEach(function(b){ b.addEventListener('click', function(){ switchSubView(b.dataset.ewsView); }); });
+    qsa('[data-ews-jump]').forEach(function(c){ c.addEventListener('click', function(){ switchSubView(c.dataset.ewsJump); }); });
+
+    var ab = $('ewsAlarmBtn');
+    if (ab) ab.addEventListener('click', function(){
+      STATE.cfg.master = !STATE.cfg.master; saveCfg(); syncCfgUI(); renderStatusChrome();
+      if (STATE.cfg.master){ getAudioCtx(); playToneBurst('soft', Math.max(0.25, STATE.cfg.volume)); toastE('Alarm EWS diaktifkan'); }
+      else { stopAlarm(); toastE('Alarm EWS dimatikan'); }
+    });
+    var rb = $('ewsRefreshBtn'); if (rb) rb.addEventListener('click', function(){ refreshAll(true); });
+    var iv = $('ewsIntervalSel'); if (iv) iv.addEventListener('change', function(){
+      STATE.cfg.intervalSec = parseInt(iv.value, 10) || 0; saveCfg(); startAutoTimer();
+      toastE(STATE.cfg.intervalSec ? ('Auto-update tiap ' + STATE.cfg.intervalSec + ' detik') : 'Auto-update dijeda');
+    });
+    qsa('[data-ews-scope]').forEach(function(b){
+      b.addEventListener('click', function(){
+        STATE.cfg.scope = b.dataset.ewsScope; saveCfg(); resetMapView(); renderAll();
+        toastE(STATE.cfg.scope === 'global' ? 'Cakupan peta: Global' : 'Cakupan peta: Indonesia');
+      });
+    });
+    if ($('ewsQuickTest')) $('ewsQuickTest').addEventListener('click', function(){ testAlarm('gempa'); });
+    if ($('ewsAskAi')) $('ewsAskAi').addEventListener('click', function(){
+      if (typeof window.openChat === 'function') window.openChat();
+      if (typeof window.sendMessage === 'function') window.sendMessage('Gempa terbaru BMKG dan status tsunami?');
+    });
+    if ($('inspAskBtn')) $('inspAskBtn').addEventListener('click', function(){
+      var ev = STATE.selected || STATE.latestEq;
+      if (typeof window.openChat === 'function') window.openChat();
+      if (typeof window.sendMessage === 'function'){
+        window.sendMessage(ev && ev.kind !== 'gunung' && ev.kind !== 'bencana' ? ('Gempa terbaru BMKG: ' + (ev.place||'') + ' M ' + fmtN(ev.mag,1)) : 'Gunung api apa yang sedang erupsi?');
+      }
+    });
+    if ($('inspCenterBtn')) $('inspCenterBtn').addEventListener('click', function(){
+      if (STATE.selected) selectAndCenter(STATE.selected);
+    });
+    if ($('tsuTestBtn')) $('tsuTestBtn').addEventListener('click', function(){ testAlarm('tsunami'); });
+
+    // Banner buttons
+    if ($('ewsBanView')) $('ewsBanView').addEventListener('click', function(){
+      var b = $('ewsBanner');
+      openGempaTab(b && b._kind === 'tsunami' ? 'tsunami' : (b && b._kind === 'gunung' ? 'bencana' : 'radar'));
+      if (b && b._event) selectAndCenter(b._event);
+    });
+    if ($('ewsBanAsk')) $('ewsBanAsk').addEventListener('click', function(){
+      if (typeof window.openChat === 'function') window.openChat();
+      if (typeof window.sendMessage === 'function') window.sendMessage('Gempa terbaru BMKG?');
+    });
+    if ($('ewsBanStop')) $('ewsBanStop').addEventListener('click', stopAlarm);
+
+    // Map layer toggles & zoom
+    qsa('#ewsLayers .ewsLayBtn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.dataset.layer; STATE.layers[k] = !STATE.layers[k];
+        b.classList.toggle('on', STATE.layers[k]);
+      });
+    });
+    if ($('ewsZin')) $('ewsZin').addEventListener('click', function(){ STATE.map.zoom = Math.min(8, STATE.map.zoom * 1.35); });
+    if ($('ewsZout')) $('ewsZout').addEventListener('click', function(){ STATE.map.zoom = Math.max(0.7, STATE.map.zoom / 1.35); });
+    if ($('ewsZrst')) $('ewsZrst').addEventListener('click', resetMapView);
+
+    // Canvas drag / wheel / hover / click
+    var wrap = $('ewsCanvasWrap'), tt = $('ewsTooltip');
+    if (wrap){
+      var moved = false;
+      wrap.addEventListener('pointerdown', function(e){
+        STATE.map.drag = true; moved = false;
+        STATE.map.sx = e.clientX; STATE.map.sy = e.clientY;
+        STATE.map.slon = STATE.map.cLon; STATE.map.slat = STATE.map.cLat;
+        wrap.classList.add('dragging');
+        try { wrap.setPointerCapture(e.pointerId); } catch(err){}
+      });
+      wrap.addEventListener('pointermove', function(e){
+        var rect = wrap.getBoundingClientRect();
+        var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        if (STATE.map.drag){
+          var dx = e.clientX - STATE.map.sx, dy = e.clientY - STATE.map.sy;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          var d = unproj(dx, dy);
+          STATE.map.cLon = Math.max(-180, Math.min(180, STATE.map.slon - d[0]));
+          STATE.map.cLat = Math.max(-65, Math.min(65, STATE.map.slat + d[1]));
+          return;
+        }
+        var hit = null;
+        for (var i = STATE.map.hits.length - 1; i >= 0; i--){
+          var h = STATE.map.hits[i];
+          if (Math.hypot(mx - h.x, my - h.y) <= h.r){ hit = h; break; }
+        }
+        STATE.map.hover = hit;
+        if (hit && tt){
+          var ev = hit.ev;
+          tt.innerHTML = '<b>' + esc(ev.kind==='gunung' ? ('🌋 '+ev.title) : (ev.kind==='bencana' ? (ev.ic+' '+ev.title) : ('M '+fmtN(ev.mag,1)+' — '+ev.place))) + '</b>' +
+            '<br><span style="color:#9eb7d4">' + esc(relTime(ev.time)) + ' · ' + esc(ev.source) + (ev.dirasakan ? ' · ' + esc(ev.dirasakan) : '') + '</span>';
+          tt.style.left = Math.min(rect.width - 210, Math.max(8, mx + 12)) + 'px';
+          tt.style.top = Math.max(8, my - 46) + 'px';
+          tt.classList.add('on');
+          wrap.style.cursor = 'pointer';
+        } else if (tt){
+          tt.classList.remove('on');
+          wrap.style.cursor = STATE.map.drag ? 'grabbing' : 'grab';
+        }
+      });
+      var endDrag = function(e){
+        if (STATE.map.drag && !moved){
+          var rect = wrap.getBoundingClientRect();
+          var mx = e.clientX - rect.left, my = e.clientY - rect.top;
+          for (var i = STATE.map.hits.length - 1; i >= 0; i--){
+            var h = STATE.map.hits[i];
+            if (Math.hypot(mx - h.x, my - h.y) <= h.r){
+              STATE.selected = h.ev; renderInspector();
+              break;
+            }
+          }
+        }
+        STATE.map.drag = false; wrap.classList.remove('dragging');
+      };
+      wrap.addEventListener('pointerup', endDrag);
+      wrap.addEventListener('pointercancel', endDrag);
+      wrap.addEventListener('wheel', function(e){
+        e.preventDefault();
+        STATE.map.zoom = Math.max(0.7, Math.min(8, STATE.map.zoom * (e.deltaY < 0 ? 1.15 : 0.87)));
+      }, { passive:false });
+    }
+
+    // Filters
+    ['eqSearch','eqFeedSel','eqMagSel','eqDepthSel'].forEach(function(id){
+      var el = $(id); if (el) el.addEventListener(id==='eqSearch'?'input':'change', renderBmkgTab);
+    });
+    qsa('#hazCatBar .ewsLayBtn').forEach(function(b){
+      b.addEventListener('click', function(){
+        STATE.hazCat = b.dataset.hcat;
+        qsa('#hazCatBar .ewsLayBtn').forEach(function(x){ x.classList.toggle('on', x === b); });
+        renderHazardsTab();
+      });
+    });
+    if ($('hazSearch')) $('hazSearch').addEventListener('input', renderHazardsTab);
+
+    // Alarm Config console
+    var swMap = { cfgMaster:'master', cfgEq:'eq', cfgFelt:'felt', cfgTsu:'tsu', cfgVol:'vol', cfgOth:'oth', cfgVoice:'voice', cfgNotif:'notif' };
+    Object.keys(swMap).forEach(function(id){
+      var el = $(id); if (!el) return;
+      el.addEventListener('click', function(){
+        var k = swMap[id];
+        if (k === 'notif' && !STATE.cfg.notif && 'Notification' in window && Notification.permission === 'default'){
+          Notification.requestPermission().then(function(p){
+            STATE.cfg.notif = (p === 'granted'); saveCfg(); syncCfgUI();
+            toastE(p === 'granted' ? 'Notifikasi browser diaktifkan' : 'Izin notifikasi ditolak');
+          });
+          return;
+        }
+        STATE.cfg[k] = !STATE.cfg[k]; saveCfg(); syncCfgUI(); renderStatusChrome();
+        if (k === 'master' && !STATE.cfg.master) stopAlarm();
+      });
+    });
+    if ($('cfgMinMag')) $('cfgMinMag').addEventListener('input', function(){
+      STATE.cfg.minMag = parseFloat(this.value); saveCfg();
+      if ($('cfgMinMagVal')) $('cfgMinMagVal').textContent = 'M ' + fmtN(STATE.cfg.minMag, 1);
+    });
+    if ($('cfgVolAudio')) $('cfgVolAudio').addEventListener('input', function(){
+      STATE.cfg.volume = parseInt(this.value,10) / 100; saveCfg();
+      if ($('cfgVolAudioVal')) $('cfgVolAudioVal').textContent = this.value + '%';
+    });
+    if ($('cfgTone')) $('cfgTone').addEventListener('change', function(){ STATE.cfg.tone = this.value; saveCfg(); playToneBurst(this.value, Math.max(0.25, STATE.cfg.volume)); });
+
+    if ($('testEqBtn')) $('testEqBtn').addEventListener('click', function(){ testAlarm('gempa'); });
+    if ($('testTsuBtn')) $('testTsuBtn').addEventListener('click', function(){ testAlarm('tsunami'); });
+    if ($('testVolBtn')) $('testVolBtn').addEventListener('click', function(){ testAlarm('gunung'); });
+    if ($('stopAlarmBtn')) $('stopAlarmBtn').addEventListener('click', function(){ stopAlarm(); toastE('Alarm disenyapkan'); });
+
+    // History controls
+    if ($('histSearch')) $('histSearch').addEventListener('input', renderHistory);
+    if ($('histCatSel')) $('histCatSel').addEventListener('change', renderHistory);
+    if ($('histCsvBtn')) $('histCsvBtn').addEventListener('click', exportCSV);
+    if ($('histJsonBtn')) $('histJsonBtn').addEventListener('click', exportJSON);
+    if ($('histClearBtn')) $('histClearBtn').addEventListener('click', function(){
+      if (!STATE.clearArmed){
+        STATE.clearArmed = true; this.textContent = 'Yakin Hapus?';
+        toastE('Klik sekali lagi untuk menghapus seluruh histori lokal');
+        var self = this;
+        setTimeout(function(){ STATE.clearArmed = false; self.textContent = 'Hapus Histori'; }, 3600);
+        return;
+      }
+      STATE.clearArmed = false; this.textContent = 'Hapus Histori';
+      STATE.history = []; saveHistory(); renderHistory();
+      toastE('Histori lokal dibersihkan');
+    });
+
+    // Guide prompt chips
+    qsa('[data-ews-prompt]').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (typeof window.openChat === 'function') window.openChat();
+        if (typeof window.sendMessage === 'function') window.sendMessage(b.dataset.ewsPrompt);
+      });
+    });
+
+    // Resize observers when tab becomes visible
+    document.addEventListener('click', function(e){
+      var t = e.target.closest && e.target.closest('.tab[data-tab="gempa"]');
+      if (t) setTimeout(function(){ resizeRadar(); drawTrendChart(); }, 220);
+    }, true);
+    window.addEventListener('resize', function(){ resizeRadar(); drawTrendChart(); });
+  }
+
+  /* Expose global API for Chatbot & cross-module integration */
+  window.MH_DISASTER = {
+    state: STATE,
+    refresh: function(){ return refreshAll(true); },
+    setAlarm: function(on){
+      STATE.cfg.master = !!on; saveCfg(); syncCfgUI(); renderStatusChrome();
+      if (!on) stopAlarm(); else { getAudioCtx(); playToneBurst('soft', Math.max(0.25, STATE.cfg.volume)); }
+      toastE(on ? 'Alarm EWS diaktifkan' : 'Alarm EWS dimatikan');
+    },
+    stopAlarm: stopAlarm,
+    testAlarm: testAlarm,
+    openTab: openGempaTab,
+    summaryEqHTML: summaryEqHTML,
+    summaryTsunamiHTML: summaryTsunamiHTML,
+    summaryHazardHTML: summaryHazardHTML,
+    summaryAlarmHTML: summaryAlarmHTML
+  };
+
+  function init(){
+    loadCache();
+    bindEvents();
+    syncCfgUI();
+    renderAll();
+    resizeRadar();
+    requestAnimationFrame(animLoop);
+    startAutoTimer();
+    setTimeout(function(){ refreshAll(false); }, 850);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
