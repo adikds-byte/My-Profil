@@ -291,25 +291,31 @@ footer{position:relative;z-index:2;border-top:1px solid rgba(140,175,230,.12);pa
 
 /* ================= CHATBOT ================= */
 #chatFab{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(16px,3.4vw,28px);z-index:200;
-  display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:999px;
-  background:linear-gradient(120deg,rgba(11,20,38,.94),rgba(24,16,48,.94));border:1px solid rgba(56,232,255,.4);
-  backdrop-filter:blur(14px);box-shadow:0 22px 54px -20px rgba(0,0,0,.95),0 0 0 1px rgba(56,232,255,.1);
-  transition:transform .3s,box-shadow .3s,border-color .3s}
-#chatFab:hover{transform:translateY(-3px) scale(1.02);border-color:rgba(56,232,255,.75);
-  box-shadow:0 26px 60px -18px rgba(56,232,255,.5)}
-#chatFab .orb{width:34px;height:34px;border-radius:50%;position:relative;flex:0 0 auto;
-  background:conic-gradient(from 0deg,#38e8ff,#8b5cf6,#ffce6b,#38e8ff);animation:spin 6s linear infinite;
-  box-shadow:0 0 22px rgba(56,232,255,.7)}
-#chatFab .orb::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#070c17}
-#chatFab .orb i{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,#bff4ff,#38e8ff);
-  box-shadow:0 0 14px #38e8ff;animation:blink 2.4s ease-in-out infinite;z-index:2}
-#chatFab .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#dcefff}
-#chatFab .lab small{display:block;font-size:9px;letter-spacing:.1em;color:#7fa3c7;text-transform:none;font-weight:500;margin-top:1px}
-#chatFab .badge{position:absolute;top:-4px;right:-2px;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;
+  width:56px;height:56px;padding:0;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,rgba(56,232,255,.32),rgba(13,21,42,.95) 68%,rgba(28,16,52,.96));
+  border:1px solid rgba(56,232,255,.55);
+  box-shadow:0 14px 34px -10px rgba(56,232,255,.52),0 0 0 1px rgba(139,92,246,.2),inset 0 0 16px rgba(56,232,255,.16);
+  transition:transform .28s cubic-bezier(.22,1.2,.36,1),box-shadow .28s,border-color .28s}
+#chatFab:hover{transform:translateY(-3px) scale(1.07);border-color:rgba(56,232,255,.92);
+  box-shadow:0 18px 42px -10px rgba(56,232,255,.72),0 0 24px rgba(139,92,246,.42)}
+#chatFab:active{transform:scale(.95)}
+#chatFab .chatIconAnim{position:relative;width:30px;height:30px;display:grid;place-items:center}
+#chatFab .chatPulseRing{position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(56,232,255,.55);
+  pointer-events:none;animation:chatRingPulse 2.6s cubic-bezier(.22,1,.36,1) infinite}
+#chatFab .chatPulseRing.r2{inset:-19px;border-color:rgba(139,92,246,.4);animation-delay:1.3s}
+@keyframes chatRingPulse{0%{transform:scale(.82);opacity:.72}70%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
+#chatFab .chatBubbleSvg{width:28px;height:28px;display:block;animation:chatBubbleFloat 3.2s ease-in-out infinite;
+  filter:drop-shadow(0 2px 10px rgba(56,232,255,.45))}
+@keyframes chatBubbleFloat{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-2px) rotate(-3deg) scale(1.05)}}
+#chatFab .cDot{transform-box:fill-box;transform-origin:center;animation:chatDotWave 1.5s ease-in-out infinite}
+#chatFab .cDot.d2{animation-delay:.22s}
+#chatFab .cDot.d3{animation-delay:.44s}
+@keyframes chatDotWave{0%,60%,100%{transform:translateY(0) scale(1);opacity:.75}30%{transform:translateY(-2.4px) scale(1.22);opacity:1}}
+#chatFab .badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;
   font-size:10px;font-weight:700;color:#04121b;background:linear-gradient(120deg,var(--gold),#ffb27a);
-  box-shadow:0 0 0 2px #05070d;opacity:0;transform:scale(.6);transition:.3s}
+  box-shadow:0 0 0 2px #05070d;opacity:0;transform:scale(.6);transition:.3s;z-index:3}
 #chatFab .badge.on{opacity:1;transform:scale(1)}
-@media (max-width:520px){#chatFab{padding:10px;border-radius:50%}#chatFab .lab{display:none}}
+@media (max-width:520px){#chatFab{width:50px;height:50px}#chatFab .chatBubbleSvg{width:25px;height:25px}}
 
 #chatWrap{position:fixed;inset:0;z-index:300;display:grid;place-items:end end;padding:clamp(8px,2vw,22px);
   pointer-events:none;opacity:0;transition:opacity .3s}
@@ -1019,7 +1025,7 @@ body.mpOpen{overflow:hidden}
   transition:left .34s cubic-bezier(.22,1,.36,1),top .34s cubic-bezier(.22,1,.36,1),
     width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1),opacity .25s}
 #mpDock.hidden{opacity:0;visibility:hidden;pointer-events:none}
-#mpDock.audioBg{left:-9999px!important;top:-9999px!important;width:4px!important;height:4px!important;opacity:.01!important;pointer-events:none!important;visibility:visible!important;border:0!important;box-shadow:none!important}
+#mpDock.audioBg{left:-9999px!important;top:-9999px!important;width:200px!important;height:113px!important;opacity:.001!important;pointer-events:none!important;visibility:visible!important;border:0!important;box-shadow:none!important}
 #mpDock.inStage{border:0;border-radius:14px;box-shadow:none;background:#000}
 #mpDock.floating{left:auto!important;top:auto!important;right:14px;bottom:calc(clamp(16px,3.4vw,28px) + 152px);
   width:min(340px,56vw)!important;height:auto!important;border-radius:14px}
@@ -1203,15 +1209,14 @@ body.mpMiniOn #mpDock.floating{bottom:calc(clamp(16px,3.4vw,28px) + 152px + 96px
   -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
 
 /* chatbot tetap terlihat di atas MH Player */
-body.mpOpen #chatFab{display:flex!important;z-index:8740;padding:8px;border-radius:50%;
+body.mpOpen #chatFab{display:grid!important;z-index:8740;width:48px;height:48px;padding:0;border-radius:50%;
   bottom:16px;right:16px;
-  background:linear-gradient(120deg,rgba(11,20,38,.72),rgba(24,16,48,.72));border-color:rgba(56,232,255,.6);
-  box-shadow:0 18px 44px -18px rgba(0,0,0,.9),0 0 0 1px rgba(56,232,255,.18),0 0 26px -8px rgba(56,232,255,.7)}
-body.mpOpen #chatFab .lab{display:none}
-body.mpOpen #chatFab .orb{width:28px;height:28px}
+  background:radial-gradient(circle at 30% 25%,rgba(56,232,255,.32),rgba(11,20,38,.9) 70%);border-color:rgba(56,232,255,.65);
+  box-shadow:0 16px 36px -14px rgba(0,0,0,.9),0 0 20px -6px rgba(56,232,255,.7)}
+body.mpOpen #chatFab .chatBubbleSvg{width:24px;height:24px}
 body.mpOpen #chatWrap{display:grid!important;z-index:8780}
 body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgba(56,232,255,.18),0 0 60px -20px rgba(56,232,255,.45)}
-@media(max-width:520px){body.mpOpen #chatFab{bottom:12px;right:10px;padding:7px}body.mpOpen #chatFab .orb{width:26px;height:26px}}
+@media(max-width:520px){body.mpOpen #chatFab{bottom:12px;right:10px;width:44px;height:44px}body.mpOpen #chatFab .chatBubbleSvg{width:22px;height:22px}}
 </style>
 <style id="v33css">
 /* ===== V33: kotak simpan daftar + lirik melayang di frame animasi ===== */
@@ -1259,6 +1264,60 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
   .mpMiniBtns button{width:22px;height:22px;font-size:9px}
   .mpMiniThumb{width:28px;height:28px}
 }
+</style>
+<style id="v36css">
+/* ===== V36: MH Music lebih ringan (hapus nested backdrop-filter) + Perintah SIRI chatbot ===== */
+#musicOv{background:radial-gradient(120% 120% at 50% 0%,rgba(7,14,28,.78),rgba(3,6,14,.90) 74%)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mpStage,.mpPanel{background:linear-gradient(160deg,rgba(10,19,36,.84),rgba(5,10,20,.92))!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mpBtn,.mpItem,.mpAdd input,.mpLyRow input,.mpVideo,.mpPoster,#mpMini{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mpBtn{background:rgba(13,24,44,.82)!important}
+.mpItem{background:rgba(9,17,32,.74)!important}
+#mpMini{background:rgba(8,15,28,.88)!important}
+.mpStage.vidMode .mpDisc,.mpStage.vidMode #mpStar,.mpStage.vidMode #mpNotes,.mpStage.vidMode #mpEq{visibility:hidden}
+
+/* SIRI di Chatbot + Siri Orb */
+.tool.siriCmd{border-color:rgba(139,92,246,.5);background:linear-gradient(120deg,rgba(56,232,255,.14),rgba(139,92,246,.2));color:#e6f6ff}
+.tool.siriCmd:hover{border-color:rgba(56,232,255,.85);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.tool.on{background:linear-gradient(135deg,rgba(56,232,255,.28),rgba(139,92,246,.28));border-color:rgba(56,232,255,.85);color:#fff;
+  box-shadow:0 0 14px -4px rgba(56,232,255,.6)}
+.chatSiriBadge{margin-left:8px;padding:3px 8px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:#04121b;background:linear-gradient(120deg,#38e8ff,#a78bfa,#ff5d8f);display:none}
+body.siriOn .chatSiriBadge,body.siriListen .chatSiriBadge{display:inline-flex;align-items:center}
+#siriListenBar{display:flex;align-items:center;gap:9px;padding:8px 12px;border-top:1px solid rgba(56,232,255,.22);
+  background:linear-gradient(120deg,rgba(12,24,44,.94),rgba(32,16,54,.92));font-size:11.5px;color:#dff4ff}
+#siriListenBar[hidden]{display:none!important}
+.siriWaves{display:inline-flex;align-items:center;gap:3px;height:18px;flex:0 0 auto}
+.siriWaves i{display:block;width:3px;height:14px;border-radius:3px;background:linear-gradient(180deg,#38e8ff,#8b5cf6,#ff5d8f);
+  animation:siriWaveBar .75s ease-in-out infinite}
+.siriWaves i:nth-child(2){animation-delay:.12s}
+.siriWaves i:nth-child(3){animation-delay:.24s}
+.siriWaves i:nth-child(4){animation-delay:.36s}
+@keyframes siriWaveBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+#siriListenTxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bfeaff}
+#siriListenStop{padding:4px 9px;border-radius:8px;border:1px solid rgba(255,93,143,.45);color:#ffd0de;font-size:10px;font-weight:700}
+.chatForm .siriMicBtn{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;position:relative;
+  background:linear-gradient(135deg,rgba(56,232,255,.2),rgba(139,92,246,.28),rgba(255,93,143,.2));
+  border:1px solid rgba(56,232,255,.48);color:#dff6ff;box-shadow:0 8px 22px -12px rgba(139,92,246,.8);transition:.22s}
+.chatForm .siriMicBtn:hover{transform:translateY(-2px) scale(1.04);border-color:rgba(56,232,255,.88);color:#fff}
+.chatForm .siriMicBtn.listening{background:linear-gradient(135deg,#38e8ff,#8b5cf6,#ff5d8f);color:#04121b;border-color:transparent;
+  animation:siriMicPulse 1.15s ease-in-out infinite}
+@keyframes siriMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,232,255,.6)}50%{box-shadow:0 0 0 8px rgba(139,92,246,0)}}
+.siriCmdGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+.siriCmdBtn{display:flex;align-items:center;gap:6px;text-align:left;padding:7px 9px;border-radius:10px;
+  border:1px solid rgba(120,190,255,.28);background:rgba(10,19,36,.86);color:#d7efff;font-size:11px;font-weight:600;transition:.2s}
+.siriCmdBtn:hover{border-color:rgba(56,232,255,.78);background:rgba(56,232,255,.14);color:#fff;transform:translateY(-1px)}
+.siriCmdBtn.prim{grid-column:1/-1;justify-content:center;background:linear-gradient(120deg,rgba(56,232,255,.22),rgba(139,92,246,.28));
+  border-color:rgba(56,232,255,.6);color:#eefbff;font-weight:700}
+#siriOrb{position:fixed;right:clamp(16px,3vw,30px);bottom:calc(clamp(16px,3.4vw,28px) + 150px);z-index:210;
+  width:46px;height:46px;border-radius:50%;display:none;place-items:center;pointer-events:none;
+  background:conic-gradient(from 0deg,#38e8ff,#8b5cf6,#ff5d8f,#ffce6b,#38e8ff);
+  box-shadow:0 0 26px rgba(56,232,255,.65);animation:spin 3.2s linear infinite}
+#siriOrb span{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,rgba(56,232,255,.45),rgba(7,12,24,.92));
+  box-shadow:inset 0 0 10px rgba(139,92,246,.65)}
+body.siriOn #siriOrb,body.siriListen #siriOrb{display:grid}
 </style>
 </head>
 <body class="locked">
@@ -2474,9 +2533,24 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
 
 <canvas id="mpNotesFree" aria-hidden="true"></canvas>
 
-<button id="chatFab" aria-label="Buka asisten AI">
-  <span class="orb"><i></i></span>
-  <span class="lab">Tanya AI<small>Asisten Teknik</small></span>
+<button id="chatFab" aria-label="Buka Chat Asisten AI" title="Buka Chat AI">
+  <span class="chatIconAnim" aria-hidden="true">
+    <span class="chatPulseRing"></span>
+    <span class="chatPulseRing r2"></span>
+    <svg class="chatBubbleSvg" viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="chatGrad" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38e8ff"/>
+          <stop offset="55%" stop-color="#8b5cf6"/>
+          <stop offset="100%" stop-color="#ff5d8f"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.66 1.37 5.04 3.54 6.64-.2 1.24-.82 2.47-1.64 3.28a.45.45 0 0 0 .35.77c1.82-.12 3.63-.77 4.91-1.63.9.2 1.86.31 2.84.31 5.52 0 10-3.92 10-8.75S17.52 3 12 3Z" fill="url(#chatGrad)" fill-opacity=".24" stroke="url(#chatGrad)" stroke-width="1.85" stroke-linejoin="round"/>
+      <circle class="cDot d1" cx="8.2" cy="11.75" r="1.35" fill="#bdf4ff"/>
+      <circle class="cDot d2" cx="12" cy="11.75" r="1.35" fill="#e0d4ff"/>
+      <circle class="cDot d3" cx="15.8" cy="11.75" r="1.35" fill="#ffd2e2"/>
+    </svg>
+  </span>
   <span class="badge" id="fabBadge">1</span>
 </button>
 
@@ -2484,18 +2558,27 @@ body.mpOpen #chatPanel{box-shadow:0 40px 100px -30px rgba(0,0,0,1),0 0 0 1px rgb
   <div id="chatPanel" role="dialog" aria-label="Asisten AI Mohamad Hartadi">
     <div class="chatHead">
       <span class="orb"><i></i></span>
-      <div class="who"><b>Asisten Teknik AI</b><span>Online &middot; siap menjelaskan</span></div>
+      <div class="who"><b>Asisten Teknik AI<span class="chatSiriBadge" id="chatSiriBadge">SIRI</span></b><span>Online &middot; siap menjelaskan &amp; perintah SIRI</span></div>
       <button class="x" id="chatClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="chatBody" id="chatBody"></div>
     <div class="chatTools">
       <button class="tool" id="ctProgrammer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Programmer</button>
       <button class="tool mine" id="ctApps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>My Aplikasi</button>
-      <button class="tool" id="ctVoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Suara</button>
+      <button class="tool siriCmd" id="ctSiriCmd" title="Buka daftar perintah SIRI &amp; kontrol cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3M8 21h8"/></svg>Perintah SIRI</button>
+      <button class="tool" id="ctVoice" title="Aktifkan / matikan suara SIRI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span class="lbl">Suara SIRI</span></button>
     </div>
     <div class="chips" id="chatChips"></div>
+    <div id="siriListenBar" hidden>
+      <span class="siriWaves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="siriListenTxt">SIRI mendengarkan&hellip; ucapkan perintah atau pertanyaan</span>
+      <button type="button" id="siriListenStop">Batal</button>
+    </div>
     <form class="chatForm" id="chatForm">
-      <input id="chatInput" autocomplete="off" placeholder="Tulis pertanyaan teknis atau tentang profil…" aria-label="Pesan" />
+      <input id="chatInput" autocomplete="off" placeholder="Tulis pertanyaan atau perintah SIRI (mis. putar musik)…" aria-label="Pesan" />
+      <button type="button" class="siriMicBtn" id="chatSiriBtn" title="Perintah suara SIRI" aria-label="Perintah suara SIRI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3"/></svg>
+      </button>
       <button type="submit" aria-label="Kirim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg></button>
     </form>
   </div>
@@ -2702,6 +2785,7 @@ const chatInput = $('#chatInput');
 let chatStarted = false;
 
 const CHIPS = [
+  'Perintah SIRI',
   'Gempa terbaru BMKG?',
   'Status Tsunami &amp; Gunung Erupsi',
   'Status Alarm &amp; Histori',
@@ -2718,7 +2802,13 @@ function renderChips(){
     const b = document.createElement('button');
     b.className = 'qchip';
     b.innerHTML = c;
-    b.addEventListener('click', () => { sendMessage(b.textContent); });
+    b.addEventListener('click', () => {
+      if (b.textContent.trim().toLowerCase() === 'perintah siri' && typeof window.openSiriCommands === 'function'){
+        window.openSiriCommands();
+      } else {
+        sendMessage(b.textContent);
+      }
+    });
     box.appendChild(b);
   });
 }
@@ -2755,21 +2845,19 @@ function openChat(){
       addMsg('ai',
         '<b>Selamat datang di asisten teknik AI.</b> 👋<br>' +
         'Saya bisa menjelaskan profil dan pekerjaan Mohamad Hartadi, membantu memahami konsep <b>geoteknik</b>, ' +
-        '<b>struktur</b>, <b>hidrologi</b>, sampai menjelaskan bagaimana latar <b>bumi 3D dengan orbit satelit</b> di halaman ini bekerja.' +
+        '<b>struktur</b>, <b>hidrologi</b>, serta menjalankan <b>Perintah SIRI</b> untuk mengontrol musik, radar, dan fitur aplikasi.' +
         '<h5>Contoh yang bisa Anda tanyakan</h5>' +
         '<ul><li>Siapa Mohamad Hartadi dan apa fokus kerjanya?</li>' +
         '<li>Jelaskan faktor keamanan lereng dan cara menilainya</li>' +
         '<li>Apa perbedaan SNI 1726 dan SNI 1727?</li>' +
         '<li>Gempa terbaru BMKG, status Tsunami, atau gunung erupsi hari ini?</li>' +
-        '<li>Bagaimana cara menyalakan alarm EWS &amp; melihat histori gempa?</li>' +
         '<li>Apa saja lagu di playlist MH Play Music?</li>' +
-        '<li>Bagaimana cara memesan kajian geoteknik?</li></ul>' +
-        'Silakan tulis pertanyaan Anda, saya jawab dengan detail, warna-warni, dan setiap jawaban diberi ' +
-        '<b>tautan sumber</b> (Wikipedia, Google, Google Scholar, ChatGPT, Gemini, Claude, Perplexity).' +
-        '<h5>Pintasan di atas kolom tulis</h5>' +
+        '<li><i>Siri putar musik</i> / <i>Siri buka radar cuaca</i> / <i>Siri buka galeri</i></li></ul>' +
+        '<h5>Pintasan &amp; Perintah SIRI</h5>' +
         '<ul><li><b>Programmer</b> &mdash; profil pengembang dan kanal kontak resmi.</li>' +
         '<li><b>My Aplikasi</b> &mdash; direktori 101 aplikasi dengan pencarian.</li>' +
-        '<li><b>Suara</b> &mdash; nyalakan SIRI agar jawaban dibacakan.</li></ul>');
+        '<li><b>Perintah SIRI</b> &amp; tombol <b>Mikrofon SIRI</b> &mdash; kendali cepat lewat suara atau ketik perintah.</li>' +
+        '<li><b>Suara SIRI</b> &mdash; nyalakan SIRI agar jawaban dibacakan otomatis.</li></ul>');
     }, 380);
   }
   setTimeout(() => { try{ chatInput.focus({preventScroll:true}); }catch(e){} }, 260);
@@ -2898,7 +2986,7 @@ const KB = [
   {
     k: /(playlist|musik|music|lagu|youtube|play music)/i,
     a: () => '<b>Playlist Default MH Play Music (6 Mix YouTube)</b><ol>' +
-      '<li>Lagu Santai Akustik &mdash; Teh Hijau, Amnesia, Terbelah Jadi Dua <i>(mulai 06:25)</i></li>' +
+      '<li>Top Hits Spotify Indonesia 2026 | Top Spotify Indonesia 2026 | Lagu Hits Spotify 2026 | Lagu Terbaru</li>' +
       '<li>Kumpulan Lagu Indonesia Terpopuler 2026 Untuk Kerja &amp; Bersantai</li>' +
       '<li>RITMERASA MIX VOL.1 &mdash; Acoustic Groove Cover Collection</li>' +
       '<li>Lagu Pop Santai Viral Tiktok 2026 | Lagu Buat Kerja</li>' +
@@ -3075,18 +3163,28 @@ async function answer(text){
   catch(e){ return offlineAnswer(text); }
 }
 
-function sendMessage(raw){
+function sendMessage(raw, opts){
   const text = (raw || '').toString().trim();
   if (!text) return;
   addMsg('me', text.replace(/[<>]/g, ''));
   chatInput.value = '';
+  const fromVoice = !!(opts && opts.voice);
+  if (typeof window.runSiriCommand === 'function'){
+    const cmdHtml = window.runSiriCommand(text);
+    if (cmdHtml){
+      const cmdEl = addMsg('ai', cmdHtml);
+      if (typeof window.wireSiriCard === 'function') window.wireSiriCard(cmdEl);
+      if (window.SIRI && (window.SIRI.on || fromVoice)) window.SIRI.speak(cmdHtml);
+      return;
+    }
+  }
   const typing = showTyping();
   answer(text).then(html => {
     setTimeout(() => {
       hideTyping();
       var rich = html + (window.srcLinks ? window.srcLinks(text) : '');
       addMsg('ai', rich);
-      if (window.SIRI && window.SIRI.on) window.SIRI.speak(rich);
+      if (window.SIRI && (window.SIRI.on || fromVoice)) window.SIRI.speak(rich);
     }, Math.min(900, 260 + text.length * 6));
   }).catch(() => {
     hideTyping();
@@ -3360,7 +3458,28 @@ function createGlobe(host, opt){
   composition();
   window.addEventListener('resize', resize);
 
+  let paused = false;
+  function shouldPause(){
+    if (document.hidden) return true;
+    const cl = document.body.classList;
+    return cl.contains('mpOpen') || cl.contains('ssOpen') || cl.contains('galOpen');
+  }
+  function syncPause(){
+    if (disposed) return;
+    if (shouldPause()){
+      if (raf){ cancelAnimationFrame(raf); raf = 0; }
+      paused = true;
+    } else if (paused){
+      paused = false;
+      clock.getDelta();
+      if (!raf) frame();
+    }
+  }
+  let disposed = false;
+
   function frame(){
+    if (disposed) return;
+    if (shouldPause()){ raf = 0; paused = true; return; }
     raf = requestAnimationFrame(frame);
     const dt = Math.min(clock.getDelta(), .05);
     const t = clock.elapsedTime;
@@ -3391,6 +3510,12 @@ function createGlobe(host, opt){
 
     renderer.render(scene, camera);
   }
+  document.addEventListener('visibilitychange', syncPause);
+  let bodyObs = null;
+  if (window.MutationObserver && document.body){
+    bodyObs = new MutationObserver(syncPause);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
   frame();
 
   function setZoom(k){
@@ -3406,7 +3531,10 @@ function createGlobe(host, opt){
     setZoom,
     getZoom: function(){ return zoomK; },
     dispose(){
+      disposed = true;
       cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', syncPause);
+      if (bodyObs) bodyObs.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('touchmove', onMove);
@@ -3452,7 +3580,7 @@ function enterSite(){
     if (window.__plGlobe){ try{ window.__plGlobe.dispose(); }catch(e){} window.__plGlobe = null; }
     try{ bgGlobe && bgGlobe.resize(); }catch(e){}
   }, 1100);
-  setTimeout(() => toast('Selamat datang. Coba tombol Tanya AI di kanan bawah.'), 2100);
+  setTimeout(() => toast('Selamat datang. Coba ikon Chat AI di kanan bawah.'), 2100);
 }
 
 plEnter.addEventListener('click', enterSite);
@@ -3505,14 +3633,30 @@ setTimeout(() => { if (!done) enterSite(); }, 22000);
 
 (function walkerMgr(){
   const w = document.getElementById('walker'); if (!w) return;
+  const v = document.getElementById('walkVid');
+  function syncVid(){
+    if (!v) return;
+    const cl = document.body.classList;
+    const st = document.getElementById('mpStage');
+    const hiddenInStage = cl.contains('mpOpen') && st && st.classList.contains('vidMode');
+    const hiddenScroll = cl.contains('scrolled') && !cl.contains('mpOpen') && !cl.contains('ssOpen');
+    const hide = document.hidden || hiddenInStage || hiddenScroll || cl.contains('galOpen');
+    try{
+      if (hide) { if (!v.paused) v.pause(); }
+      else if (v.paused) { v.muted = true; v.play().catch(()=>{}); }
+    }catch(e){}
+  }
   function upd(){
     const wide = ['karya','produk'].some(n => { const p = document.querySelector('.panel.on'); return p && p.dataset.panel === n; });
     document.body.classList.toggle('tabWide', wide);
     document.body.classList.toggle('scrolled', window.scrollY > Math.max(520, window.innerHeight * .55) && window.innerWidth < 1280);
+    syncVid();
   }
   window.addEventListener('scroll', upd, {passive:true});
   document.addEventListener('click', () => setTimeout(upd, 60));
   window.addEventListener('resize', upd);
+  document.addEventListener('visibilitychange', syncVid);
+  window.syncWalkerVideo = syncVid;
   upd();
 })();
 </script>
@@ -3554,21 +3698,260 @@ setTimeout(() => { if (!done) enterSite(); }, 22000);
   window.SIRI = SIRI;
 
   function syncSiri(){
-    var b = q('#dkSiri'); if (!b) return;
-    b.classList.toggle('on', SIRI.on);
-    var l = q('.lbl', b); if (l) l.textContent = SIRI.on ? 'Siri Aktif' : 'Suara Siri';
-    b.title = SIRI.on ? 'Suara SIRI aktif - klik untuk mematikan' : 'Aktifkan suara SIRI bahasa Indonesia';
+    var b = q('#dkSiri');
+    if (b){
+      b.classList.toggle('on', SIRI.on);
+      var l = q('.lbl', b); if (l) l.textContent = SIRI.on ? 'Siri Aktif' : 'Suara Siri';
+      b.title = SIRI.on ? 'Suara SIRI aktif - klik untuk mematikan' : 'Aktifkan suara SIRI bahasa Indonesia';
+    }
+    var cv = q('#ctVoice');
+    if (cv){
+      cv.classList.toggle('on', SIRI.on);
+      var cl = q('.lbl', cv); if (cl) cl.textContent = SIRI.on ? 'SIRI Aktif' : 'Suara SIRI';
+      cv.title = SIRI.on ? 'Suara SIRI aktif - klik untuk mematikan' : 'Aktifkan suara SIRI bahasa Indonesia';
+    }
   }
+  SIRI.setOn = function(val, quiet){
+    SIRI.on = !!val;
+    try{ localStorage.setItem('ph_siri', SIRI.on ? '1' : '0'); }catch(e){}
+    syncSiri();
+    if (!quiet){
+      if (SIRI.on){ SIRI.speak('Suara SIRI aktif. Saya akan membacakan setiap jawaban asisten.'); toast('Suara SIRI aktif'); }
+      else { SIRI.stop(); toast('Suara SIRI dimatikan'); }
+    }
+  };
   syncSiri();
   var dkSiri = q('#dkSiri');
   if (dkSiri) dkSiri.addEventListener('click', function(){
-    SIRI.on = !SIRI.on;
-    try{ localStorage.setItem('ph_siri', SIRI.on ? '1' : '0'); }catch(e){}
-    syncSiri();
-    if (SIRI.on){ SIRI.speak('Suara SIRI aktif. Saya akan membacakan setiap jawaban asisten.'); toast('Suara SIRI aktif'); }
-    else { SIRI.stop(); toast('Suara SIRI dimatikan'); }
+    SIRI.setOn(!SIRI.on);
     var dc = document.getElementById('dock'); if (dc) dc.classList.remove('open');
   });
+
+  /* ---------------- PERINTAH SIRI (Suara + Teks + Aksi Cepat) ---------------- */
+  var siriRec = null, siriListening = false;
+  function setSiriListeningUI(on, txt){
+    siriListening = !!on;
+    document.body.classList.toggle('siriListen', siriListening);
+    var mb = q('#chatSiriBtn'), bar = q('#siriListenBar'), lt = q('#siriListenTxt');
+    if (mb) mb.classList.toggle('listening', siriListening);
+    if (bar) bar.hidden = !siriListening;
+    if (lt && txt) lt.textContent = txt;
+  }
+  function stopSiriVoice(){
+    if (siriRec){ try{ siriRec.abort(); }catch(e){} siriRec = null; }
+    setSiriListeningUI(false);
+  }
+  function startSiriVoice(){
+    if (siriListening){ stopSiriVoice(); return; }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR){
+      toast('Mikrofon suara belum didukung browser ini — pilih perintah SIRI di bawah');
+      openSiriCommands();
+      return;
+    }
+    try{ SIRI.stop(); }catch(e){}
+    try{
+      var rec = new SR();
+      rec.lang = 'id-ID';
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      siriRec = rec;
+      setSiriListeningUI(true, 'SIRI mendengarkan… ucapkan perintah atau pertanyaan');
+      var finalTxt = '';
+      rec.onresult = function(ev){
+        var interim = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++){
+          var tr = ev.results[i][0] ? ev.results[i][0].transcript : '';
+          if (ev.results[i].isFinal) finalTxt += ' ' + tr;
+          else interim += tr;
+        }
+        var live = (finalTxt + ' ' + interim).trim();
+        var lt = q('#siriListenTxt'); if (lt && live) lt.textContent = live;
+        var inp = q('#chatInput'); if (inp && live) inp.value = live;
+        if (finalTxt.trim()){
+          var cmd = finalTxt.trim();
+          stopSiriVoice();
+          if (typeof window.sendMessage === 'function') window.sendMessage(cmd, { voice: true });
+        }
+      };
+      rec.onerror = function(ev){
+        var err = ev && ev.error;
+        stopSiriVoice();
+        if (err === 'not-allowed' || err === 'service-not-allowed'){
+          toast('Izin mikrofon ditolak — gunakan tombol Perintah SIRI');
+          openSiriCommands();
+        } else if (err !== 'aborted'){
+          toast('Suara tidak terdengar, coba lagi atau pilih Perintah SIRI');
+        }
+      };
+      rec.onend = function(){ setSiriListeningUI(false); siriRec = null; };
+      rec.start();
+    }catch(e){
+      stopSiriVoice();
+      toast('Tidak dapat mengakses mikrofon — gunakan Perintah SIRI');
+      openSiriCommands();
+    }
+  }
+
+  function siriCmdCard(){
+    return '<b>Perintah SIRI (Asisten Suara &amp; Kontrol Cepat)</b><br>' +
+      'Tekan tombol mikrofon di kolom chat atau ketik perintah seperti <i>&ldquo;Siri putar musik&rdquo;</i>, <i>&ldquo;Siri lagu berikutnya&rdquo;</i>, atau <i>&ldquo;Siri buka radar cuaca&rdquo;</i>:' +
+      '<div class="siriCmdGrid">' +
+      '<button type="button" class="siriCmdBtn prim" data-siri-mic="1">🎙️ Bicara ke SIRI (Mikrofon)</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri putar musik">▶ Putar Musik</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri lagu berikutnya">⏭ Lagu Berikutnya</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri jeda musik">⏸ Jeda Musik</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri tampilkan video">📺 Video MH Music</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri buka radar cuaca">🌦 Radar Cuaca</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri buka radar gempa">📡 Radar Gempa</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri buka galeri">🖼 Galeri Foto</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri buka doa">🌙 Screensaver Doa</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="' + (SIRI.on ? 'Siri matikan suara' : 'Siri nyalakan suara') + '">' + (SIRI.on ? '🔇 Matikan Suara SIRI' : '🔊 Nyalakan Suara SIRI') + '</button>' +
+      '<button type="button" class="siriCmdBtn" data-siri-cmd="Siri layar penuh">⛶ Layar Penuh</button>' +
+      '</div>';
+  }
+  function wireSiriCard(el){
+    if (!el) return;
+    Array.prototype.forEach.call(el.querySelectorAll('[data-siri-cmd]'), function(btn){
+      btn.addEventListener('click', function(){
+        var cmd = btn.getAttribute('data-siri-cmd');
+        if (cmd && typeof window.sendMessage === 'function') window.sendMessage(cmd);
+      });
+    });
+    var mb = el.querySelector('[data-siri-mic]');
+    if (mb) mb.addEventListener('click', startSiriVoice);
+  }
+  function openSiriCommands(){
+    window.openChat && openChat();
+    var el = addMsg('ai', siriCmdCard());
+    wireSiriCard(el);
+  }
+
+  function runSiriCommand(raw){
+    var txt = String(raw || '').trim();
+    if (!txt) return null;
+    var hasPrefix = /^(?:hai\s+|hey\s+|halo\s+|oke\s+|ok\s+)?(?:siri|\/siri)\b[:,!\s]*/i.test(txt);
+    var body = txt.replace(/^(?:hai\s+|hey\s+|halo\s+|oke\s+|ok\s+)?(?:siri|\/siri)\b[:,!\s]*/i, '').trim();
+    var low = body.toLowerCase();
+
+    if (/^(?:perintah\s+siri|menu\s+siri|bantuan\s+siri|daftar\s+perintah\s+siri)$/i.test(txt) || (hasPrefix && (!low || /^(?:bantuan|help|perintah|menu|daftar|halo|hai|apa kabar)$/i.test(low)))){
+      return siriCmdCard();
+    }
+    // Hanya cocokkan perintah aksi (jangan tangkap pertanyaan informasi seperti "isi playlist musik?")
+    if (!hasPrefix && /\b(apa|siapa|bagaimana|kenapa|mengapa|isi|daftar|jelaskan|status)\b/i.test(txt)) return null;
+
+    if (/^(?:nyalakan|aktifkan|hidupkan|on)\s*(?:suara(?:\s+siri)?)?$/i.test(low) || (hasPrefix && /^(?:nyalakan suara|aktifkan suara|bicara|suara on)$/i.test(low))){
+      SIRI.setOn(true, true);
+      return '<b>Perintah SIRI dijalankan:</b> Suara SIRI kini <b>AKTIF</b>. Saya akan membacakan setiap jawaban asisten.' + siriCmdCard();
+    }
+    if (/^(?:matikan|nonaktifkan|diam|stop suara|bisukan|off)\s*(?:suara(?:\s+siri)?)?$/i.test(low) || (hasPrefix && /^(?:matikan suara|diam|stop suara|suara off)$/i.test(low))){
+      SIRI.stop();
+      SIRI.setOn(false, true);
+      toast('Suara SIRI dimatikan');
+      return '<b>Perintah SIRI dijalankan:</b> Suara SIRI <b>DIMATIKAN</b>.';
+    }
+    if (/^(?:putar|mainkan|play|buka|jalankan)\s+(?:musik|music|lagu|mh\s*music|play\s*music)$/i.test(low) || (hasPrefix && /^(?:musik|music|putar|play)$/i.test(low))){
+      if (typeof window.openMusic === 'function') window.openMusic();
+      if (window.MP){
+        if (window.MP.idx < 0 && window.MP.tracks.length){
+          var elPlay = q('#mpPlay'); if (elPlay) elPlay.click();
+        } else if (!window.MP.playing){
+          var elPlay2 = q('#mpPlay'); if (elPlay2) elPlay2.click();
+        }
+      }
+      var tr = (window.MP && window.MP.tracks && window.MP.tracks[window.MP.idx]);
+      return '<b>Perintah SIRI dijalankan:</b> Membuka <b>MH Play Music</b>' + (tr ? ' dan memutar <i>' + esc(tr.title) + '</i>.' : ' dan mulai memutar playlist.');
+    }
+    if (/^(?:lagu|musik|track)\s+(?:berikutnya|selanjutnya|next)$|^next(?:\s+(?:lagu|musik|track|song))?$/i.test(low)){
+      var bn = q('#mpNext'); if (bn) bn.click();
+      var trN = (window.MP && window.MP.tracks && window.MP.tracks[window.MP.idx]);
+      return '<b>Perintah SIRI dijalankan:</b> Beralih ke lagu berikutnya' + (trN ? ' &mdash; <i>' + esc(trN.title) + '</i>.' : '.');
+    }
+    if (/^(?:lagu|musik|track)\s+(?:sebelumnya|prev)$|^prev(?:ious)?(?:\s+(?:lagu|musik|track|song))?$/i.test(low)){
+      var bp = q('#mpPrev'); if (bp) bp.click();
+      var trP = (window.MP && window.MP.tracks && window.MP.tracks[window.MP.idx]);
+      return '<b>Perintah SIRI dijalankan:</b> Kembali ke lagu sebelumnya' + (trP ? ' &mdash; <i>' + esc(trP.title) + '</i>.' : '.');
+    }
+    if (/^(?:jeda|pause|hentikan|stop)\s*(?:musik|music|lagu)$/i.test(low)){
+      if (window.MP && window.MP.playing){ var bpl = q('#mpPlay'); if (bpl) bpl.click(); }
+      return '<b>Perintah SIRI dijalankan:</b> Pemutaran musik dijeda.';
+    }
+    if (/^(?:lanjut|lanjutkan|resume)\s*(?:musik|music|lagu)$/i.test(low)){
+      if (window.MP && !window.MP.playing){ var bpl2 = q('#mpPlay'); if (bpl2) bpl2.click(); }
+      return '<b>Perintah SIRI dijalankan:</b> Pemutaran musik dilanjutkan.';
+    }
+    if (/^(?:tampilkan|buka|putar|mode)\s+video(?:\s+(?:musik|youtube))?$/i.test(low)){
+      if (typeof window.openMusic === 'function') window.openMusic();
+      if (window.MP && window.MP.idx < 0){ var bpv = q('#mpPlay'); if (bpv) bpv.click(); }
+      else if (window.mpDebug && window.mpDebug.setView){ window.mpDebug.setView('video'); }
+      return '<b>Perintah SIRI dijalankan:</b> Menampilkan video YouTube langsung di media player <b>MH Music</b>.';
+    }
+    if (/^(?:tutup|sembunyikan)\s+video(?:\s+musik)?$|^mode\s+visual(?:\s+musik)?$/i.test(low)){
+      if (window.MP) window.MP.videoClosed = true;
+      if (window.mpDebug && window.mpDebug.setView) window.mpDebug.setView('visual');
+      return '<b>Perintah SIRI dijalankan:</b> Video disembunyikan, audio musik tetap berputar dengan visualizer.';
+    }
+    if (/^(?:tutup)\s+(?:play\s*music|mh\s*music|musik|player)$/i.test(low)){
+      if (typeof window.closeMusic === 'function') window.closeMusic();
+      return '<b>Perintah SIRI dijalankan:</b> Panel MH Music diperkecil (musik tetap berjalan).';
+    }
+    if (/^(?:buka|lihat|tampilkan|cek)\s+(?:radar\s+)?cuaca$/i.test(low)){
+      if (typeof showTab === 'function') showTab('cuaca');
+      return '<b>Perintah SIRI dijalankan:</b> Membuka tab <b>Radar Cuaca</b>.';
+    }
+    if (/^(?:buka|lihat|tampilkan)\s+(?:radar\s+)?gempa(?:\s*&\s*ews)?$|^(?:buka|lihat)\s+(?:ews|tsunami)$/i.test(low)){
+      if (window.MH_DISASTER) window.MH_DISASTER.openTab(/tsunami/i.test(low) ? 'tsunami' : 'radar');
+      else if (typeof showTab === 'function') showTab('gempa');
+      return '<b>Perintah SIRI dijalankan:</b> Membuka <b>Radar Gempa &amp; EWS</b>.';
+    }
+    if (/^(?:nyalakan|aktifkan)\s+alarm(?:\s+gempa)?$/i.test(low)){
+      if (window.MH_DISASTER) window.MH_DISASTER.setAlarm(true);
+      return '<b>Perintah SIRI dijalankan:</b> Alarm EWS Gempa <b>DIAKTIFKAN</b>.';
+    }
+    if (/^(?:matikan|nonaktifkan)\s+alarm(?:\s+gempa)?$/i.test(low)){
+      if (window.MH_DISASTER) window.MH_DISASTER.setAlarm(false);
+      return '<b>Perintah SIRI dijalankan:</b> Alarm EWS Gempa <b>DIMATIKAN</b>.';
+    }
+    if (/^(?:uji|test)\s+alarm$/i.test(low)){
+      if (window.MH_DISASTER) window.MH_DISASTER.testAlarm('gempa');
+      return '<b>Perintah SIRI dijalankan:</b> Simulasi <b>Uji Alarm Gempa</b> aktif.';
+    }
+    if (/^(?:uji|test)\s+sirine$/i.test(low)){
+      if (window.MH_DISASTER) window.MH_DISASTER.testAlarm('tsunami');
+      return '<b>Perintah SIRI dijalankan:</b> Simulasi <b>Uji Sirine Tsunami</b> aktif.';
+    }
+    if (/^(?:buka|lihat|tampilkan)\s+(?:galeri(?:\s+foto)?|foto)$/i.test(low)){
+      var dg = q('#dkGal'); if (dg) dg.click();
+      return '<b>Perintah SIRI dijalankan:</b> Membuka <b>Galeri Foto</b>.';
+    }
+    if (/^(?:buka|lihat|tampilkan)\s+(?:screensaver|doa(?:\s+al-?qur'?an)?)$/i.test(low)){
+      ssOpen(/doa/i.test(low) ? 'doa' : 'semua');
+      return '<b>Perintah SIRI dijalankan:</b> Membuka <b>' + (/doa/i.test(low) ? 'Doa Al-Qur\'an' : 'Screensaver') + '</b>.';
+    }
+    var mTab = low.match(/^(?:buka|lihat|tampilkan)\s+(?:tab\s+)?(nama|profil|karir|skill|karya|produk|kontak)$/i);
+    if (mTab){
+      var tb = mTab[1].toLowerCase() === 'profil' ? 'nama' : mTab[1].toLowerCase();
+      if (typeof showTab === 'function') showTab(tb);
+      return '<b>Perintah SIRI dijalankan:</b> Membuka tab <b>' + esc(tb.toUpperCase()) + '</b>.';
+    }
+    if (/^(?:layar\s+penuh|fullscreen|keluar\s+layar\s+penuh|mode\s+penuh)$/i.test(low)){
+      if (typeof window.fsToggle === 'function') window.fsToggle();
+      return '<b>Perintah SIRI dijalankan:</b> Mode layar penuh dialihkan.';
+    }
+    if (/^(?:tutup\s+(?:chat|asisten))$/i.test(low)){
+      if (typeof closeChat === 'function') closeChat();
+      return '<b>Perintah SIRI dijalankan:</b> Jendela chat ditutup.';
+    }
+    if (hasPrefix && body){
+      // Jika diawali "Siri ..." berupa pertanyaan umum, lanjutkan ke basis pengetahuan / AI sambil membacakan jawaban
+      return null;
+    }
+    return null;
+  }
+  window.runSiriCommand = runSiriCommand;
+  window.openSiriCommands = openSiriCommands;
+  window.wireSiriCard = wireSiriCard;
+  window.startSiriVoice = startSiriVoice;
 
   /* ---------------- sumber & referensi ---------------- */
   window.srcLinks = function(tanya){
@@ -3658,10 +4041,13 @@ setTimeout(() => { if (!done) enterSite(); }, 22000);
   window.openProgrammer = openProgrammer;
   window.openApps = openApps;
 
-  var ctP = q('#ctProgrammer'), ctA = q('#ctApps'), ctV = q('#ctVoice');
+  var ctP = q('#ctProgrammer'), ctA = q('#ctApps'), ctV = q('#ctVoice'), ctS = q('#ctSiriCmd'), micBtn = q('#chatSiriBtn'), lsStop = q('#siriListenStop');
   if (ctP) ctP.addEventListener('click', openProgrammer);
   if (ctA) ctA.addEventListener('click', openApps);
-  if (ctV) ctV.addEventListener('click', function(){ if (dkSiri) dkSiri.click(); });
+  if (ctS) ctS.addEventListener('click', openSiriCommands);
+  if (ctV) ctV.addEventListener('click', function(){ SIRI.setOn(!SIRI.on); });
+  if (micBtn) micBtn.addEventListener('click', startSiriVoice);
+  if (lsStop) lsStop.addEventListener('click', stopSiriVoice);
 
   /* ---------------- data screensaver ---------------- */
   var DOA = [{"ar": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ", "tr": "Dan di antara mereka ada orang yang berdoa: \"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat dan peliharalah kami dari siksa neraka\".", "sn": 2, "no": 201, "ref": "Al-Baqara 201"}, {"ar": "لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ", "tr": "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya. Ia mendapat pahala (dari kebajikan) yang diusahakannya dan ia mendapat siksa (dari kejahatan) yang dikerjakannya. (Mereka berdoa): \"Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami tersalah. Ya Tuhan kami, janganlah Engkau bebankan kepada kami beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami. Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tak sanggup kami memikulnya. Beri maaflah kami; ampunilah kami; dan rahmatilah kami. Engkaulah Penolong kami, maka tolonglah kami terhadap kaum yang kafir\".", "sn": 2, "no": 286, "ref": "Al-Baqara 286"}, {"ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ", "tr": "(Mereka berdoa): \"Ya Tuhan kami, janganlah Engkau jadikan hati kami condong kepada kesesatan sesudah Engkau beri petunjuk kepada kami, dan karuniakanlah kepada kami rahmat dari sisi Engkau; karena sesungguhnya Engkau-lah Maha Pemberi (karunia)\".", "sn": 3, "no": 8, "ref": "Aal-i-Imraan 8"}, {"ar": "وَمَا كَانَ قَوْلَهُمْ إِلَّآ أَن قَالُوا۟ رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ", "tr": "Tidak ada doa mereka selain ucapan: \"Ya Tuhan kami, ampunilah dosa-dosa kami dan tindakan-tindakan kami yang berlebih-lebihan dalam urusan kami dan tetapkanlah pendirian kami, dan tolonglah kami terhadap kaum yang kafir\".", "sn": 3, "no": 147, "ref": "Aal-i-Imraan 147"}, {"ar": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ", "tr": "Keduanya berkata: \"Ya Tuhan kami, kami telah menganiaya diri kami sendiri, dan jika Engkau tidak mengampuni kami dan memberi rahmat kepada kami, niscaya pastilah kami termasuk orang-orang yang merugi.", "sn": 7, "no": 23, "ref": "Al-A'raaf 23"}, {"ar": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ", "tr": "Ya Tuhanku, jadikanlah aku dan anak cucuku orang-orang yang tetap mendirikan shalat, ya Tuhan kami, perkenankanlah doaku.", "sn": 14, "no": 40, "ref": "Ibrahim 40"}, {"ar": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا", "tr": "(Ingatlah) tatkala para pemuda itu mencari tempat berlindung ke dalam gua, lalu mereka berdoa: \"Wahai Tuhan kami, berikanlah rahmat kepada kami dari sisi-Mu dan sempurnakanlah bagi kami petunjuk yang lurus dalam urusan kami (ini)\".", "sn": 18, "no": 10, "ref": "Al-Kahf 10"}, {"ar": "فَتَعَٰلَى ٱللَّهُ ٱلْمَلِكُ ٱلْحَقُّ ۗ وَلَا تَعْجَلْ بِٱلْقُرْءَانِ مِن قَبْلِ أَن يُقْضَىٰٓ إِلَيْكَ وَحْيُهُۥ ۖ وَقُل رَّبِّ زِدْنِى عِلْمًۭا", "tr": "Maka Maha Tinggi Allah Raja Yang sebenar-benarnya, dan janganlah kamu tergesa-gesa membaca Al qur'an sebelum disempurnakan mewahyukannya kepadamu, dan katakanlah: \"Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan\".", "sn": 20, "no": 114, "ref": "Taa-Haa 114"}, {"ar": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ", "tr": "dan (ingatlah kisah) Ayub, ketika ia menyeru Tuhannya: \"(Ya Tuhanku), sesungguhnya aku telah ditimpa penyakit dan Engkau adalah Tuhan Yang Maha Penyayang di antara semua penyayang\".", "sn": 21, "no": 83, "ref": "Al-Anbiyaa 83"}, {"ar": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ", "tr": "Dan (ingatlah kisah) Dzun Nun (Yunus), ketika ia pergi dalam keadaan marah, lalu ia menyangka bahwa Kami tidak akan mempersempitnya (menyulitkannya), maka ia menyeru dalam keadaan yang sangat gelap: \"Bahwa tidak ada Tuhan selain Engkau. Maha Suci Engkau, sesungguhnya aku adalah termasuk orang-orang yang zalim\".", "sn": 21, "no": 87, "ref": "Al-Anbiyaa 87"}, {"ar": "وَقُل رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ", "tr": "Dan katakanlah: \"Ya Tuhanku berilah ampun dan berilah rahmat, dan Engkau adalah Pemberi rahmat Yang Paling baik\".", "sn": 23, "no": 118, "ref": "Al-Muminoon 118"}, {"ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "tr": "Dan orang orang yang berkata: \"Ya Tuhan kami, anugrahkanlah kepada kami isteri-isteri kami dan keturunan kami sebagai penyenang hati (kami), dan jadikanlah kami imam bagi orang-orang yang bertakwa.", "sn": 25, "no": 74, "ref": "Al-Furqaan 74"}, {"ar": "رَبِّ هَبْ لِى حُكْمًۭا وَأَلْحِقْنِى بِٱلصَّٰلِحِينَ", "tr": "(Ibrahim berdoa): \"Ya Tuhanku, berikanlah kepadaku hikmah dan masukkanlah aku ke dalam golongan orang-orang yang saleh,", "sn": 26, "no": 83, "ref": "Ash-Shu'araa 83"}, {"ar": "وَٱلَّذِينَ جَآءُو مِنۢ بَعْدِهِمْ يَقُولُونَ رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَٰنِ وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّۭا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌۭ رَّحِيمٌ", "tr": "Dan orang-orang yang datang sesudah mereka (Muhajirin dan Anshor), mereka berdoa: \"Ya Rabb kami, beri ampunlah kami dan saudara-saudara kami yang telah beriman lebih dulu dari kami, dan janganlah Engkau membiarkan kedengkian dalam hati kami terhadap orang-orang yang beriman; Ya Rabb kami, Sesungguhnya Engkau Maha Penyantun lagi Maha Penyayang\".", "sn": 59, "no": 10, "ref": "Al-Hashr 10"}, {"ar": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍۢ قَدْرًۭا", "tr": "Dan memberinya rezeki dari arah yang tiada disangka-sangkanya. Dan barangsiapa yang bertawakkal kepada Allah niscaya Allah akan mencukupkan (keperluan)nya. Sesungguhnya Allah melaksanakan urusan yang (dikehendaki)Nya. Sesungguhnya Allah telah mengadakan ketentuan bagi tiap-tiap sesuatu.", "sn": 65, "no": 3, "ref": "At-Talaaq 3"}, {"ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "tr": "Karena sesungguhnya sesudah kesulitan itu ada kemudahan,", "sn": 94, "no": 5, "ref": "Ash-Sharh 5"}];
@@ -6041,7 +6427,7 @@ footer{border-top-color:rgba(140,175,230,.14)}
   }
 
   function resize(){
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     W = host.clientWidth || window.innerWidth;
     H = host.clientHeight || window.innerHeight;
     cvs.width = Math.max(1, Math.round(W * DPR));
@@ -6253,7 +6639,13 @@ footer{border-top-color:rgba(140,175,230,.14)}
     ctx.globalCompositeOperation = 'source-over';
   }
 
+  function isOverlayBlocking(){
+    var cl = document.body.classList;
+    return cl.contains('mpOpen') || cl.contains('ssOpen') || cl.contains('galOpen');
+  }
   function frame(ts){
+    if (document.hidden || isOverlayBlocking()){ raf = 0; return; }
+    if (last && (ts - last) < 30){ raf = requestAnimationFrame(frame); return; }
     if (!last) last = ts;
     var dt = Math.min(48, ts - last) / 1000;
     last = ts;
@@ -6272,6 +6664,7 @@ footer{border-top-color:rgba(140,175,230,.14)}
 
   function start(){
     if (raf) return;
+    if (document.hidden || isOverlayBlocking()) return;
     if (!W || !cvs.width) resize();
     last = 0;
     raf = requestAnimationFrame(frame);
@@ -6396,10 +6789,14 @@ footer{border-top-color:rgba(140,175,230,.14)}
   window.addEventListener('pointerleave', function(){ ptr.active = false; ptr.moved = 0; }, { passive: true });
   document.addEventListener('mouseleave', function(){ ptr.active = false; ptr.moved = 0; });
 
-  document.addEventListener('visibilitychange', function(){
-    if (document.hidden) stop(false);
+  function syncQxOverlay(){
+    if (document.hidden || isOverlayBlocking()) stop(false);
     else if (on) start();
-  });
+  }
+  document.addEventListener('visibilitychange', syncQxOverlay);
+  if (window.MutationObserver && document.body){
+    new MutationObserver(syncQxOverlay).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
 
   function wire(){
     if (!ctx) return;   /* browser tanpa canvas: biarkan halaman apa adanya */
@@ -6437,7 +6834,7 @@ footer{border-top-color:rgba(140,175,230,.14)}
 
     /* penjaga: pastikan animasi hidup lagi bila terhenti / kanvas kehilangan ukuran */
     setInterval(function(){
-      if (!on) return;
+      if (!on || document.hidden || isOverlayBlocking()) return;
       if (!cvs.width || !cvs.height || !W || !H){ resize(); }
       if (!raf) start();
     }, 2000);
@@ -7372,7 +7769,7 @@ BUILD.ews = function(){
   ]) + note('Sumber: BMKG Live API, USGS GeoJSON, &amp; NASA EONET v3.');
 };
 BUILD.playlist = function(){
-  return stats([['6 Mix','Playlist YT',C.cy],['06:25','Start Track 1',C.go],['Siap','Play Music',C.li]]) +
+  return stats([['6 Mix','Playlist YT',C.cy],['2026','Top Hits ID',C.go],['Siap','Play Music',C.li]]) +
     note('Tekan M atau klik tombol Play Music di kanan bawah untuk membuka pemutar.');
 };
 
@@ -7453,7 +7850,7 @@ try {
     window.SIRI.speak = function(html){
       var d = document.createElement("div");
       d.innerHTML = String(html);
-      d.querySelectorAll(".vz,.srcBox,.vzThumb,.ewsChatAct").forEach(function(n){ n.parentNode.removeChild(n); });
+      d.querySelectorAll(".vz,.srcBox,.vzThumb,.ewsChatAct,.siriCmdGrid").forEach(function(n){ n.parentNode.removeChild(n); });
       return _speak(d.innerHTML);
     };
   }
@@ -7468,9 +7865,9 @@ window.vizFor = vizFor;
 (function(){
 "use strict";
 var q=function(s,r){return (r||document).querySelector(s)};
-var LS_LIST='mh_music_list', LS_SAVED='mh_music_saved', LS_SEED='mh_music_seed_v1';
+var LS_LIST='mh_music_list', LS_SAVED='mh_music_saved', LS_SEED='mh_music_seed_v1', LS_MIG2='mh_music_fix_v2';
 var DEFAULT_YT_PLAYLIST=[
-  {type:'yt',vid:'IUr1kbRuEQk',start:385,url:'https://www.youtube.com/watch?v=IUr1kbRuEQk&t=385s',title:'Lagu Santai Akustik \u2615 Playlist Music Hits Spotify \ud83c\udf3f\ud83c\udfa7 Teh Hijau, Amnesia, Terbelah Jadi Dua #tophits'},
+  {type:'yt',vid:'QmeYtxoIb28',start:0,url:'https://www.youtube.com/watch?v=QmeYtxoIb28',title:'Top Hits Spotify Indonesia 2026 | Top Spotify Indonesia 2026 | Lagu Hits Spotify 2026 | Lagu Terbaru'},
   {type:'yt',vid:'FtvfbPCdcCU',start:0,url:'https://www.youtube.com/watch?v=FtvfbPCdcCU',title:'Kumpulan Lagu Indonesia Terpopuler 2026 Untuk Kerja dan Bersantai || Terbelah Jadi Dua'},
   {type:'yt',vid:'Oyuc8Aqj3JE',start:0,url:'https://www.youtube.com/watch?v=Oyuc8Aqj3JE',title:'RITMERASA MIX VOL.1 - ACOUSTIC GROOVE COVER COLLECTION | LAGU ASIK BUAT SANTAI'},
   {type:'yt',vid:'jHGuBgeaWGk',start:0,url:'https://www.youtube.com/watch?v=jHGuBgeaWGk',title:'Lagu Pop Santai Viral Tiktok 2026|Lagu Buat Kerja|Karena Wanita Ingin Dimengerti, Seluruh Nafas Ini'},
@@ -7491,7 +7888,7 @@ function ytStart(u){
 }
 
 var MP={tracks:[],idx:-1,playing:false,shuffle:false,repeat:0,vol:.85,muted:false,
-  audio:new Audio(),ctx:null,analyser:null,freq:null,energy:0,raf:0,t0:0,phase:0,
+  audio:new Audio(),ctx:null,analyser:null,freq:null,energy:0,raf:0,t0:0,phase:0,lastDraw:0,
   yt:null,ytReady:false,ytTried:false,pending:null,timer:0,ready:false};
 
 function fmt(s){ if(!isFinite(s)||s<0)s=0; var m=Math.floor(s/60),x=Math.floor(s%60); return m+':'+(x<10?'0':'')+x }
@@ -7515,6 +7912,23 @@ function saveList(){
     var yt=MP.tracks.filter(function(t){return t.type==='yt'}).map(function(t){return {vid:t.vid,title:t.title,start:t.start||0,url:t.url||''}});
     localStorage.setItem(LS_LIST, JSON.stringify(yt));
   }catch(e){}
+}
+function migrateDeadTrack(arr){
+  var rep=DEFAULT_YT_PLAYLIST[0];
+  var hasNew=arr.some(function(x){ return x && x.vid===rep.vid; });
+  var out=[], changed=false;
+  arr.forEach(function(x){
+    if(x && x.vid==='IUr1kbRuEQk'){
+      changed=true;
+      if(!hasNew){
+        out.push({type:'yt',vid:rep.vid,start:0,url:rep.url,title:rep.title});
+        hasNew=true;
+      }
+    } else if(x){
+      out.push(x);
+    }
+  });
+  return { list: out, changed: changed };
 }
 function loadList(){
   try{
@@ -7540,6 +7954,19 @@ function loadList(){
       }
       localStorage.setItem(LS_SEED,'1');
       saveList();
+    }
+    if(!localStorage.getItem(LS_MIG2)){
+      var mig=migrateDeadTrack(MP.tracks);
+      if(mig.changed){ MP.tracks=mig.list; saveList(); }
+      var sm2=savedMap(), smChanged=false;
+      Object.keys(sm2).forEach(function(k){
+        if(Array.isArray(sm2[k])){
+          var mRes=migrateDeadTrack(sm2[k]);
+          if(mRes.changed){ sm2[k]=mRes.list; smChanged=true; }
+        }
+      });
+      if(smChanged) saveSaved(sm2);
+      localStorage.setItem(LS_MIG2,'1');
     }
   }catch(e){
     if(!MP.tracks.length){
@@ -7919,30 +8346,56 @@ function savePlaylistNow(){
 }
 
 function drawMiniEq(){
-  var c = el('mpMiniEq'); if(!c || !miniOn()) return;
+  var c = el('mpMiniEq'); if(!c || !miniOn() || c.offsetParent === null) return;
   var ctx = c.getContext('2d'); if(!ctx) return;
   var w = c.width, h = c.height;
   ctx.clearRect(0,0,w,h);
   var bars = 16, bw = w/bars, t = MP.tracks[MP.idx];
   var live = (MP.analyser && t && t.type === 'file' && !MP.audio.paused && MP.freq);
+  if(!c._grd){
+    var g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#38e8ff'); g.addColorStop(.6, '#8b5cf6'); g.addColorStop(1, '#ff5d8f');
+    c._grd = g;
+  }
+  ctx.fillStyle = c._grd;
   for(var i=0;i<bars;i++){
     var v;
     if(live){ v = MP.freq[Math.floor(i * MP.freq.length / bars)] / 255 }
     else { v = Math.max(.10, MP.energy * (0.55 + 0.45*Math.abs(Math.sin(MP.phase*3 + i*0.6)))) }
     var bh = Math.max(2, v*h*0.94);
-    var g = ctx.createLinearGradient(0, h-bh, 0, h);
-    g.addColorStop(0, '#38e8ff'); g.addColorStop(.6, '#8b5cf6'); g.addColorStop(1, '#ff5d8f');
-    ctx.fillStyle = g;
     ctx.fillRect(i*bw + 1, h-bh, bw-2.2, bh);
   }
 }
 
-/* ---------- V29: simbol nada bebas di sekitar mini player / orang berjalan / tombol Play ---------- */
+/* ---------- V29/V36: sprite cache untuk simbol nada ringan tanpa shadowBlur per-frame ---------- */
+var NOTE_SPRITES={};
+function getNoteSprite(g, hue){
+  var hb = (Math.round(((hue%360)+360)%360 / 24) * 24) % 360;
+  var key = g + '|' + hb;
+  if(NOTE_SPRITES[key]) return NOTE_SPRITES[key];
+  var S = 44, cv = document.createElement('canvas');
+  cv.width = S; cv.height = S;
+  var cx = cv.getContext('2d');
+  if(cx){
+    var rg = cx.createRadialGradient(S/2, S/2, 2, S/2, S/2, S*0.46);
+    rg.addColorStop(0, 'hsla('+hb+',100%,65%,.42)');
+    rg.addColorStop(0.55, 'hsla('+hb+',100%,58%,.12)');
+    rg.addColorStop(1, 'hsla('+hb+',100%,58%,0)');
+    cx.fillStyle = rg;
+    cx.fillRect(0, 0, S, S);
+    cx.font = '700 22px "Segoe UI Symbol","Apple Symbols","Noto Music","DejaVu Sans",system-ui,sans-serif';
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillStyle = 'hsl('+hb+',100%,76%)';
+    cx.fillText(g, S/2, S/2);
+  }
+  NOTE_SPRITES[key] = cv;
+  return cv;
+}
 var FN={c:null,x:null,w:0,h:0,dpr:1,arr:[],acc:0,anchors:[],at:0};
 try{ window.mpFree=FN }catch(e){}
 function initFreeNotes(){
   var c=el('mpNotesFree'); if(!c) return;
-  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var dpr=Math.min(window.devicePixelRatio||1,1.25);
   FN.c=c; FN.x=c.getContext('2d'); FN.dpr=dpr;
   FN.w=Math.max(1,window.innerWidth); FN.h=Math.max(1,window.innerHeight);
   c.width=Math.round(FN.w*dpr); c.height=Math.round(FN.h*dpr);
@@ -7997,20 +8450,20 @@ function drawFree(dt){
   if(!FN.x) initFreeNotes();
   var x=FN.x; if(!x) return;
   var now=performance.now();
-  if(now-FN.at>420){ FN.at=now; FN.anchors=freeAnchors() }
+  if(now-FN.at>480){ FN.at=now; FN.anchors=freeAnchors() }
   if(!FN.anchors.length){ if(FN.arr.length) clearFree(); return }
   x.clearRect(0,0,FN.w,FN.h);
   var en=Math.max(0,Math.min(1.4,MP.energy||0));
-  var cap=(FN.w<520?18:(FN.w<900?26:34));
+  var cap=(FN.w<520?10:(FN.w<900?13:16));
   if(!FN.arr.length){
-    for(var q=0;q<7;q++){
+    for(var q=0;q<5;q++){
       var seed=freeNote(FN.anchors[Math.floor(Math.random()*FN.anchors.length)]);
       seed.life=Math.random()*seed.max*0.62;
       seed.y-=seed.life*seed.vy*60;
       FN.arr.push(seed);
     }
   }
-  FN.acc += dt*1000*(0.0016+en*0.0034);
+  FN.acc += dt*1000*(0.0014+en*0.0028);
   while(FN.acc>=1){
     FN.acc-=1;
     if(FN.arr.length<cap) FN.arr.push(freeNote(FN.anchors[Math.floor(Math.random()*FN.anchors.length)]));
@@ -8025,15 +8478,12 @@ function drawFree(dt){
     n.a = t<0.18 ? (t/0.18) : (t>0.62 ? (1-t)/0.38 : 1);
     if(t>=1) continue;
     keep.push(n);
+    var sp=getNoteSprite(n.g, n.hue);
+    var dsz=n.sz*2.05;
     x.save();
-    x.globalAlpha=Math.max(0,Math.min(1,n.a))*0.88;
+    x.globalAlpha=Math.max(0,Math.min(1,n.a))*0.9;
     x.translate(n.x,n.y); x.rotate(n.rot);
-    x.font=noteFont(n.sz);
-    x.textAlign='center'; x.textBaseline='middle';
-    x.shadowColor='hsla('+n.hue.toFixed(0)+',100%,62%,.85)';
-    x.shadowBlur=7+en*12;
-    x.fillStyle='hsl('+n.hue.toFixed(0)+',100%,'+(70+en*10).toFixed(0)+'%)';
-    x.fillText(n.g,0,0);
+    x.drawImage(sp, -dsz/2, -dsz/2, dsz, dsz);
     x.restore();
   }
   FN.arr=keep; x.globalAlpha=1;
@@ -8045,12 +8495,45 @@ function ytInner(aspect){
   return inner;
 }
 function ytApiReady(){ return !!(window.YT && window.YT.Player) }
+function ytAttachToIframe(){
+  if(!ytApiReady() || YT_STATE.mode !== 'iframe' || YT_STATE.player || !MP.ytActive) return;
+  var fr = el('mpYtHostFrame');
+  if(!fr) return;
+  try{
+    YT_STATE.player = new YT.Player('mpYtHostFrame', {
+      events: {
+        onReady: function(){
+          YT_STATE.ready = true; MP.yt = YT_STATE.player; MP.ytReady = true; YT_STATE.mode = 'api'; MP.ytMode = 'api'; ytSpin(false);
+          try{ YT_STATE.player.setVolume(MP.muted ? 0 : Math.round(MP.vol*100)) }catch(e){}
+          dockSync();
+        },
+        onStateChange: function(ev){
+          if(ev.data === 1){ MP.playing = true; syncPlayBtn(); ytSpin(false) }
+          if(ev.data === 2){ MP.playing = false; syncPlayBtn() }
+          if(ev.data === 0){ nextTrack() }
+        },
+        onError: function(ev){
+          ytSpin(false);
+          MP.ytActive = false; dockShow('hide'); ytShowError(ev && ev.data);
+        }
+      }
+    });
+  }catch(e){}
+}
+(function hookYtReady(){
+  var prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function(){
+    try{ if(typeof prev === 'function') prev(); }catch(e){}
+    ytAttachToIframe();
+  };
+})();
 function ytLoadApi(){
   if(window.YT && window.YT.Player) return true;
   if(YT_STATE.apiTried) return false;
   YT_STATE.apiTried = true;
   var tag = document.createElement('script');
   tag.src = 'https://www.youtube.com/iframe_api';
+  tag.async = true;
   tag.onerror = function(){ YT_STATE.apiTried = false };
   document.head.appendChild(tag);
   return false;
@@ -8080,26 +8563,42 @@ function ytPosterPopup(){
   var w = window.open(url, 'mh_yt_player', 'width=1000,height=640,menubar=no,toolbar=no,location=yes,status=no,resizable=yes,scrollbars=yes');
   if(!w){ window.open(url, '_blank'); }
   MP.playing = true; syncPlayBtn(); startLoop();
-  try{ toastMp('Video dibuka di jendela YouTube'); }catch(e){}
+  try{ toastM('Video dibuka di jendela YouTube'); }catch(e){}
 }
 function ytHidePoster(){ var p=el('mpPoster'); if(p) p.classList.remove('on') }
 function ytIframe(vid, url, start){
+  ytClearError();
   ytHidePoster();
   var bx = el('mpVideo'); if(bx) bx.classList.remove('posterMode');
   if(YT_STATE.player){ try{ YT_STATE.player.destroy() }catch(e){} YT_STATE.player = null; YT_STATE.ready = false }
   var h = dockHost(); if(!h) return;
   var stSec = parseInt(start,10)||ytStart(url)||0;
-  h.innerHTML = '<iframe src="https://www.youtube.com/embed/'+vid+
-    '?autoplay=1&rel=0&playsinline=1&modestbranding=1'+(stSec>0?'&start='+stSec:'')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'+
+  var orig = '';
+  try{ if(location.protocol.indexOf('http')===0 && location.origin && location.origin!=='null') orig = '&origin='+encodeURIComponent(location.origin); }catch(e){}
+  h.innerHTML = '<iframe id="mpYtHostFrame" src="https://www.youtube.com/embed/'+vid+
+    '?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1'+(stSec>0?'&start='+stSec:'')+orig+
+    '" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'+
     ' allowfullscreen title="Pemutar YouTube"></iframe>';
   MP.ytMode = 'iframe'; MP.ytActive = true; YT_STATE.mode = 'iframe';
   ytSpin(false); dockSync();
 }
 function ytCreate(vid, url, start){
+  ytClearError();
   ytHidePoster();
   var bx = el('mpVideo'); if(bx) bx.classList.remove('posterMode');
-  var h = dockHost(); if(!h) return;
-  h.innerHTML = '<div id="mpYtHost"></div>';
+  var stSec = parseInt(start,10)||ytStart(url)||0;
+  var host = dockHost(); if(!host) return;
+  if(YT_STATE.player && YT_STATE.ready && typeof YT_STATE.player.loadVideoById === 'function' && host.firstElementChild){
+    try{
+      YT_STATE.player.loadVideoById({ videoId: vid, startSeconds: stSec });
+      YT_STATE.player.setVolume(MP.muted ? 0 : Math.round(MP.vol*100));
+      MP.ytMode = 'api'; MP.ytActive = true; YT_STATE.mode = 'api';
+      ytSpin(false); dockSync();
+      return;
+    }catch(e){}
+  }
+  if(YT_STATE.player){ try{ YT_STATE.player.destroy() }catch(e){} YT_STATE.player = null; YT_STATE.ready = false; }
+  host.innerHTML = '<div id="mpYtHost"></div>';
   MP.ytMode = 'api'; MP.ytActive = true; YT_STATE.mode = 'api';
   try{
     YT_STATE.player = new YT.Player('mpYtHost', {
@@ -8107,9 +8606,8 @@ function ytCreate(vid, url, start){
       width: '100%', height: '100%',
       playerVars: (function(){
         var pv = { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1, enablejsapi: 1 };
-        var stSec = parseInt(start,10)||ytStart(url)||0;
         if(stSec>0) pv.start = stSec;
-        try{ if(location.origin && location.origin !== 'null') pv.origin = location.origin }catch(e){}
+        try{ if(location.protocol.indexOf('http')===0 && location.origin && location.origin !== 'null') pv.origin = location.origin }catch(e){}
         return pv;
       })(),
       events: {
@@ -8156,17 +8654,9 @@ function ytPlay(vid, title, url, start){
   var stSec = parseInt(start,10)||ytStart(url)||0;
   if(ytApiReady()){ ytCreate(vid, url, stSec); return }
 
-  // API belum siap: tampilkan iframe langsung supaya video & audio langsung berjalan
+  // API belum siap: tampilkan iframe langsung tanpa merestart pemutaran, lalu pasang listener API saat siap
   ytIframe(vid, url, stSec);
   ytLoadApi();
-
-  clearTimeout(YT_STATE.timer);
-  YT_STATE.timer = setTimeout(function(){
-    if(ytApiReady() && YT_STATE.mode!=='api' && MP.idx>=0 && !MP.videoClosed){
-      var t=MP.tracks[MP.idx];
-      if(t && t.type==='yt' && t.vid===vid){ ytCreate(vid, url, stSec) }
-    }
-  }, 3600);
 }
 function stopYT(){
   if(YT_STATE.player && YT_STATE.ready){ try{ YT_STATE.player.stopVideo() }catch(e){} }
@@ -8177,15 +8667,22 @@ function stopYT(){
   YT_STATE.player = null; YT_STATE.ready = false; MP.yt = null; MP.ytReady = false;
   var box = el('mpVideo'); if(box) box.classList.remove('on','err','posterMode');
 }
+function ytCmdIframe(func, args){
+  var fr = el('mpYtHostFrame');
+  if(fr && fr.contentWindow){
+    try{ fr.contentWindow.postMessage(JSON.stringify({event:'command', func:func, args:args||[]}), '*'); return true }catch(e){}
+  }
+  return false;
+}
 function ytPause(){
   var p = (YT_STATE.player && YT_STATE.ready) ? YT_STATE.player : (MP.ytReady ? MP.yt : null);
   if(p){ try{ p.pauseVideo(); return true }catch(e){} }
-  return false;
+  return ytCmdIframe('pauseVideo');
 }
 function ytResume(){
   var p = (YT_STATE.player && YT_STATE.ready) ? YT_STATE.player : (MP.ytReady ? MP.yt : null);
   if(p){ try{ p.playVideo(); return true }catch(e){} }
-  return false;
+  return ytCmdIframe('playVideo');
 }
 function setView(mode){
   MP.view = mode;
@@ -8202,7 +8699,8 @@ function setView(mode){
     btn.style.display = has ? '' : 'none';
     btn.textContent = showVid ? 'Tampilkan Visual' : 'Tampilkan Video';
   }
-  try{ dockSync(); updateMini(); }catch(e){}
+  if(typeof window.syncWalkerVideo === 'function') window.syncWalkerVideo();
+  try{ dockSync(); updateMini(); if(showVid) requestAnimationFrame(dockFit); }catch(e){}
 }
 
 /* ---------- playback ---------- */
@@ -8270,21 +8768,22 @@ function syncPlayBtn(){
   if(MP.playing && !MP.raf) startLoop();
 }
 
-/* ---------- canvases ---------- */
-var star={c:null,x:null,w:0,h:0,dpr:1,parts:[]};
+/* ---------- canvases (dioptimalkan ringan) ---------- */
+var star={c:null,x:null,w:0,h:0,dpr:1,parts:[],core:null,rayGrd:null};
 function initStar(){
   var c=el('mpStar'); if(!c) return;
-  var r=c.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1,2);
+  var r=c.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1,1.25);
   star.c=c; star.x=c.getContext('2d'); star.w=Math.max(1,r.width); star.h=Math.max(1,r.height); star.dpr=dpr;
   c.width=Math.round(star.w*dpr); c.height=Math.round(star.h*dpr);
   star.x.setTransform(dpr,0,0,dpr,0,0);
   if(!star.parts.length){
-    for(var i=0;i<96;i++){
-      star.parts.push({a:Math.random()*Math.PI*2, r:.18+Math.random()*.82, s:.15+Math.random()*.6,
-        h:Math.random()*360, sz:.6+Math.random()*1.9, o:.35+Math.random()*.65});
+    for(var i=0;i<40;i++){
+      star.parts.push({a:Math.random()*Math.PI*2, r:.18+Math.random()*.82, s:.15+Math.random()*.55,
+        h:Math.random()*360, sz:.8+Math.random()*1.8, o:.35+Math.random()*.6});
     }
   }
-  var e=el('mpEq'); if(e){ var er=e.getBoundingClientRect(); e.width=Math.round(er.width*dpr); e.height=Math.round(er.height*dpr); }
+  star.core = null;
+  var e=el('mpEq'); if(e){ var er=e.getBoundingClientRect(); e.width=Math.round(er.width*dpr); e.height=Math.round(er.height*dpr); e._grd=null; }
   initNotes();
 }
 function drawStar(now){
@@ -8292,67 +8791,68 @@ function drawStar(now){
   var x=star.x, w=star.w, h=star.h, cx=w/2, cy=h*0.46;
   x.clearRect(0,0,w,h);
   var en=MP.energy;
-  // core glow
-  var g=x.createRadialGradient(cx,cy,0,cx,cy,90+en*90);
-  g.addColorStop(0,'rgba(255,255,255,'+(.55+en*.35)+')');
-  g.addColorStop(.25,'rgba(56,232,255,'+(.30+en*.3)+')');
-  g.addColorStop(.6,'rgba(139,92,246,'+(.16+en*.2)+')');
-  g.addColorStop(1,'rgba(3,8,18,0)');
-  x.fillStyle=g; x.beginPath(); x.arc(cx,cy,90+en*90,0,7); x.fill();
-  // rotating rays
-  x.save(); x.translate(cx,cy); x.rotate(MP.phase*.12);
-  for(var i=0;i<12;i++){
-    x.rotate(Math.PI/6);
-    var len=(46+en*90)*(.6+.4*Math.sin(MP.phase*1.6+i));
-    var lg=x.createLinearGradient(0,0,len,0);
-    lg.addColorStop(0,'rgba(255,255,255,'+(.30+en*.4)+')');
+  if(!star.core){
+    var cg=x.createRadialGradient(cx,cy,0,cx,cy,140);
+    cg.addColorStop(0,'rgba(255,255,255,.70)');
+    cg.addColorStop(.28,'rgba(56,232,255,.38)');
+    cg.addColorStop(.62,'rgba(139,92,246,.20)');
+    cg.addColorStop(1,'rgba(3,8,18,0)');
+    star.core=cg;
+    var lg=x.createLinearGradient(0,0,115,0);
+    lg.addColorStop(0,'rgba(255,255,255,.45)');
     lg.addColorStop(1,'rgba(56,232,255,0)');
-    x.strokeStyle=lg; x.lineWidth=1.6; x.beginPath(); x.moveTo(0,0); x.lineTo(len,0); x.stroke();
+    star.rayGrd=lg;
+  }
+  x.globalAlpha=.65+en*.35;
+  x.fillStyle=star.core; x.beginPath(); x.arc(cx,cy,105+en*35,0,7); x.fill();
+  x.save(); x.translate(cx,cy); x.rotate(MP.phase*.12);
+  x.strokeStyle=star.rayGrd; x.lineWidth=1.5;
+  for(var i=0;i<10;i++){
+    x.rotate(Math.PI/5);
+    var len=(46+en*70)*(.6+.4*Math.sin(MP.phase*1.6+i));
+    x.beginPath(); x.moveTo(0,0); x.lineTo(len,0); x.stroke();
   }
   x.restore();
-  // fire particles
   for(var k=0;k<star.parts.length;k++){
     var p=star.parts[k];
     var t=MP.phase*p.s*2+p.a;
-    var rad=(p.r*(Math.min(w,h)*.42))*(1+en*.5)+Math.sin(MP.phase*2+p.a)*6;
+    var rad=(p.r*(Math.min(w,h)*.42))*(1+en*.42)+Math.sin(MP.phase*2+p.a)*5;
     var px=cx+Math.cos(t)*rad, py=cy+Math.sin(t)*rad*.72;
-    var hue=(p.h+MP.phase*28)%360;
-    var size=p.sz*(1+en*1.8);
-    x.globalAlpha=p.o*(.5+en*.7);
-    x.fillStyle='hsl('+hue+',100%,'+(62+en*18)+'%)';
-    x.beginPath(); x.arc(px,py,size,0,7); x.fill();
-    x.globalAlpha=p.o*.5;
-    x.strokeStyle='hsl('+hue+',100%,72%)'; x.lineWidth=size*.7;
-    x.beginPath(); x.moveTo(cx,cy); x.lineTo(px,py); x.stroke();
+    var hue=(p.h+MP.phase*24)%360;
+    var size=p.sz*(1+en*1.5);
+    x.globalAlpha=p.o*(.5+en*.5);
+    x.fillStyle='hsl('+hue.toFixed(0)+',100%,68%)';
+    x.beginPath(); x.arc(px,py,size,0,6.283); x.fill();
   }
   x.globalAlpha=1;
 }
 function drawEq(){
   var c=el('mpEq'); if(!c) return;
-  var ctx=c.getContext('2d'); var dpr=Math.min(window.devicePixelRatio||1,2);
+  var ctx=c.getContext('2d'); var dpr=Math.min(window.devicePixelRatio||1,1.25);
   var w=c.width/dpr, h=c.height/dpr;
+  if(!w||!h) return;
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
-  var N=44, bw=w/N, en=MP.energy;
+  if(!c._grd){
+    var grd=ctx.createLinearGradient(0,0,0,h);
+    grd.addColorStop(0,'rgba(56,232,255,.92)');
+    grd.addColorStop(.55,'rgba(139,92,246,.65)');
+    grd.addColorStop(1,'rgba(255,93,143,.16)');
+    c._grd=grd;
+  }
+  ctx.fillStyle=c._grd;
+  var N=32, bw=w/N, en=MP.energy;
   var useReal=MP.analyser && MP.tracks[MP.idx] && MP.tracks[MP.idx].type==='file' && !MP.audio.paused;
   if(useReal) MP.analyser.getByteFrequencyData(MP.freq);
   for(var i=0;i<N;i++){
     var v;
     if(useReal){ v=(MP.freq[Math.floor(i*MP.freq.length/N)]||0)/255 }
     else {
-      v=.14+.55*Math.pow(Math.abs(Math.sin(MP.phase*2.2+i*.42)),1.6)*(.35+en*1.5);
+      v=.14+.55*Math.pow(Math.abs(Math.sin(MP.phase*2.2+i*.46)),1.6)*(.35+en*1.5);
       v=Math.min(1,v);
     }
     var bh=Math.max(3,v*h*.82);
-    var hue=170+ i*4 + MP.phase*30;
-    var grd=ctx.createLinearGradient(0,h-bh,0,h);
-    grd.addColorStop(0,'hsla('+hue+',100%,72%,.95)');
-    grd.addColorStop(1,'hsla('+(hue+50)+',100%,58%,.18)');
-    ctx.fillStyle=grd;
-    var bx=i*bw+bw*.18, bwd=bw*.64;
-    ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(bx,h-bh,bwd,bh,[3,3,0,0]);
-    else ctx.rect(bx,h-bh,bwd,bh);
-    ctx.fill();
+    var bx=i*bw+bw*.20, bwd=bw*.60;
+    ctx.fillRect(bx,h-bh,bwd,bh);
   }
 }
 /* ---------- V27: simbol nada beraneka warna melayang ---------- */
@@ -8362,13 +8862,13 @@ var NOTE_HUES=[188,320,42,152,268,206,344,96];
 function noteFont(size){ return '700 '+size.toFixed(1)+'px "Segoe UI Symbol","Apple Symbols","Noto Music","DejaVu Sans",system-ui,sans-serif' }
 function initNotes(){
   var c=el('mpNotes'); if(!c) return;
-  var r=c.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1,2);
+  var r=c.getBoundingClientRect(); var dpr=Math.min(window.devicePixelRatio||1,1.25);
   notes.c=c; notes.x=c.getContext('2d');
   notes.w=Math.max(1,r.width); notes.h=Math.max(1,r.height); notes.dpr=dpr;
   c.width=Math.round(notes.w*dpr); c.height=Math.round(notes.h*dpr);
   notes.x.setTransform(dpr,0,0,dpr,0,0);
   if(!notes.arr.length){
-    for(var i=0;i<18;i++) notes.arr.push(makeNote(true));
+    for(var i=0;i<10;i++) notes.arr.push(makeNote(true));
   }
 }
 function makeNote(pre){
@@ -8380,7 +8880,7 @@ function makeNote(pre){
     y:pre?h*(0.18+Math.random()*0.80):h*(0.84+Math.random()*0.20),
     vy:-(0.55+Math.random()*1.05),
     vx:(Math.random()-.5)*0.40,
-    sz:11+Math.random()*17,
+    sz:11+Math.random()*15,
     rot:(Math.random()-.5)*0.6,
     vr:(Math.random()-.5)*0.020,
     sw:0.5+Math.random()*1.2,
@@ -8394,8 +8894,8 @@ function drawNotes(dt){
   var x=notes.x; if(!x) return;
   var w=notes.w, h=notes.h, en=Math.max(0,Math.min(1.4,MP.energy||0));
   x.clearRect(0,0,w,h);
-  var cap = w<520 ? 46 : (w<760 ? 64 : 90);
-  notes.acc += dt*1000*(0.0017+en*0.0055);
+  var cap = w<520 ? 16 : (w<760 ? 22 : 28);
+  notes.acc += dt*1000*(0.0014+en*0.0036);
   while(notes.acc>=1){
     notes.acc-=1;
     if(notes.arr.length<cap) notes.arr.push(makeNote(false));
@@ -8411,17 +8911,13 @@ function drawNotes(dt){
     n.a = t<0.16 ? (t/0.16) : (t>0.70 ? (1-t)/0.30 : 1);
     if(t>=1 || n.y<-70) continue;
     keep.push(n);
-    var size=n.sz*(1+en*0.30);
+    var size=n.sz*(1+en*0.25)*2.05;
+    var sp=getNoteSprite(n.g, n.hue);
     x.save();
     x.globalAlpha=Math.max(0,Math.min(1,n.a))*0.94;
     x.translate(n.x,n.y);
     x.rotate(n.rot);
-    x.font=noteFont(size);
-    x.textAlign='center'; x.textBaseline='middle';
-    x.shadowColor='hsla('+n.hue.toFixed(0)+',100%,62%,.9)';
-    x.shadowBlur=8+en*16;
-    x.fillStyle='hsl('+n.hue.toFixed(0)+',100%,'+(68+en*12).toFixed(0)+'%)';
-    x.fillText(n.g,0,0);
+    x.drawImage(sp, -size/2, -size/2, size, size);
     x.restore();
   }
   notes.arr=keep;
@@ -8445,16 +8941,20 @@ function pulseScale(){
     scaleEls[i].classList.toggle('on',on);
   }
   var st=el('mpStageIn'); if(st) st.classList.toggle('playing',MP.playing);
-  var stage=document.querySelector('.mpStage'); if(stage) stage.style.setProperty('--en',MP.energy.toFixed(3));
+  var stage=document.querySelector('.mpStage'); if(stage) stage.style.setProperty('--en',MP.energy.toFixed(2));
 }
 function startLoop(){
-  if(MP.raf) return;
+  if(MP.raf || document.hidden) return;
   MP.t0=performance.now();
+  MP.lastDraw=0;
   MP.raf=requestAnimationFrame(loop);
 }
 function loop(now){
+  if(document.hidden){ MP.raf=0; return }
   var open = document.body.classList.contains('mpOpen');
   if(!open && !miniOn() && !MP.playing){ MP.raf = 0; clearFree(); return }
+  if(MP.lastDraw && (now - MP.lastDraw) < 32){ MP.raf = requestAnimationFrame(loop); return }
+  MP.lastDraw = now;
   var dt = Math.min(.1,(now-MP.t0)/1000); MP.t0 = now; MP.phase += dt;
   var e = 0;
   if(MP.analyser && MP.idx>=0 && MP.tracks[MP.idx] && MP.tracks[MP.idx].type === 'file' && !MP.audio.paused){
@@ -8466,7 +8966,10 @@ function loop(now){
     e = .22 + .5*Math.pow(1-beat,2) + .10*Math.abs(Math.sin(MP.phase*6.3));
   }
   MP.energy += (e-MP.energy)*Math.min(1,dt*7);
-  if(open){ drawStar(now); drawNotes(dt); drawEq(); pulseScale(); }
+  var stageVidActive = open && MP.view==='video' && MP.ytActive && MP.ytMode!=='poster' && !MP.videoClosed;
+  if(open){
+    if(!stageVidActive){ drawStar(now); drawNotes(dt); drawEq(); pulseScale(); }
+  }
   else { drawFree(dt); }
   drawMiniEq();
   drawMiniBars();
@@ -8499,8 +9002,7 @@ function wkAttach(){
   WK.el = w; WK.home = w.parentNode; WK.next = w.nextSibling;
   w.classList.add('wkMusic');
   stage.appendChild(w);
-  var v = document.getElementById('walkVid');
-  if(v){ try{ v.muted = true; v.play().catch(function(){}) }catch(e){} }
+  if(typeof window.syncWalkerVideo === 'function') window.syncWalkerVideo();
 }
 function wkDetach(){
   var w = WK.el;
@@ -8510,9 +9012,8 @@ function wkDetach(){
     if(WK.next && WK.next.parentNode === WK.home) WK.home.insertBefore(w, WK.next);
     else WK.home.appendChild(w);
   }
-  var v = document.getElementById('walkVid');
-  if(v){ try{ v.play().catch(function(){}) }catch(e){} }
   WK.el = null; WK.home = null; WK.next = null;
+  if(typeof window.syncWalkerVideo === 'function') window.syncWalkerVideo();
 }
 
 function openMusic(){
@@ -8524,7 +9025,7 @@ function openMusic(){
   clearFree();
   wkAttach();
   setTimeout(function(){ initStar(); startLoop(); dockSync(); dockFit() }, 60);
-  setTimeout(function(){ dockFit() }, 420);
+  setTimeout(function(){ dockFit() }, 380);
   if(!MP.timer) MP.timer = setInterval(tickProgress, 500);
   if(MP.tracks.length && MP.idx < 0) setNow();
   updateMini();
@@ -8607,7 +9108,7 @@ function initMusic(){
   var pv=el('mpPosterVisual'); if(pv) pv.addEventListener('click', function(){ MP.videoClosed = true; setView('visual') });
   var pp=el('mpPosterPlay'); if(pp) pp.addEventListener('click', ytPosterPopup);
   var pp2=el('mpPosterPopup'); if(pp2) pp2.addEventListener('click', ytPosterPopup);
-  var pe=el('mpPosterEmbed'); if(pe) pe.addEventListener('click', function(){ ytHidePoster(); MP.videoClosed = false; ytIframe(MP.pending, (MP.tracks[MP.idx]||{}).url, (MP.tracks[MP.idx]||{}).start) });
+  var pe=el('mpPosterEmbed'); if(pe) pe.addEventListener('click', function(){ ytHidePoster(); MP.videoClosed = false; ytIframe(MP.pending, (MP.tracks[MP.idx]||{}).url, (MP.tracks[MP.idx]||{}).start); setView('video'); });
   var vf=el('mpVidFull'); if(vf) vf.addEventListener('click',function(){
     var dk=el('mpDock');
     var t=(dk && !dk.classList.contains('hidden') && !dk.classList.contains('audioBg')) ? dk : (el('mpVidInner')||el('mpVidFrame'));
@@ -8629,11 +9130,27 @@ function initMusic(){
   el('mpMute').addEventListener('click',function(){
     MP.muted=!MP.muted; this.innerHTML=MP.muted?'&#128263;':'&#128266;';
     MP.audio.muted=MP.muted;
-    var yp=ytPlayer(); if(yp){ try{ yp.setVolume(MP.muted?0:Math.round(MP.vol*100)) }catch(e){} }
+    var yp=ytPlayer();
+    if(yp){ try{ yp.setVolume(MP.muted?0:Math.round(MP.vol*100)) }catch(e){} }
+    else { ytCmdIframe('setVolume', [MP.muted?0:Math.round(MP.vol*100)]); }
   });
   el('mpVol').addEventListener('input',function(){
     MP.vol=this.value/100; MP.audio.volume=MP.muted?0:MP.vol;
-    var yp=ytPlayer(); if(yp){ try{ yp.setVolume(MP.muted?0:Number(this.value)) }catch(e){} }
+    var yp=ytPlayer();
+    if(yp){ try{ yp.setVolume(MP.muted?0:Number(this.value)) }catch(e){} }
+    else { ytCmdIframe('setVolume', [MP.muted?0:Number(this.value)]); }
+  });
+  var ov = el('musicOv');
+  if(ov){
+    var scrollRaf = 0;
+    ov.addEventListener('scroll', function(){
+      if(!document.body.classList.contains('mpOpen') || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function(){ scrollRaf = 0; dockFit(); });
+    }, {passive:true});
+    ov.addEventListener('animationend', function(){ if(document.body.classList.contains('mpOpen')) dockFit(); });
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && (document.body.classList.contains('mpOpen') || miniOn() || MP.playing)) startLoop();
   });
   var seek=el('mpSeek');
   seek.addEventListener('input',function(){ MP.seeking=true });
@@ -11099,9 +11616,20 @@ if(document.readyState!=='loading') initMusic();
     if (ss) ss.textContent = STATE.alarmActive ? 'ALERTA! Amplitudo Tinggi' : ('Ref: M ' + fmtN(mag,1) + ' · Live Trace');
   }
 
+  var ewsRaf = 0;
+  function isGempaActive(){
+    if (document.hidden || document.body.classList.contains('mpOpen')) return false;
+    var p = document.querySelector('.panel[data-panel="gempa"]');
+    return !!(p && p.classList.contains('on'));
+  }
+  function startAnimLoop(){
+    if (ewsRaf || !isGempaActive()) return;
+    ewsRaf = requestAnimationFrame(animLoop);
+  }
   function animLoop(now){
+    if (!isGempaActive()){ ewsRaf = 0; return; }
     try { drawRadar(now); drawSeismo(now); } catch(e){}
-    requestAnimationFrame(animLoop);
+    ewsRaf = requestAnimationFrame(animLoop);
   }
 
   /* ---------------- Export CSV / JSON ---------------- */
@@ -11518,7 +12046,15 @@ if(document.readyState!=='loading') initMusic();
     resizeRadar();
     if (STATE.cfg.scope === 'global') setMapMode('3d');
     var sp = $('ews3dSpin'); if (sp) sp.classList.toggle('on', EWS3D.spin);
-    requestAnimationFrame(animLoop);
+    document.addEventListener('visibilitychange', startAnimLoop);
+    if (window.MutationObserver && document.body){
+      new MutationObserver(startAnimLoop).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+    var gp = document.querySelector('.panel[data-panel="gempa"]');
+    if (gp && window.MutationObserver){
+      new MutationObserver(function(){ setTimeout(function(){ resizeRadar(); startAnimLoop(); }, 40); }).observe(gp, { attributes: true, attributeFilter: ['class'] });
+    }
+    startAnimLoop();
     startAutoTimer();
     setTimeout(function(){ refreshAll(false); }, 850);
   }
